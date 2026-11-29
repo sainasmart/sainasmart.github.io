@@ -209,8 +209,11 @@ footer p{font-size:13px;line-height:1.7;color:#d4e4dc}
       <div class="field"><label>Display Position (1 = ഏറ്റവും ആദ്യം)</label><input id="apOrder" type="number" min="1" step="1" placeholder="ശൂന്യം = സാധാരണ ക്രമം"><small class="muted">ഓഫർ ഉള്ള ഉൽപ്പന്നങ്ങൾക്ക് 1, 2, 3... നൽകിയാൽ അവ ഏറ്റവും മുന്നിൽ വരും. ഒഴിവാക്കാൻ ശൂന്യമാക്കുക.</small></div>
     </div>
     <div class="field"><label>Product Description</label><textarea id="apDescription" maxlength="1500"></textarea></div>
-    <div class="field"><label>Image URLs (ഓരോ വരിയിലും ഒരു URL; 4–5 ചിത്രങ്ങൾ നൽകാം)</label><textarea id="apImages" placeholder="https://...&#10;https://..."></textarea></div>
-    <div class="field"><label>അല്ലെങ്കിൽ ചിത്രം തിരഞ്ഞെടുക്കുക (Cloudinary സജ്ജമാക്കിയാൽ)</label><input id="apImageFiles" type="file" accept="image/*" multiple></div>
+    <div class="field"><label>Product Images (പരമാവധി 5) — ആദ്യത്തെ ചിത്രമാണ് ഹോം പേജിൽ കാണുന്ന Cover</label>
+      <div id="apImageManager" style="display:flex;gap:10px;flex-wrap:wrap;margin:8px 0"></div>
+      <small class="muted">ഏത് ചിത്രം Cover ആക്കണമോ അതിന്റെ താഴെയുള്ള "Set Cover" അമർത്തുക. ◀ ▶ കൊണ്ട് ക്രമം മാറ്റാം, ✕ കൊണ്ട് നീക്കം ചെയ്യാം.</small></div>
+    <div class="field"><label>ചിത്രത്തിന്റെ URL ചേർക്കുക (ഓരോ വരിയിലും ഒന്ന്)</label><textarea id="apImages" placeholder="https://...&#10;https://..."></textarea><button type="button" class="backbtn" style="margin-top:8px" onclick="addImageUrls()">Add URLs</button></div>
+    <div class="field"><label>അല്ലെങ്കിൽ ചിത്രങ്ങൾ അപ്‌ലോഡ് ചെയ്യുക (Cloudinary)</label><input id="apImageFiles" type="file" accept="image/*" multiple onchange="addImageFiles(this)"><small class="muted" id="apImageStatus"></small></div>
     <button class="primary" id="saveProductBtn" onclick="saveProduct()">Save Product</button>
     <button class="backbtn" onclick="resetProductForm()">Clear Form</button>
     <h3>Products (<span id="adminProductCount">0</span>)</h3>
@@ -412,10 +415,43 @@ async function adminLogin(){
   }catch(e){msg.textContent="Login പരാജയപ്പെട്ടു: "+e.message;}
 }
 async function adminLogout(){if(auth)await auth.signOut();showAdminLogin();document.getElementById("adminModal").classList.remove("show");}
+let adminImages=[];
+function renderImageManager(){
+  const box=document.getElementById("apImageManager");if(!box)return;
+  if(!adminImages.length){box.innerHTML='<span class="muted">ചിത്രങ്ങൾ ഇതുവരെ ചേർത്തിട്ടില്ല.</span>';return;}
+  const bs='style="margin:3px 2px 0;padding:5px 8px;border:1px solid #dce5df;background:#eef3ef;border-radius:6px"';
+  box.innerHTML=adminImages.map((u,i)=>`<div style="width:104px;text-align:center">
+    <img src="${safeText(u)}" alt="Image ${i+1}" style="width:104px;height:104px;object-fit:cover;border-radius:8px;border:3px solid ${i===0?"var(--green)":"transparent"}">
+    ${i===0?'<div class="tag" style="margin:4px auto 0">⭐ Cover</div>':`<button type="button" ${bs} onclick="makeCover(${i})">Set Cover</button>`}
+    <div><button type="button" ${bs} onclick="moveImage(${i},-1)">◀</button><button type="button" ${bs} onclick="moveImage(${i},1)">▶</button><button type="button" ${bs} onclick="removeImage(${i})">✕</button></div>
+  </div>`).join("");
+}
+function makeCover(i){const [u]=adminImages.splice(i,1);adminImages.unshift(u);renderImageManager();}
+function moveImage(i,d){const j=i+d;if(j<0||j>=adminImages.length)return;[adminImages[i],adminImages[j]]=[adminImages[j],adminImages[i]];renderImageManager();}
+function removeImage(i){adminImages.splice(i,1);renderImageManager();}
+function addImageUrls(){
+  const ta=document.getElementById("apImages");
+  const urls=ta.value.split(/\n/).map(x=>x.trim()).filter(x=>/^https?:\/\//i.test(x));
+  let skipped=false;
+  for(const u of urls){if(adminImages.includes(u))continue;if(adminImages.length>=5){skipped=true;break;}adminImages.push(u);}
+  ta.value="";renderImageManager();
+  if(skipped)alert("പരമാവധി 5 ചിത്രങ്ങൾ മാത്രം.");
+}
+async function addImageFiles(input){
+  const files=Array.from(input.files||[]);if(!files.length)return;
+  const room=5-adminImages.length;
+  if(room<=0){alert("പരമാവധി 5 ചിത്രങ്ങൾ മാത്രം. ഒന്ന് നീക്കം ചെയ്ത ശേഷം ചേർക്കുക.");input.value="";return;}
+  if(files.length>room)alert("പരമാവധി 5 ചിത്രങ്ങൾ മാത്രം. ആദ്യത്തെ "+room+" എണ്ണം മാത്രം ചേർക്കുന്നു.");
+  const status=document.getElementById("apImageStatus");status.textContent="Uploading...";
+  try{adminImages.push(...await uploadCloudinaryFiles(files.slice(0,room)));}
+  catch(e){alert("ചിത്രം അപ്‌ലോഡ് ചെയ്യാൻ കഴിഞ്ഞില്ല: "+e.message);}
+  input.value="";status.textContent="";renderImageManager();
+}
 function resetProductForm(){
   editingProductId=null;
   ["apName","apCategory","apPrice","apOld","apTag","apNote","apOrder","apDescription","apImages","apImageFiles"].forEach(id=>document.getElementById(id).value="");
   document.getElementById("saveProductBtn").textContent="Save Product";
+  adminImages=[];renderImageManager();
   renderAdminSizeOptions();
 }
 async function uploadCloudinaryFiles(files){
@@ -452,13 +488,8 @@ async function saveProduct(){
   if(!name||!category||!Number.isFinite(price)||price<0){alert("Product name, category, price എന്നിവ നൽകണം.");return;}
   const btn=document.getElementById("saveProductBtn");btn.disabled=true;btn.textContent="Saving...";
   try{
-    let imgs=document.getElementById("apImages").value.split(/\n/).map(s=>s.trim()).filter(s=>/^https?:\/\//i.test(s));
-    const files=Array.from(document.getElementById("apImageFiles").files||[]);
-    if(files.length){
-      if(CLOUDINARY_CLOUD_NAME.startsWith("PASTE_")||CLOUDINARY_UNSIGNED_PRESET.startsWith("PASTE_"))throw new Error("Cloudinary cloud name, unsigned preset എന്നിവ സജ്ജമാക്കിയിട്ടില്ല. അല്ലെങ്കിൽ ചിത്രങ്ങളുടെ URL നൽകുക.");
-      imgs=imgs.concat(await uploadCloudinaryFiles(files));
-    }
-    if(imgs.length>5)imgs=imgs.slice(0,5);
+    addImageUrls();
+    const imgs=adminImages.slice(0,5);
     const id=editingProductId||String(Date.now());
     const sizes=Array.from(document.querySelectorAll("#apSizeOptions input[type=checkbox]:checked")).map(el=>el.value);
     if(sizeTypeForCategory(category)!=="none"&&!sizes.length&&!confirm("ഈ വിഭാഗത്തിന് സൈസുകൾ തിരഞ്ഞെടുത്തിട്ടില്ല. ഉപഭോക്താവിന് സൈസ് തിരഞ്ഞെടുക്കാൻ കഴിയില്ല. എങ്കിലും സേവ് ചെയ്യണോ?"))return;
@@ -561,7 +592,7 @@ function editProduct(id){
   document.getElementById("apPrice").value=p.price??"";document.getElementById("apOld").value=p.old||"";
   document.getElementById("apTag").value=p.tag||"";document.getElementById("apNote").value=p.note||"";document.getElementById("apOrder").value=p.sortOrder>0?p.sortOrder:"";
   document.getElementById("apDescription").value=p.description||"";
-  document.getElementById("apImages").value=productImages(p).join("\n");
+  adminImages=productImages(p).slice(0,5);document.getElementById("apImages").value="";renderImageManager();
   document.getElementById("saveProductBtn").textContent="Update Product";
   document.getElementById("adminWorkspace").scrollIntoView({behavior:"smooth"});
 }
@@ -613,7 +644,7 @@ document.getElementById("checkoutForm").addEventListener("submit",function(e){
 });
 document.getElementById("searchInput").addEventListener("input",renderProducts);
 document.getElementById("year").textContent=new Date().getFullYear();
-renderCategories();renderProducts();updateCart();configureAdminButton();renderShopLogo();renderBanner();if(!cloudReady)openProductFromUrl();
+renderCategories();renderProducts();updateCart();configureAdminButton();renderShopLogo();renderBanner();renderImageManager();if(!cloudReady)openProductFromUrl();
 </script>
 </body>
 </html>
