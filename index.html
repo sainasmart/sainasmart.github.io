@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- GitHub update marker: 2026-11-29 revision 2 -->
+<!-- GitHub update marker: 2026-11-29 revision 3 -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -7,7 +7,7 @@
 <title>Sainas Mart | Online Shopping</title>
 <meta name="description" content="Shop fashion, beauty, electronics, kids products and more at Sainas Mart.">
 <style>
-:root{--green:#128C4A;--green-dark:#075e36;--ink:#202923;--muted:#68736c;--bg:#f5f7f5;--line:#e4eae5;--gold:#ffbd2e}
+:root{--green:#128C4A;--green-dark:#075e36;--ink:#202923;--muted:#68736c;--bg:#f5f7f5;--line:#e4eae5;--border:#d5e4da;--gold:#ffbd2e}
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink)}
 button,input,select,textarea{font:inherit}
@@ -118,7 +118,7 @@ footer p{font-size:13px;line-height:1.7;color:#d4e4dc}
   <div class="grid" id="productGrid"></div>
   <section class="benefits">
     <div class="benefit"><strong>🛍️ Easy Ordering</strong><span class="muted">Order a single item or multiple products</span></div>
-    <div class="benefit"><strong>💵 Payment Choice</strong><span class="muted">Cash on Delivery or UPI prepaid</span></div>
+    <div class="benefit"><strong>💵 Payment Choice</strong><span class="muted">Cash on Delivery available</span></div>
     <div class="benefit"><strong>💬 WhatsApp Support</strong><span class="muted">Contact us for product and delivery details</span></div>
   </section>
 </main>
@@ -142,9 +142,8 @@ footer p{font-size:13px;line-height:1.7;color:#d4e4dc}
     <div class="field"><label for="customerPhone">Mobile Number *</label><input id="customerPhone" required type="tel" inputmode="tel" pattern="[0-9+ ()-]{7,20}" autocomplete="tel"></div>
     <div class="field"><label for="customerAddress">Full Delivery Address *</label><textarea id="customerAddress" required maxlength="500" autocomplete="street-address"></textarea></div>
     <div class="field"><label for="customerPincode">PIN Code *</label><input id="customerPincode" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="postal-code"></div>
-    <div class="field"><label>Choose Payment Method *</label>
+    <div class="field"><label>Payment Method *</label>
       <label class="payoption"><input type="radio" name="payment" value="COD" checked><span><strong>Cash on Delivery</strong><small>Pay when your order is delivered. Availability will be confirmed by the seller.</small></span></label>
-      <label class="payoption"><input type="radio" name="payment" value="UPI"><span><strong>Prepaid · UPI</strong><small>UPI payment option. Your real UPI ID must be configured before this can be used.</small></span></label>
     </div>
     <div class="notice">Delivery charges are not included unless confirmed. Check all order details in WhatsApp before sending. A WhatsApp message is not proof of payment.</div>
     <button type="submit" class="primary checkoutbtn">Continue to WhatsApp Order</button>
@@ -216,12 +215,11 @@ footer p{font-size:13px;line-height:1.7;color:#d4e4dc}
 const selectedSizes = {};
 const SHOP = {
   whatsapp: "916235830017",
-  upiId: "", // നിങ്ങളുടെ യഥാർത്ഥ UPI ID ചേർത്താൽ മാത്രം UPI ഓപ്ഷൻ പ്രവർത്തിക്കും
+  upiId: "", // UPI ID ചേർത്താലും UPI ഓപ്ഷൻ ഇപ്പോൾ checkout-ൽ മറച്ചിരിക്കുന്നു
   shopName: "Sainas Mart"
 };
 
-/* IMPORTANT: Firebase Console > Project settings > Your apps എന്നിടത്തെ config ഇവിടെ ചേർക്കുക.
-   ഈ ഫയലിൽ password ചേർക്കരുത്. Admin password Firebase Authentication-ലാണ് സൂക്ഷിക്കേണ്ടത്. */
+/* Firebase config. ഈ ഫയലിൽ password ചേർക്കരുത്. Admin password Firebase Authentication-ലാണ് സൂക്ഷിക്കേണ്ടത്. */
 const FIREBASE_CONFIG = {
   apiKey: "AIzaSyCV0KqxkS5ET7nmIBQLalQeTuxPi7Ezg3I",
   authDomain: "sainas-mart-admin.firebaseapp.com",
@@ -231,12 +229,11 @@ const FIREBASE_CONFIG = {
   appId: "1:607690777032:web:007ce792ad5ed4368220fd"
 };
 
-/* Optional free image hosting: Cloudinary > Settings > Upload > Add upload preset.
-   Set preset to Unsigned and enter cloud name + preset below. Do not paste a private API secret. */
+/* Cloudinary unsigned preset (private API secret ഒരിക്കലും ഇവിടെ ചേർക്കരുത്). */
 const CLOUDINARY_CLOUD_NAME = "sltdymeg";
 const CLOUDINARY_UNSIGNED_PRESET = "sainasmart_product_images";
 const ADMIN_UID = "GcwIBTJHnPd8qfo8LaW2fLCav442"; // നിങ്ങളുടെ Firebase Admin UID
-let db = null, auth = null, editingProductId = null, detailProductId = null;
+let db = null, auth = null, editingProductId = null, detailProductId = null, directOrder = null;
 let cloudReady = false;
 try {
   if (FIREBASE_CONFIG.apiKey !== "PASTE_YOUR_API_KEY_HERE" &&
@@ -247,18 +244,10 @@ try {
     cloudReady = true;
   }
 } catch (err) { console.warn("Firebase initialization:", err); }
+let productsLoading = cloudReady;
 
-/* DEMO PRODUCTS: replace sample names, prices and images with your real items */
-const products = [
-  {id:1,name:"Everyday Fashion Bag",category:"Fashion",price:499,old:699,tag:"Popular",image:"https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=600&q=80",images:[],description:"Product details available on request."},
-  {id:2,name:"Classic Wrist Watch",category:"Fashion",price:599,old:899,tag:"Trending",image:"https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=600&q=80",images:[],description:"Product details available on request."},
-  {id:3,name:"Beauty Care Essentials",category:"Beauty",price:299,old:399,tag:"Featured",image:"https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=600&q=80",images:[],description:"Product details available on request."},
-  {id:4,name:"Wireless Headphones",category:"Electronics",price:799,old:1199,tag:"Popular",image:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80",images:[],description:"Product details available on request."},
-  {id:5,name:"Smart Home Speaker",category:"Electronics",price:999,old:1399,tag:"Featured",image:"https://images.unsplash.com/photo-1589003077984-894e133dabab?auto=format&fit=crop&w=600&q=80",images:[],description:"Product details available on request."},
-  {id:6,name:"Kids Soft Toy",category:"Kids",price:349,old:499,tag:"Kids Favourite",image:"https://images.unsplash.com/photo-1559454403-b8fb88521f11?auto=format&fit=crop&w=600&q=80",images:[],description:"Product details available on request."},
-  {id:7,name:"Casual Sneakers",category:"Fashion",price:899,old:1299,tag:"Trending",image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80",images:[],description:"Product details available on request."},
-  {id:8,name:"Daily Use Backpack",category:"Fashion",price:649,old:899,tag:"Popular",image:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=600&q=80",images:[],description:"Product details available on request."}
-];
+/* Products load from Firestore. (ഡെമോ ഉൽപ്പന്നങ്ങൾ ഒഴിവാക്കി.) */
+const products = [];
 SHOP.logoUrl="";
 let cart = {};
 let activeCategory = "All";
@@ -267,28 +256,35 @@ const money = n => "₹" + Number(n).toLocaleString("en-IN");
 function renderCategories(){
   const names=["All",...new Set(products.map(p=>p.category))];
   document.getElementById("categories").innerHTML=names.map(c=>
-    `<button class="${c===activeCategory?"active":""}" onclick="setCategory(${JSON.stringify(c)})">${c==="All"?"All Products":c}</button>`
+    `<button class="${c===activeCategory?"active":""}" onclick="setCategory(${safeText(JSON.stringify(c))})">${safeText(c==="All"?"All Products":c)}</button>`
   ).join("");
 }
 function setCategory(c){activeCategory=c;renderCategories();renderProducts();}
 function safeText(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function productImages(p){return (Array.isArray(p.images)&&p.images.length?p.images:[p.image]).filter(Boolean);}
+function hasSizes(p){return Array.isArray(p.sizes)&&p.sizes.length>0;}
 function renderProducts(){
+  const grid=document.getElementById("productGrid");
+  if(productsLoading){
+    document.getElementById("resultCount").textContent="";
+    grid.innerHTML=`<div class="empty">Loading products...</div>`;
+    return;
+  }
   const q=document.getElementById("searchInput").value.trim().toLowerCase();
   const filtered=products.filter(p=>(activeCategory==="All"||p.category===activeCategory)&&
-    (p.name.toLowerCase().includes(q)||p.category.toLowerCase().includes(q)));
+    (String(p.name||"").toLowerCase().includes(q)||String(p.category||"").toLowerCase().includes(q)));
   document.getElementById("productHeading").textContent=activeCategory==="All"?"Popular Products":activeCategory;
   document.getElementById("resultCount").textContent=filtered.length+" items";
-  document.getElementById("productGrid").innerHTML=filtered.length?filtered.map(p=>`
+  grid.innerHTML=filtered.length?filtered.map(p=>`
     <article class="product">
-      <img src="${safeText(productImages(p)[0]||"")}" alt="${safeText(p.name)}" loading="lazy" onerror="this.style.display='none'" onclick="openProduct(${Number(p.id)})" style="cursor:pointer">
+      <img src="${safeText(productImages(p)[0]||"")}" alt="${safeText(p.name)}" loading="lazy" onerror="this.style.display='none'" onclick="openProduct(${safeText(JSON.stringify(String(p.id)))})" style="cursor:pointer">
       <div class="productbody">
         <span class="tag">${safeText(p.tag||"Featured")}</span><h3>${safeText(p.name)}</h3>
         <div><span class="price">${money(p.price)}</span>${p.old?`<span class="oldprice">${money(p.old)}</span>`:""}</div>
         <div class="actions">
-          <button class="add" onclick="openProduct(${Number(p.id)})">View Details</button>
-          <button class="wa" onclick="orderSingle(${Number(p.id)})">Order on WhatsApp</button>
-          <button class="add" onclick="addToCart(${Number(p.id)})">＋ Add to Cart</button>
+          <button class="add" onclick="openProduct(${safeText(JSON.stringify(String(p.id)))})">View Details</button>
+          <button class="wa" onclick="quickOrder(${safeText(JSON.stringify(String(p.id)))})">Order on WhatsApp</button>
+          <button class="add" onclick="addToCart(${safeText(JSON.stringify(String(p.id)))})">＋ Add to Cart</button>
         </div>
       </div>
     </article>`).join(""):`<div class="empty">No products found. Try another search.</div>`;
@@ -297,6 +293,7 @@ function openProduct(id){
   const p=products.find(item=>String(item.id)===String(id));if(!p)return;
   detailProductId=p.id;
   const imgs=productImages(p);
+  const pid=safeText(JSON.stringify(String(p.id)));
   document.getElementById("detailContent").innerHTML=`
     <div class="detail-layout">
       <div><img id="detailMainImage" class="detail-main" src="${safeText(imgs[0]||"")}" alt="${safeText(p.name)}">
@@ -304,10 +301,10 @@ function openProduct(id){
       <div><span class="tag">${safeText(p.tag||"Featured")}</span><h2>${safeText(p.name)}</h2>
       <div class="price">${money(p.price)} ${p.old?`<span class="oldprice">${money(p.old)}</span>`:""}</div>
       <p class="muted">Category: ${safeText(p.category||"General")}</p>
-      ${Array.isArray(p.sizes)&&p.sizes.length?`<div class="field"><label for="detailSize">Select Size *</label><select id="detailSize" class="size-select"><option value="">Choose size</option>${p.sizes.map(sz=>`<option value="${safeText(sz)}">${safeText(sz)}</option>`).join("")}</select></div>`:""}
+      ${hasSizes(p)?`<div class="field"><label for="detailSize">Select Size *</label><select id="detailSize" class="size-select"><option value="">Choose size</option>${p.sizes.map(sz=>`<option value="${safeText(sz)}">${safeText(sz)}</option>`).join("")}</select></div>`:""}
       <p style="line-height:1.7;white-space:pre-wrap">${safeText(p.description||p.note||"Product details available on request.")}</p>
       <div class="field"><label>Quantity</label><input id="detailQty" type="number" min="1" max="99" value="1"></div>
-      <div class="detail-actions"><button class="add" onclick="addDetailToCart()">Add to Cart</button><button class="wa" onclick="orderSingle(${Number(p.id)})">Order on WhatsApp</button></div>
+      <div class="detail-actions"><button class="add" onclick="addDetailToCart()">Add to Cart</button><button class="wa" onclick="orderSingle(${pid})">Order on WhatsApp</button></div>
       </div>
     </div>`;
   document.getElementById("detailModal").classList.add("show");
@@ -321,39 +318,69 @@ function addDetailToCart(){
   if(size)selectedSizes[p.id]=size;
   cart[p.id]=(cart[p.id]||0)+qty;updateCart();closeModal("detailModal");alert("Cart-ലേക്ക് ചേർത്തു.");
 }
+/* Detail modal-ൽ നിന്നുള്ള ഓർഡർ: ആ ഉൽപ്പന്നത്തിന്റെ സൈസും എണ്ണവും മാത്രം. നിലവിലെ cart മായ്ക്കുന്നില്ല. */
 function orderSingle(id){
   const p=products.find(item=>String(item.id)===String(id));if(!p)return;
   const sizeEl=document.getElementById("detailSize"),size=sizeEl?sizeEl.value:"";
   if(sizeEl&&!size){alert("ദയവായി സൈസ് തിരഞ്ഞെടുക്കുക.");return;}
-  if(size)selectedSizes[p.id]=size;
-  cart={};cart[p.id]=Math.max(1,Math.min(99,parseInt(document.getElementById("detailQty")?.value||"1",10)||1));
-  updateCart();closeModal("detailModal");document.getElementById("checkoutModal").classList.add("show");
+  const qty=Math.max(1,Math.min(99,parseInt(document.getElementById("detailQty")?.value||"1",10)||1));
+  directOrder={id:p.id,qty,size};
+  closeModal("detailModal");document.getElementById("checkoutModal").classList.add("show");
+}
+/* Product grid-ൽ നിന്നുള്ള ഓർഡർ: സൈസ് ഉള്ള ഉൽപ്പന്നമാണെങ്കിൽ ആദ്യം details തുറന്ന് സൈസ് തിരഞ്ഞെടുപ്പിക്കും. */
+function quickOrder(id){
+  const p=products.find(item=>String(item.id)===String(id));if(!p)return;
+  if(hasSizes(p)){openProduct(p.id);return;}
+  directOrder={id:p.id,qty:1,size:""};
+  document.getElementById("checkoutModal").classList.add("show");
 }
 function openWhatsApp(message){
   const url="https://wa.me/"+SHOP.whatsapp+"?text="+encodeURIComponent(message);
   window.open(url,"_blank","noopener");
 }
 function contactWhatsApp(){openWhatsApp("Hello Sainas Mart! I would like to know more about your products.");}
-function addToCart(id){cart[id]=(cart[id]||0)+1;updateCart();}
+function addToCart(id){
+  const p=products.find(item=>String(item.id)===String(id));if(!p)return;
+  if(hasSizes(p)){openProduct(p.id);return;}
+  cart[p.id]=(cart[p.id]||0)+1;updateCart();
+}
 function total(){return products.reduce((sum,p)=>sum+p.price*(cart[p.id]||0),0);}
+function currentOrder(){
+  if(directOrder){
+    const p=products.find(x=>String(x.id)===String(directOrder.id));
+    return p?[{p,qty:directOrder.qty,size:directOrder.size}]:[];
+  }
+  return products.filter(p=>cart[p.id]).map(p=>({p,qty:cart[p.id],size:selectedSizes[p.id]||""}));
+}
+function orderTotal(){return currentOrder().reduce((s,i)=>s+i.p.price*i.qty,0);}
 function updateCart(){
   document.getElementById("cartCount").textContent=Object.values(cart).reduce((a,b)=>a+b,0);
   const items=products.filter(p=>cart[p.id]);
-  document.getElementById("cartItems").innerHTML=items.length?items.map(p=>`
-    <div class="cartline"><div><strong>${p.name}</strong><br><span class="muted">${money(p.price)} each</span></div>
-    <div class="qty"><button onclick="changeQty(${p.id},-1)">−</button><span>${cart[p.id]}</span><button onclick="changeQty(${p.id},1)">+</button></div>
-    <button class="remove" onclick="removeItem(${p.id})">Remove</button></div>`).join(""):`<div class="empty">Your cart is empty.</div>`;
+  document.getElementById("cartItems").innerHTML=items.length?items.map(p=>{
+    const pid=safeText(JSON.stringify(String(p.id)));
+    return `
+    <div class="cartline"><div><strong>${safeText(p.name)}</strong>${selectedSizes[p.id]?`<br><span class="muted">Size: ${safeText(selectedSizes[p.id])}</span>`:""}<br><span class="muted">${money(p.price)} each</span></div>
+    <div class="qty"><button onclick="changeQty(${pid},-1)">−</button><span>${cart[p.id]}</span><button onclick="changeQty(${pid},1)">+</button></div>
+    <button class="remove" onclick="removeItem(${pid})">Remove</button></div>`;}).join(""):`<div class="empty">Your cart is empty.</div>`;
   document.getElementById("cartTotal").textContent=money(total());
 }
 function changeQty(id,amount){cart[id]=(cart[id]||0)+amount;if(cart[id]<=0)delete cart[id];updateCart();}
 function removeItem(id){delete cart[id];updateCart();}
 function openCart(){updateCart();document.getElementById("cartModal").classList.add("show");}
-function closeModal(id){document.getElementById(id).classList.remove("show");}
+function closeModal(id){
+  document.getElementById(id).classList.remove("show");
+  if(id==="detailModal")document.getElementById("detailContent").innerHTML="";
+  if(id==="checkoutModal")directOrder=null;
+}
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape")document.querySelectorAll(".modal.show").forEach(m=>closeModal(m.id));
+});
 function goCheckout(){
   if(!Object.keys(cart).length){alert("Please add a product to your cart first.");return;}
+  directOrder=null;
   closeModal("cartModal");document.getElementById("checkoutModal").classList.add("show");
 }
-function orderLines(){return products.filter(p=>cart[p.id]).map(p=>`${p.name} (ID ${p.id})${selectedSizes[p.id]?` | Size: ${selectedSizes[p.id]}`:""} x ${cart[p.id]} = ${money(p.price*cart[p.id])}`).join("\n");}
+function orderLines(){return currentOrder().map(i=>`${i.p.name} (ID ${i.p.id})${i.size?` | Size: ${i.size}`:""} x ${i.qty} = ${money(i.p.price*i.qty)}\nLink: ${makeProductLink(i.p.id)}`).join("\n\n");}
 
 function openAdmin(){document.getElementById("adminModal").classList.add("show");if(auth&&auth.currentUser&&auth.currentUser.uid===ADMIN_UID)showAdminWorkspace();else showAdminLogin();}
 // Admin button is hidden on the normal public storefront. Add ?manage=1 to the site URL to reveal it.
@@ -392,7 +419,7 @@ function sizeTypeForCategory(category){
   const c=(category||"").toLowerCase();
   if(/footwear|shoe|sandal|slipper/.test(c))return "footwear";
   if(/clothing|fashion|dress|apparel/.test(c))return "clothing";
-  if(/kids|baby|toy/.test(c))return "kids";
+  if(/kids|baby/.test(c))return "kids";
   return "none";
 }
 function renderAdminSizeOptions(existing=[]){
@@ -490,16 +517,17 @@ async function deleteProduct(id){
   catch(e){alert("Delete ചെയ്യാൻ കഴിഞ്ഞില്ല: "+e.message);}
 }
 async function loadCloudProducts(){
-  if(!db)return;
+  if(!db){productsLoading=false;renderProducts();return;}
   try{
     const snap=await db.collection("products").get();
-    if(!snap.empty){
-      const remote=snap.docs.map(doc=>{const d=doc.data();return {...d,id:d.id??doc.id,image:d.image||(d.images||[])[0]||""};});
-      products.splice(0,products.length,...remote);
-      if(!products.length)activeCategory="All";
-      renderCategories();renderProducts();updateCart();openProductFromUrl();
-    } else { openProductFromUrl(); }
+    const remote=snap.docs.map(doc=>{const d=doc.data();return {...d,id:d.id??doc.id,image:d.image||(d.images||[])[0]||""};});
+    products.splice(0,products.length,...remote);
+    if(!products.length)activeCategory="All";
   }catch(e){console.warn("Products cloud load failed:",e.message);}
+  finally{
+    productsLoading=false;
+    renderCategories();renderProducts();updateCart();openProductFromUrl();
+  }
 }
 if(cloudReady){
   loadShopSettings();loadCloudProducts();
@@ -508,20 +536,20 @@ if(cloudReady){
 
 document.getElementById("checkoutForm").addEventListener("submit",function(e){
   e.preventDefault();
-  if(!Object.keys(cart).length){alert("Your cart is empty.");return;}
+  const order=currentOrder();
+  if(!order.length){alert("Your order is empty.");return;}
   const name=document.getElementById("customerName").value.trim();
   const phone=document.getElementById("customerPhone").value.trim();
   const address=document.getElementById("customerAddress").value.trim();
   const pin=document.getElementById("customerPincode").value.trim();
-  const payment=document.querySelector('input[name="payment"]:checked').value;
   if(!name||!phone||!address||!pin){alert("Please fill in all required fields.");return;}
-  if(payment==="UPI"&&!SHOP.upiId){
-    alert("UPI is not configured yet. Please choose Cash on Delivery for now. Add your real UPI ID in the SHOP settings before enabling prepaid payment.");
-    return;
-  }
-  const paymentInfo=payment==="COD"?"Cash on Delivery":"Prepaid UPI selected — seller must verify receipt before confirming payment";
-  const msg=`NEW ORDER - ${SHOP.shopName}\n\nCustomer: ${name}\nPhone: ${phone}\nAddress: ${address}\nPIN Code: ${pin}\n\nProducts:\n${orderLines()}\n\nTotal before delivery: ${money(total())}\nPayment: ${paymentInfo}\n\nPlease confirm product availability and delivery charges.`;
+  const msg=`NEW ORDER - ${SHOP.shopName}\n\nCustomer: ${name}\nPhone: ${phone}\nAddress: ${address}\nPIN Code: ${pin}\n\nProducts:\n${orderLines()}\n\nTotal before delivery: ${money(orderTotal())}\nPayment: Cash on Delivery\n\nPlease confirm product availability and delivery charges.`;
   openWhatsApp(msg);
+  if(directOrder){directOrder=null;}else{cart={};}
+  updateCart();
+  document.getElementById("checkoutModal").classList.remove("show");
+  this.reset();
+  alert("നന്ദി! WhatsApp തുറന്നുവരുന്ന സന്ദേശം 'Send' ചെയ്താൽ മാത്രമേ ഓർഡർ ഞങ്ങളിലേക്ക് എത്തുകയുള്ളൂ.");
 });
 document.getElementById("searchInput").addEventListener("input",renderProducts);
 document.getElementById("year").textContent=new Date().getFullYear();
