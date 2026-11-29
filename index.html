@@ -31,6 +31,7 @@ main{max-width:1250px;margin:auto;padding:22px 4%}
 .sectionhead{display:flex;justify-content:space-between;align-items:center;margin:28px 0 15px;gap:10px}
 .sectionhead h2{font-size:22px;margin:0 0 5px}
 .muted{color:var(--muted);font-size:13px}
+.banner-wrap a{display:block}.banner-img{width:100%;height:auto;display:block;border-radius:20px}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .product{background:#fff;border:1px solid #e9eeeb;border-radius:13px;overflow:hidden;display:flex;flex-direction:column}
 .product img{width:100%;aspect-ratio:1/1;object-fit:cover;background:#eee}
@@ -107,7 +108,8 @@ footer p{font-size:13px;line-height:1.7;color:#d4e4dc}
 </header>
 <nav id="categories"></nav>
 <main>
-  <section class="hero">
+  <div id="bannerWrap" class="banner-wrap" style="display:none"></div>
+  <section class="hero" id="heroSection" style="display:none">
     <div><span class="tag">YOUR EVERYDAY STORE</span><h1>Shopping made<br>simple!</h1>
       <p>Discover products for you and your family.<br>Choose your favourites and order easily on WhatsApp.</p>
       <button onclick="document.getElementById('productsSection').scrollIntoView({behavior:'smooth'})">Shop Now ↓</button>
@@ -166,7 +168,15 @@ footer p{font-size:13px;line-height:1.7;color:#d4e4dc}
   </div>
   <div id="adminWorkspace" style="display:none">
     <p class="notice">പുതിയ ഉൽപ്പന്നങ്ങൾ, വില, വിഭാഗം, വിവരണം, ചിത്രങ്ങളുടെ URL എന്നിവ ഇവിടെ നിയന്ത്രിക്കാം. ചിത്രങ്ങൾക്ക് Cloudinary സൗജന്യ അക്കൗണ്ടിലെ Unsigned Upload Preset ക്രമീകരിക്കണം.</p>
-    <div class="field" style="border:1px solid #dce5df;border-radius:12px;padding:15px;margin:18px 0"><h3>Website Settings</h3><div class="field"><label>WhatsApp Number (country code സഹിതം, digits മാത്രം)</label><input id="shopWhatsAppInput" type="tel" placeholder="916235830017"></div><div class="field"><label>Website Logo</label><div id="shopLogoPreview" style="margin:8px 0"></div><input id="shopLogoFile" type="file" accept="image/*"></div><button class="primary" onclick="saveShopSettings()">Save Website Settings</button><small class="muted">WhatsApp നമ്പറും Logo-യും ഇവിടെ മാറ്റി സൂക്ഷിക്കാം.</small></div>
+    <div class="field" style="border:1px solid #dce5df;border-radius:12px;padding:15px;margin:18px 0"><h3>Website Settings</h3><div class="field"><label>WhatsApp Number (country code സഹിതം, digits മാത്രം)</label><input id="shopWhatsAppInput" type="tel" placeholder="916235830017"></div><div class="field"><label>Website Logo</label><div id="shopLogoPreview" style="margin:8px 0"></div><input id="shopLogoFile" type="file" accept="image/*"></div><div class="field" style="border-top:1px solid #dce5df;padding-top:14px;margin-top:14px"><h3>Home Page Banner</h3>
+      <label style="display:flex;gap:8px;align-items:center;font-weight:bold"><input type="checkbox" id="shopBannerEnabled" style="width:auto"> ഹോം പേജിൽ ബാനർ കാണിക്കുക</label>
+      <small class="muted">ടിക്ക് മാറ്റിയാൽ ബാനർ പൂർണ്ണമായും മറയും. ചിത്രം ഇല്ലെങ്കിൽ സാധാരണ "Shopping made simple" ബാനർ കാണിക്കും.</small>
+      <div id="shopBannerPreview" style="margin:10px 0"></div>
+      <label>ബാനർ ചിത്രം (Canva തുടങ്ങിയവയിൽ ഡിസൈൻ ചെയ്തത്; ശുപാർശ: 1600×600)</label><input id="shopBannerFile" type="file" accept="image/*">
+      <label style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" id="shopBannerRemove" style="width:auto"> നിലവിലെ ബാനർ ചിത്രം നീക്കം ചെയ്യുക</label>
+      <label style="margin-top:8px">ബാനറിൽ ക്ലിക്ക് ചെയ്താൽ പോകേണ്ട ലിങ്ക് (ഓപ്ഷണൽ)</label><input id="shopBannerLink" type="url" placeholder="https://...">
+    </div>
+    <button class="primary" onclick="saveShopSettings()">Save Website Settings</button><small class="muted">WhatsApp നമ്പറും Logo-യും ഇവിടെ മാറ്റി സൂക്ഷിക്കാം.</small></div>
     <div class="field"><label>ഓൺലൈൻ ഷോപ്പിംഗ് പ്ലാറ്റ്ഫോമുകൾ — വിലയും ഉൽപ്പന്ന വിവരങ്ങളും പരിശോധിക്കാൻ</label>
       <div class="platform-shortcuts">
         <a href="https://www.meesho.com/" target="_blank" rel="noopener noreferrer">Meesho</a>
@@ -196,6 +206,7 @@ footer p{font-size:13px;line-height:1.7;color:#d4e4dc}
       <div class="field"><label>Old Price (₹)</label><input id="apOld" type="number" min="0" step="1"></div>
       <div class="field"><label>Tag</label><input id="apTag" maxlength="40" placeholder="Popular"></div>
       <div class="field"><label>Stock / Short note</label><input id="apNote" maxlength="160"></div>
+      <div class="field"><label>Display Position (1 = ഏറ്റവും ആദ്യം)</label><input id="apOrder" type="number" min="1" step="1" placeholder="ശൂന്യം = സാധാരണ ക്രമം"><small class="muted">ഓഫർ ഉള്ള ഉൽപ്പന്നങ്ങൾക്ക് 1, 2, 3... നൽകിയാൽ അവ ഏറ്റവും മുന്നിൽ വരും. ഒഴിവാക്കാൻ ശൂന്യമാക്കുക.</small></div>
     </div>
     <div class="field"><label>Product Description</label><textarea id="apDescription" maxlength="1500"></textarea></div>
     <div class="field"><label>Image URLs (ഓരോ വരിയിലും ഒരു URL; 4–5 ചിത്രങ്ങൾ നൽകാം)</label><textarea id="apImages" placeholder="https://...&#10;https://..."></textarea></div>
@@ -245,10 +256,11 @@ try {
   }
 } catch (err) { console.warn("Firebase initialization:", err); }
 let productsLoading = cloudReady;
+let settingsLoaded = !cloudReady;
 
 /* Products load from Firestore. (ഡെമോ ഉൽപ്പന്നങ്ങൾ ഒഴിവാക്കി.) */
 const products = [];
-SHOP.logoUrl="";
+SHOP.logoUrl="";SHOP.bannerEnabled=true;SHOP.bannerImage="";SHOP.bannerLink="";
 let cart = {};
 let activeCategory = "All";
 const money = n => "₹" + Number(n).toLocaleString("en-IN");
@@ -389,7 +401,7 @@ function configureAdminButton(){
   if(btn && new URLSearchParams(window.location.search).get("manage")==="1") btn.classList.add("admin-visible");
 }
 function showAdminLogin(){document.getElementById("adminLogin").style.display="block";document.getElementById("adminWorkspace").style.display="none";}
-function showAdminWorkspace(){document.getElementById("adminLogin").style.display="none";document.getElementById("adminWorkspace").style.display="block";document.getElementById("shopWhatsAppInput").value=SHOP.whatsapp;renderShopLogo();renderAdminList();}
+function showAdminWorkspace(){document.getElementById("adminLogin").style.display="none";document.getElementById("adminWorkspace").style.display="block";document.getElementById("shopWhatsAppInput").value=SHOP.whatsapp;renderShopLogo();fillBannerAdmin();renderAdminList();}
 async function adminLogin(){
   const msg=document.getElementById("adminLoginMessage");
   if(!cloudReady){msg.textContent="Firebase config ചേർത്തിട്ടില്ല. ആദ്യം ഫയലിലെ FIREBASE_CONFIG പൂർത്തിയാക്കണം.";return;}
@@ -402,7 +414,7 @@ async function adminLogin(){
 async function adminLogout(){if(auth)await auth.signOut();showAdminLogin();document.getElementById("adminModal").classList.remove("show");}
 function resetProductForm(){
   editingProductId=null;
-  ["apName","apCategory","apPrice","apOld","apTag","apNote","apDescription","apImages","apImageFiles"].forEach(id=>document.getElementById(id).value="");
+  ["apName","apCategory","apPrice","apOld","apTag","apNote","apOrder","apDescription","apImages","apImageFiles"].forEach(id=>document.getElementById(id).value="");
   document.getElementById("saveProductBtn").textContent="Save Product";
   renderAdminSizeOptions();
 }
@@ -450,7 +462,8 @@ async function saveProduct(){
     const id=editingProductId||String(Date.now());
     const sizes=Array.from(document.querySelectorAll("#apSizeOptions input[type=checkbox]:checked")).map(el=>el.value);
     if(sizeTypeForCategory(category)!=="none"&&!sizes.length&&!confirm("ഈ വിഭാഗത്തിന് സൈസുകൾ തിരഞ്ഞെടുത്തിട്ടില്ല. ഉപഭോക്താവിന് സൈസ് തിരഞ്ഞെടുക്കാൻ കഴിയില്ല. എങ്കിലും സേവ് ചെയ്യണോ?"))return;
-    const data={id,name,category,price,old,tag:document.getElementById("apTag").value.trim()||"Featured",note:document.getElementById("apNote").value.trim(),description:document.getElementById("apDescription").value.trim(),sizes,sourceUrl:"",images:imgs,image:imgs[0]||"",updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
+    const sortOrder=Math.max(0,Math.floor(Number(document.getElementById("apOrder").value)||0));
+    const data={id,name,category,price,old,sortOrder,tag:document.getElementById("apTag").value.trim()||"Featured",note:document.getElementById("apNote").value.trim(),description:document.getElementById("apDescription").value.trim(),sizes,sourceUrl:"",images:imgs,image:imgs[0]||"",updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
     await db.collection("products").doc(String(id)).set(data,{merge:true});
     await loadCloudProducts();resetProductForm();renderAdminList();alert("Product save ചെയ്തു.");
   }catch(e){alert("Save ചെയ്യാൻ കഴിഞ്ഞില്ല: "+e.message);}
@@ -474,7 +487,40 @@ function openProductFromUrl(){
   if(id && products.some(p=>String(p.id)===String(id))) openProduct(id);
 }
 async function loadShopSettings(){
-  if(!db)return;try{const doc=await db.collection("shopSettings").doc("main").get();if(doc.exists){const data=doc.data();if(data.whatsapp)SHOP.whatsapp=String(data.whatsapp).replace(/\D/g,"");if(data.logoUrl)SHOP.logoUrl=data.logoUrl;renderShopLogo();}}catch(e){console.warn("Shop settings load:",e.message);}
+  if(!db){settingsLoaded=true;renderBanner();return;}
+  try{
+    const doc=await db.collection("shopSettings").doc("main").get();
+    if(doc.exists){
+      const data=doc.data();
+      if(data.whatsapp)SHOP.whatsapp=String(data.whatsapp).replace(/\D/g,"");
+      if(data.logoUrl)SHOP.logoUrl=data.logoUrl;
+      SHOP.bannerEnabled=data.bannerEnabled!==false;
+      SHOP.bannerImage=data.bannerImage||"";
+      SHOP.bannerLink=data.bannerLink||"";
+      renderShopLogo();
+    }
+  }catch(e){console.warn("Shop settings load:",e.message);}
+  finally{settingsLoaded=true;renderBanner();}
+}
+function renderBanner(){
+  const hero=document.getElementById("heroSection"),wrap=document.getElementById("bannerWrap");
+  if(!hero||!wrap)return;
+  if(!settingsLoaded||!SHOP.bannerEnabled){hero.style.display="none";wrap.style.display="none";wrap.innerHTML="";return;}
+  if(SHOP.bannerImage){
+    const img=`<img class="banner-img" src="${safeText(SHOP.bannerImage)}" alt="Sainas Mart offers">`;
+    wrap.innerHTML=/^https?:\/\//i.test(SHOP.bannerLink||"")?`<a href="${safeText(SHOP.bannerLink)}">${img}</a>`:img;
+    wrap.style.display="block";hero.style.display="none";
+  }else{
+    wrap.style.display="none";wrap.innerHTML="";hero.style.display="";
+  }
+}
+function fillBannerAdmin(){
+  const en=document.getElementById("shopBannerEnabled");if(!en)return;
+  en.checked=!!SHOP.bannerEnabled;
+  document.getElementById("shopBannerLink").value=SHOP.bannerLink||"";
+  document.getElementById("shopBannerFile").value="";
+  document.getElementById("shopBannerRemove").checked=false;
+  document.getElementById("shopBannerPreview").innerHTML=SHOP.bannerImage?`<img src="${safeText(SHOP.bannerImage)}" alt="Banner preview" style="max-width:100%;border-radius:10px">`:'<span class="muted">ബാനർ ചിത്രം ഇതുവരെ ചേർത്തിട്ടില്ല.</span>';
 }
 function renderShopLogo(){
   const html=SHOP.logoUrl?`<div class="logo-brand"><img class="shop-logo-img" src="${safeText(SHOP.logoUrl)}" alt="Sainas Mart Logo"><div class="logo-brand-name">Sainas <span>Mart</span></div></div>`:'Sainas <span>Mart</span>';
@@ -484,15 +530,25 @@ function renderShopLogo(){
 async function saveShopSettings(){
   if(!auth?.currentUser||auth.currentUser.uid!==ADMIN_UID){alert("ആദ്യം അഡ്മിൻ ആയി login ചെയ്യുക.");return;}if(!db){alert("Firebase ലഭ്യമല്ല.");return;}
   const num=document.getElementById("shopWhatsAppInput").value.trim().replace(/\D/g,"");if(num.length<7){alert("ശരിയായ WhatsApp നമ്പർ നൽകുക.");return;}
-  const file=document.getElementById("shopLogoFile").files[0];let logoUrl=SHOP.logoUrl||"";
-  try{if(file){if(!CLOUDINARY_CLOUD_NAME||!CLOUDINARY_UNSIGNED_PRESET)throw new Error("Cloudinary ക്രമീകരണം ലഭ്യമല്ല.");logoUrl=(await uploadCloudinaryFiles([file]))[0];}
-    await db.collection("shopSettings").doc("main").set({whatsapp:num,logoUrl,updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});SHOP.whatsapp=num;SHOP.logoUrl=logoUrl;renderShopLogo();alert("Website settings സൂക്ഷിച്ചു.");
+  const bannerEnabled=document.getElementById("shopBannerEnabled").checked;
+  const bannerLink=document.getElementById("shopBannerLink").value.trim();
+  if(bannerLink&&!/^https?:\/\//i.test(bannerLink)){alert("ബാനർ ലിങ്ക് https:// ൽ തുടങ്ങണം.");return;}
+  const file=document.getElementById("shopLogoFile").files[0],bannerFile=document.getElementById("shopBannerFile").files[0];
+  let logoUrl=SHOP.logoUrl||"",bannerImage=SHOP.bannerImage||"";
+  try{
+    if((file||bannerFile)&&(!CLOUDINARY_CLOUD_NAME||!CLOUDINARY_UNSIGNED_PRESET))throw new Error("Cloudinary ക്രമീകരണം ലഭ്യമല്ല.");
+    if(file)logoUrl=(await uploadCloudinaryFiles([file]))[0];
+    if(document.getElementById("shopBannerRemove").checked)bannerImage="";
+    if(bannerFile)bannerImage=(await uploadCloudinaryFiles([bannerFile]))[0];
+    await db.collection("shopSettings").doc("main").set({whatsapp:num,logoUrl,bannerEnabled,bannerImage,bannerLink,updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});
+    SHOP.whatsapp=num;SHOP.logoUrl=logoUrl;SHOP.bannerEnabled=bannerEnabled;SHOP.bannerImage=bannerImage;SHOP.bannerLink=bannerLink;
+    renderShopLogo();renderBanner();fillBannerAdmin();alert("Website settings സൂക്ഷിച്ചു.");
   }catch(e){alert("Settings save ചെയ്യാൻ കഴിഞ്ഞില്ല: "+e.message);}
 }
 function renderAdminList(){
   const list=document.getElementById("adminProductList");
   document.getElementById("adminProductCount").textContent=products.length;
-  list.innerHTML=products.map(p=>`<div class="admin-list-row"><img src="${safeText(productImages(p)[0]||"")}" alt=""><div><strong>${safeText(p.name)}</strong><br><span class="muted">${money(p.price)} · ${safeText(p.category)}</span></div><div><button class="backbtn" onclick="editProduct('${String(p.id).replace(/'/g,"")}')">Edit</button><button class="primary" onclick="copyProductLink('${String(p.id).replace(/'/g,"")}')">Copy Product Link</button><button class="remove" onclick="deleteProduct('${String(p.id).replace(/'/g,"")}')">Delete</button></div></div>`).join("");
+  list.innerHTML=products.map(p=>`<div class="admin-list-row"><img src="${safeText(productImages(p)[0]||"")}" alt=""><div><strong>${safeText(p.name)}</strong><br><span class="muted">${money(p.price)} · ${safeText(p.category)}${p.sortOrder>0?` · ⭐ Position ${Number(p.sortOrder)}`:""}</span></div><div><button class="backbtn" onclick="editProduct('${String(p.id).replace(/'/g,"")}')">Edit</button><button class="primary" onclick="copyProductLink('${String(p.id).replace(/'/g,"")}')">Copy Product Link</button><button class="remove" onclick="deleteProduct('${String(p.id).replace(/'/g,"")}')">Delete</button></div></div>`).join("");
 }
 function editProduct(id){
   const p=products.find(x=>String(x.id)===String(id));if(!p)return;
@@ -503,7 +559,7 @@ function editProduct(id){
   categorySelect.value=p.category||"";
   renderAdminSizeOptions(Array.isArray(p.sizes)?p.sizes:[]);
   document.getElementById("apPrice").value=p.price??"";document.getElementById("apOld").value=p.old||"";
-  document.getElementById("apTag").value=p.tag||"";document.getElementById("apNote").value=p.note||"";
+  document.getElementById("apTag").value=p.tag||"";document.getElementById("apNote").value=p.note||"";document.getElementById("apOrder").value=p.sortOrder>0?p.sortOrder:"";
   document.getElementById("apDescription").value=p.description||"";
   document.getElementById("apImages").value=productImages(p).join("\n");
   document.getElementById("saveProductBtn").textContent="Update Product";
@@ -515,12 +571,17 @@ async function deleteProduct(id){
   try{await db.collection("products").doc(String(id)).delete();await loadCloudProducts();renderAdminList();}
   catch(e){alert("Delete ചെയ്യാൻ കഴിഞ്ഞില്ല: "+e.message);}
 }
+/* Display Position ഉള്ള ഉൽപ്പന്നങ്ങൾ ആദ്യം (1,2,3...), ബാക്കിയുള്ളവ സാധാരണ ക്രമത്തിൽ. */
+function sortProducts(){
+  const rank=p=>p.sortOrder>0?Number(p.sortOrder):Infinity;
+  products.sort((a,b)=>{const x=rank(a),y=rank(b);return x===y?0:(x<y?-1:1);});
+}
 async function loadCloudProducts(){
   if(!db){productsLoading=false;renderProducts();return;}
   try{
     const snap=await db.collection("products").get();
     const remote=snap.docs.map(doc=>{const d=doc.data();return {...d,id:d.id??doc.id,image:d.image||(d.images||[])[0]||""};});
-    products.splice(0,products.length,...remote);
+    products.splice(0,products.length,...remote);sortProducts();
     if(!products.length)activeCategory="All";
   }catch(e){console.warn("Products cloud load failed:",e.message);}
   finally{
@@ -552,7 +613,7 @@ document.getElementById("checkoutForm").addEventListener("submit",function(e){
 });
 document.getElementById("searchInput").addEventListener("input",renderProducts);
 document.getElementById("year").textContent=new Date().getFullYear();
-renderCategories();renderProducts();updateCart();configureAdminButton();renderShopLogo();if(!cloudReady)openProductFromUrl();
+renderCategories();renderProducts();updateCart();configureAdminButton();renderShopLogo();renderBanner();if(!cloudReady)openProductFromUrl();
 </script>
 </body>
 </html>
