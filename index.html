@@ -14,7 +14,7 @@ button,input,select,textarea{font:inherit}
 button{cursor:pointer}
 .topbar{background:#164c35;color:#fff;text-align:center;padding:8px 12px;font-size:12px}
 header{background:#fff;padding:15px 5%;display:flex;align-items:center;gap:16px;flex-wrap:wrap;box-shadow:0 2px 10px #0000000a}
-.logo{font-size:25px;font-weight:900;color:var(--green);white-space:nowrap}.logo span{color:#e9a400}.shop-logo-img{max-height:64px;max-width:220px;object-fit:contain;vertical-align:middle}
+.logo{font-size:25px;font-weight:900;color:var(--green);white-space:nowrap}.logo span{color:#e9a400}.shop-logo-img{max-height:64px;max-width:100px;object-fit:contain;vertical-align:middle}.logo-brand{display:flex;align-items:center;gap:10px}.logo-brand-name{font-size:25px;font-weight:900;color:var(--green);white-space:nowrap}.logo-brand-name span{color:#e9a400}
 .search{flex:1;min-width:190px;display:flex}
 .search input{width:100%;padding:12px;border:1px solid #dce4de;border-radius:9px 0 0 9px;outline:none}
 .search button{background:var(--green);color:#fff;border:0;padding:0 17px;border-radius:0 9px 9px 0}
@@ -451,7 +451,7 @@ async function loadShopSettings(){
   if(!db)return;try{const doc=await db.collection("shopSettings").doc("main").get();if(doc.exists){const data=doc.data();if(data.whatsapp)SHOP.whatsapp=String(data.whatsapp).replace(/\D/g,"");if(data.logoUrl)SHOP.logoUrl=data.logoUrl;renderShopLogo();}}catch(e){console.warn("Shop settings load:",e.message);}
 }
 function renderShopLogo(){
-  const html=SHOP.logoUrl?`<img class="shop-logo-img" src="${safeText(SHOP.logoUrl)}" alt="Sainas Mart Logo">`:'Sainas <span>Mart</span>';
+  const html=SHOP.logoUrl?`<div class="logo-brand"><img class="shop-logo-img" src="${safeText(SHOP.logoUrl)}" alt="Sainas Mart Logo"><div class="logo-brand-name">Sainas <span>Mart</span></div></div>`:'Sainas <span>Mart</span>';
   ["headerLogo","footerLogo"].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML=html;});
   const preview=document.getElementById("shopLogoPreview");if(preview)preview.innerHTML=SHOP.logoUrl?`<img class="shop-logo-img" src="${safeText(SHOP.logoUrl)}" alt="Logo preview">`:'<span class="muted">Custom logo ഇതുവരെ ചേർത്തിട്ടില്ല.</span>';
 }
