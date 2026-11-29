@@ -13,7 +13,7 @@ button,input,select,textarea{font:inherit}
 button{cursor:pointer}
 .topbar{background:#164c35;color:#fff;text-align:center;padding:8px 12px;font-size:12px}
 header{background:#fff;padding:15px 5%;display:flex;align-items:center;gap:16px;flex-wrap:wrap;box-shadow:0 2px 10px #0000000a}
-.logo{font-size:25px;font-weight:900;color:var(--green);white-space:nowrap}.logo span{color:#e9a400}
+.logo{font-size:25px;font-weight:900;color:var(--green);white-space:nowrap}.logo span{color:#e9a400}.shop-logo-img{max-height:64px;max-width:220px;object-fit:contain;vertical-align:middle}
 .search{flex:1;min-width:190px;display:flex}
 .search input{width:100%;padding:12px;border:1px solid #dce4de;border-radius:9px 0 0 9px;outline:none}
 .search button{background:var(--green);color:#fff;border:0;padding:0 17px;border-radius:0 9px 9px 0}
@@ -100,7 +100,7 @@ footer p{font-size:13px;line-height:1.7;color:#d4e4dc}
 <body>
 <div class="topbar">Welcome to Sainas Mart · Happy Shopping!</div>
 <header>
-  <div class="logo">Sainas <span>Mart</span></div>
+  <div class="logo" id="headerLogo">Sainas <span>Mart</span></div>
   <div class="search"><input id="searchInput" placeholder="Search products..." aria-label="Search products"><button onclick="renderProducts()">Search</button></div>
   <button class="cartbtn" onclick="openCart()">🛒 Cart (<span id="cartCount">0</span>)</button>
 </header>
@@ -122,7 +122,7 @@ footer p{font-size:13px;line-height:1.7;color:#d4e4dc}
   </section>
 </main>
 <footer>
-  <div class="logo" style="color:white">Sainas <span>Mart</span></div>
+  <div class="logo" id="footerLogo" style="color:white">Sainas <span>Mart</span></div>
   <p>Thank you for shopping with us.<br>For product details and delivery charges, contact us on WhatsApp.</p>
   <button class="primary" onclick="contactWhatsApp()">Contact Us on WhatsApp</button>
   <p>© <span id="year"></span> Sainas Mart</p>
@@ -166,6 +166,7 @@ footer p{font-size:13px;line-height:1.7;color:#d4e4dc}
   </div>
   <div id="adminWorkspace" style="display:none">
     <p class="notice">പുതിയ ഉൽപ്പന്നങ്ങൾ, വില, വിഭാഗം, വിവരണം, ചിത്രങ്ങളുടെ URL എന്നിവ ഇവിടെ നിയന്ത്രിക്കാം. ചിത്രങ്ങൾക്ക് Cloudinary സൗജന്യ അക്കൗണ്ടിലെ Unsigned Upload Preset ക്രമീകരിക്കണം.</p>
+    <div class="field" style="border:1px solid #dce5df;border-radius:12px;padding:15px;margin:18px 0"><h3>Website Settings</h3><div class="field"><label>WhatsApp Number (country code സഹിതം, digits മാത്രം)</label><input id="shopWhatsAppInput" type="tel" placeholder="916235830017"></div><div class="field"><label>Website Logo</label><div id="shopLogoPreview" style="margin:8px 0"></div><input id="shopLogoFile" type="file" accept="image/*"></div><button class="primary" onclick="saveShopSettings()">Save Website Settings</button><small class="muted">WhatsApp നമ്പറും Logo-യും ഇവിടെ മാറ്റി സൂക്ഷിക്കാം.</small></div>
     <div class="field"><label>ഓൺലൈൻ ഷോപ്പിംഗ് പ്ലാറ്റ്ഫോമുകൾ — വിലയും ഉൽപ്പന്ന വിവരങ്ങളും പരിശോധിക്കാൻ</label>
       <div class="platform-shortcuts">
         <a href="https://www.meesho.com/" target="_blank" rel="noopener noreferrer">Meesho</a>
@@ -257,6 +258,7 @@ const products = [
   {id:7,name:"Casual Sneakers",category:"Fashion",price:899,old:1299,tag:"Trending",image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80",images:[],description:"Product details available on request."},
   {id:8,name:"Daily Use Backpack",category:"Fashion",price:649,old:899,tag:"Popular",image:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=600&q=80",images:[],description:"Product details available on request."}
 ];
+SHOP.logoUrl="";
 let cart = {};
 let activeCategory = "All";
 const money = n => "₹" + Number(n).toLocaleString("en-IN");
@@ -359,7 +361,7 @@ function configureAdminButton(){
   if(btn && new URLSearchParams(window.location.search).get("manage")==="1") btn.classList.add("admin-visible");
 }
 function showAdminLogin(){document.getElementById("adminLogin").style.display="block";document.getElementById("adminWorkspace").style.display="none";}
-function showAdminWorkspace(){document.getElementById("adminLogin").style.display="none";document.getElementById("adminWorkspace").style.display="block";renderAdminList();}
+function showAdminWorkspace(){document.getElementById("adminLogin").style.display="none";document.getElementById("adminWorkspace").style.display="block";document.getElementById("shopWhatsAppInput").value=SHOP.whatsapp;renderShopLogo();renderAdminList();}
 async function adminLogin(){
   const msg=document.getElementById("adminLoginMessage");
   if(!cloudReady){msg.textContent="Firebase config ചേർത്തിട്ടില്ല. ആദ്യം ഫയലിലെ FIREBASE_CONFIG പൂർത്തിയാക്കണം.";return;}
@@ -444,6 +446,22 @@ function openProductFromUrl(){
   const id=new URLSearchParams(window.location.search).get("product");
   if(id && products.some(p=>String(p.id)===String(id))) openProduct(id);
 }
+async function loadShopSettings(){
+  if(!db)return;try{const doc=await db.collection("shopSettings").doc("main").get();if(doc.exists){const data=doc.data();if(data.whatsapp)SHOP.whatsapp=String(data.whatsapp).replace(/\D/g,"");if(data.logoUrl)SHOP.logoUrl=data.logoUrl;renderShopLogo();}}catch(e){console.warn("Shop settings load:",e.message);}
+}
+function renderShopLogo(){
+  const html=SHOP.logoUrl?`<img class="shop-logo-img" src="${safeText(SHOP.logoUrl)}" alt="Sainas Mart Logo">`:'Sainas <span>Mart</span>';
+  ["headerLogo","footerLogo"].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML=html;});
+  const preview=document.getElementById("shopLogoPreview");if(preview)preview.innerHTML=SHOP.logoUrl?`<img class="shop-logo-img" src="${safeText(SHOP.logoUrl)}" alt="Logo preview">`:'<span class="muted">Custom logo ഇതുവരെ ചേർത്തിട്ടില്ല.</span>';
+}
+async function saveShopSettings(){
+  if(!auth?.currentUser||auth.currentUser.uid!==ADMIN_UID){alert("ആദ്യം അഡ്മിൻ ആയി login ചെയ്യുക.");return;}if(!db){alert("Firebase ലഭ്യമല്ല.");return;}
+  const num=document.getElementById("shopWhatsAppInput").value.trim().replace(/\D/g,"");if(num.length<7){alert("ശരിയായ WhatsApp നമ്പർ നൽകുക.");return;}
+  const file=document.getElementById("shopLogoFile").files[0];let logoUrl=SHOP.logoUrl||"";
+  try{if(file){if(!CLOUDINARY_CLOUD_NAME||!CLOUDINARY_UNSIGNED_PRESET)throw new Error("Cloudinary ക്രമീകരണം ലഭ്യമല്ല.");logoUrl=(await uploadCloudinaryFiles([file]))[0];}
+    await db.collection("shopSettings").doc("main").set({whatsapp:num,logoUrl,updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});SHOP.whatsapp=num;SHOP.logoUrl=logoUrl;renderShopLogo();alert("Website settings സൂക്ഷിച്ചു.");
+  }catch(e){alert("Settings save ചെയ്യാൻ കഴിഞ്ഞില്ല: "+e.message);}
+}
 function renderAdminList(){
   const list=document.getElementById("adminProductList");
   document.getElementById("adminProductCount").textContent=products.length;
@@ -483,7 +501,7 @@ async function loadCloudProducts(){
   }catch(e){console.warn("Products cloud load failed:",e.message);}
 }
 if(cloudReady){
-  loadCloudProducts();
+  loadShopSettings();loadCloudProducts();
   auth.onAuthStateChanged(user=>{if(user&&user.uid===ADMIN_UID&&document.getElementById("adminModal").classList.contains("show"))showAdminWorkspace();});
 }
 
@@ -506,7 +524,7 @@ document.getElementById("checkoutForm").addEventListener("submit",function(e){
 });
 document.getElementById("searchInput").addEventListener("input",renderProducts);
 document.getElementById("year").textContent=new Date().getFullYear();
-renderCategories();renderProducts();updateCart();configureAdminButton();if(!cloudReady)openProductFromUrl();
+renderCategories();renderProducts();updateCart();configureAdminButton();renderShopLogo();if(!cloudReady)openProductFromUrl();
 </script>
 </body>
 </html>
