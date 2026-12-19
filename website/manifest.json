@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "Sainas Mart Online Shopping",
+  "short_name": "Sainas Mart",
+  "description": "Browse products and order on WhatsApp.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f8f5",
+  "theme_color": "#154c39",
+  "icons": [
+    {"src":"./icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"./icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},
+    {"src":"./icon-maskable.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+  ]
+}
