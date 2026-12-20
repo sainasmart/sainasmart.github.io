@@ -2,7 +2,7 @@
    Firebase, authentication, WhatsApp, Cloudinary and order data are never cached here. */
 const BASE = self.registration.scope;
 const PREFIX = "sainas-mart-shell-" + encodeURIComponent(BASE) + "-";
-const CACHE = PREFIX + "v3.0-20261220-private-orders";
+const CACHE = PREFIX + "v3.2-20261220-orders-receipt";
 const STATIC = ["index.html","sainas-emblem.webp","manifest.json","icon-192.png","icon-512.png","icon-maskable.png","apple-touch-icon.png"].map(p=>new URL(p,BASE).href);
 self.addEventListener("install",event=>{
   event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(STATIC)).then(()=>self.skipWaiting()));
