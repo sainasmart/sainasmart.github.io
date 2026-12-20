@@ -43,6 +43,8 @@ main.wrap{padding-top:24px;padding-bottom:35px}.hero{background:linear-gradient(
 .benefit-track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .benefit{padding:11px 14px}
 .benefit .icon{flex-shrink:0}
+.benefit-inner{display:contents}
+.benefit .service-icon img{width:23px;height:23px;object-fit:contain;display:block}
 .benefit-clone,.benefits-pause{display:none}
 /* V2.2: a compact, single-line offer clock, over the existing image frame. */
 .timer{display:inline-flex;align-items:center;justify-content:flex-start;flex-wrap:nowrap;gap:6px;background:transparent;color:#a34c26;padding:0;border-radius:0;font-size:12px;font-weight:700;white-space:nowrap;max-width:100%}
@@ -53,7 +55,6 @@ main.wrap{padding-top:24px;padding-bottom:35px}.hero{background:linear-gradient(
 .product-media .media-timer{position:absolute;bottom:6px;left:5px;right:5px;display:flex;justify-content:center;gap:4px;width:auto;pointer-events:none;z-index:1;overflow:hidden}
 .media-timer .timer-label{flex-shrink:0;background:#a52e35;color:#fff;padding:5px 6px;border-radius:6px;font-weight:800;font-size:11px;line-height:1.2;box-shadow:0 1px 4px #0002}
 .media-timer .timer-clock{box-shadow:0 1px 4px #0002}
-.media-timer .short-label{display:none}
 .media-timer .timer-value.long-hours{font-size:12px}
 #detailTimer .timer{margin:4px 0}
 @keyframes benefitCycle{0%,25%{transform:translateX(0)}33%,58%{transform:translateX(-100%)}66%,91%{transform:translateX(-200%)}100%{transform:translateX(-300%)}}
@@ -63,12 +64,16 @@ main.wrap{padding-top:24px;padding-bottom:35px}.hero{background:linear-gradient(
  .banner-arrow{width:28px;height:28px;font-size:18px}.banner-arrow.prev{left:6px}.banner-arrow.next{right:6px}
  .banner-pause{right:6px;top:6px;width:26px;height:26px;font-size:11px}
  .dots{bottom:5px;padding:4px 6px;gap:5px}.dots button{width:6px;height:6px}.dots button.active{width:13px}
- .benefits{position:relative;overflow:hidden;margin:7px 0 12px;border:1px solid var(--line);border-radius:9px;background:#fff;padding-right:32px}
+ /* V2.4: centered, compact service pills with a consistent store brand color. */
+ .benefits{position:relative;overflow:hidden;margin:7px 0 9px;border:0;border-radius:0;background:transparent;padding:0;box-shadow:none}
  .benefit-track{display:flex;width:100%;gap:0;animation:benefitCycle 12s infinite}
- .benefit{flex:0 0 100%;min-width:0;justify-content:center;padding:6px 5px;gap:7px;border:0;border-radius:0;background:transparent;text-align:center;white-space:nowrap}
- .benefit .icon{width:24px;height:24px;font-size:13px}.benefit strong{font-size:12px}.benefit small{display:none}
+ .benefit{flex:0 0 100%;min-width:0;min-height:35px;justify-content:center;padding:1px 0 2px;gap:0;border:0;border-radius:0;background:transparent;text-align:center;white-space:nowrap}
+ .benefit-inner{display:flex;align-items:center;justify-content:center;gap:8px;width:72%;max-width:270px;min-width:0;min-height:32px;padding:4px 10px;background:var(--g);color:#fff;border:1px solid #b9a05d;border-radius:9px;box-shadow:0 1px 3px #164b3220}
+ .benefit .service-icon{width:20px;height:20px;background:transparent;border:0;box-shadow:none;flex-shrink:0}
+ .benefit .service-icon img{width:20px;height:20px;filter:brightness(0) invert(1)}
+ .benefit strong{font-size:14px;font-weight:750;line-height:1.2;letter-spacing:-.15px}.benefit small{display:none}
  .benefit-clone{display:flex}
- .benefits-pause{position:absolute;right:3px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:26px;height:26px;border-radius:6px;background:#f0f5ef;color:var(--dark);font-weight:800;font-size:12px}
+ .benefits-pause{position:absolute;right:4px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:25px;height:25px;border:1px solid #b5d7c6;border-radius:6px;background:#f2f7f4;color:var(--g);font-weight:800;font-size:11px;box-shadow:none}
  .benefits.is-paused .benefit-track{animation-play-state:paused}
  .sectionhead{margin:14px 0 10px}
  .product-media .media-timer{bottom:5px;left:4px;right:4px;gap:3px}
@@ -80,19 +85,45 @@ main.wrap{padding-top:24px;padding-bottom:35px}.hero{background:linear-gradient(
  .timer{flex-wrap:nowrap}
 }
 @media(max-width:440px){
- .media-timer .full-label{display:none}
- .media-timer .short-label{display:inline}
+ .product-media .media-timer{left:3px;right:3px;gap:3px;font-family:Arial,sans-serif}
+ .media-timer .timer-label{font-size:10px;padding-inline:4px;letter-spacing:-.2px}
+ .media-timer .timer-clock{padding-inline:4px;gap:2px}
+ .media-timer strong.timer-value{font-size:11.5px;letter-spacing:-.3px}
+ .media-timer .timer-icon{font-size:11px}
 }
 @media(max-width:380px){
- .media-timer .timer-clock{padding-inline:4px}
+ .media-timer .timer-label{font-size:9.5px}
  .media-timer .timer-icon{display:none}
- .media-timer strong.timer-value{font-size:11.5px}
  .media-timer .timer-value.long-hours{font-size:10px}
+}
+@media(max-width:350px){
+ .product-media .media-timer{left:2px;right:2px;gap:2px}
+ .media-timer .timer-label{font-size:8.5px;padding-inline:3px}
+ .media-timer .timer-clock{padding-inline:3px}
+ .media-timer strong.timer-value{font-size:10.5px}
+ .media-timer .timer-value.long-hours{font-size:9px}
 }
 @media(prefers-reduced-motion:reduce){
  .banner-layer{animation:none!important}
  .benefits:not(.motion-enabled) .benefit-track{animation:none}
 }
+/* Service pictograms: rasterized from Lucide.
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+*/
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -110,7 +141,7 @@ main.wrap{padding-top:24px;padding-bottom:35px}.hero{background:linear-gradient(
 <main class="wrap">
 <div id="bannerWrap" class="banner" hidden></div>
 <section class="hero" id="heroSection" hidden><div><h1>Shopping<br>made simple.</h1><p>Discover products for you and your family. Choose your favourites and order easily on WhatsApp.</p><button class="primary" onclick="document.getElementById('productsSection').scrollIntoView()">Shop now →</button></div><img src="https://images.unsplash.com/photo-1607082349566-187342175e2f?auto=format&fit=crop&w=650&q=80" alt="Shopping bags" onerror="this.hidden=true"></section>
-<div class="benefits" id="benefitsStrip"><div class="benefit-track"><div class="benefit"><span class="icon">🛍</span><div><strong>Easy ordering</strong><small>One item or a full shopping cart</small></div></div><div class="benefit"><span class="icon">₹</span><div><strong>Cash on delivery</strong><small>Pay when your order arrives, if confirmed</small></div></div><div class="benefit"><span class="icon">💬</span><div><strong>WhatsApp support</strong><small>Ask about products and delivery</small></div></div><div class="benefit benefit-clone" aria-hidden="true"><span class="icon">🛍</span><div><strong>Easy ordering</strong></div></div></div><button type="button" class="benefits-pause" id="benefitsPause" aria-label="Pause service notices" onclick="toggleBenefitsPause()">Ⅱ</button></div>
+<div class="benefits" id="benefitsStrip"><div class="benefit-track"><div class="benefit"><div class="benefit-inner"><span class="icon service-icon" aria-hidden="true"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAACXBIWXMAAAsTAAALEwEAmpwYAAAFf0lEQVR4nO2dWYhcRRSGyywaxeAy6aqeSTSgo2gCvoyCC9jqTJ9zNTH40oJIHOee0x2MisYQXEBbUdGnKIi+iaAPSnxzARcQBYkRDL4oqJBMQF/cBzQucXSkZnAbO1013fd23apbH5yXEOi/6tzlnL/q1ggRiUQixWT9ZG1VNb1qvZwaP+NoMbJ1fMi1zuCoTiUbFMFrivA3xThnCkl4UDI0XesOAsW4URHO2Ex8h3jAtX7vmb/ye5v8OX3H6MeS6zF4/cxXDLM9J0A/jhhudz0Obzn9pk2n9DP5CwnAF1yPw2skwXRfCSCYdj0Gr5EMrb7vArpCuR6H1+hqpq93AdWvdj0G79HVTLWZbFcED0vCR/8KxfCsRRIecq0/WE6arJ2sCH7vfgfAm651Bo1k+MTQD8yIdnuZa53BYvMYGm7BOa51BotivNmUgCrVJ13rDJZqOnG+xYv4Kdc6w6U1tlIS/GRoyPa7lhk0imGv4UV8ZLi1+QTXOoNFET5megxVqH6Ja53BIhmvM1sS9R2udQbdKRsTEJ3RfJEMX3VPABzqtp4syxB5GpOS4ZV+nVNVgtAXqiS4T1eP2SaA8F7Xg1MehWTYk2kCKozoelDKs9BzlvUS5h+uB6U8Csn4hBioMxpj7j8JIHgm0wRYLtDE4L/vgHsG7ozGwH/mIIXLM01AtZlcECcYLS8ymK1sr52YaQI2NBrHSsafu754CL7797pyiKEsvDFF+KHIA0XwnuGHj6zb0TheBEylCRcbKyCCJ3P5cUXwuOnHtUARMJJgp3EOUtyaz49HZ1RIwheNCSAYzScB0RkVkuBzw+PnayHEMbkkYD4JhF92F4AHRaCM3AinWXTAL+UqwsYZDXXPqGK81qICujtXEdputaiDN4sAUXYl6GW5irByRgkeFAGiTGV4Hg1Yxz2jZmf0DREYo7cmx0mCX5w0YItRBJ+Wbc+oTPGiwmxSK+OeUcl4h7MGbDGK4BajGIYbREBIlw1YL85obn5IURswxm9ybcCWvGeU8QNRpgaM8OWBiiqTM1qlpDHwFTATZXJGFePuga+AmSiTM6qK0IAtptJKzrR4ET8vPGe0SA1YGZ1RWaQG7H/iGF4N3RmVNg2Yq56nDM6oZNhjGuOabRNnORFXBmdUFqoB680ZfV14ylA6MVK4BmzJzijj9746o4VswBajGJ4zi0wuFB4iGZ82ji1Nxp2KtNwz+q4+Jk14Vn5Khl8NBcbsULpltVOh2oK1SMCcNudkCtfoBs7591xdYuE0SbhLEf5gfv7D26IISIaPbZKgAgvZxNtEEdCHubqeDDXoIJzRXw6JQtAaW6kIPyvV1c+Oq59Oq2RG04rDCEm4T2/XF0VDpZAajzlj7+PAWk7WiaIiGa43l2/oZUiCj07dtmmtKDqSkvN02el6wlRmMX+0526/lljb7WW67peMb9kej1+00FvNtdc/sO0meTGUblldSeugy1VdPbj+zuuowfiI9v/1BqthhjFfPaxIJBKJRCKRiNA7BqrNpKbDh3raN72daddWKIY79WF+HZqbaUV4v/OVJJ/1dkN/GSMZ3zd2mgRfaAc16s168gkOL6HVP1yliXNdJcE3vd1p11Zon7wHv2V/5sc8hqjXhH6G9mF87Yp6Hf5dMslwaNAJ8E2vsXTr2/qdGtzfpvRNrxF9PkL3Kwa/1ceZdfs/uu6Oeh0mQOV9yIXHejPbHacKckv7ptcK/TlSHwM6EPX2iW7Xe76aCHYOOgG+6TWivRJtLyx9QLBXNBrLo97sdsfZt/aMP67hK88e9OT7qteK+W3ejO+Yb2PcV4QjbXzTa0ejsVzbC51ezHLh33a5eOwEo3cp6A8yqnqBI61fWrjSLQC9kUgkIsz8CWu1qb7Xwh72AAAAAElFTkSuQmCC" alt="" width="23" height="23"></span><div><strong>Easy Ordering</strong><small>One item or a full shopping cart</small></div></div></div><div class="benefit"><div class="benefit-inner"><span class="icon service-icon" aria-hidden="true"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAACXBIWXMAAAsTAAALEwEAmpwYAAAFJklEQVR4nO2dz4scRRTHa1cv/ow/MvV6JSd/B4/idSeQnfd6wURE14NJEOfVzGr0IqLgxfFHkPwPxoNEjRoNogFl9RxE8SiYgwpijN4Uf4Ah2ZHaWdcfmZmuma7qqt59H6jLHLq/r77V9bq6a14rJQiCIAiCIAiCIAiCkDY7nli6bK6Lt2edvJlxvhS1dfKm1WI1qc1M42DzSmB8HAx+AkznwFA/qcZ0Dhg/BkOPwf7WFWrT0OvNNhgfBYNno3eycW14Vht6RCk1ozbBqD8Rv0NpqqYNnrxuX361qmvna8YvYncilDaBPq/flNTrzQLje7E7D3w1xhM2JlUXsk5+MHqnGd9XAnZVbeb9WiVccjOA6afr23uvUqkzuNWM32EQoNkrW6XO+r10QTB4Hgwe1Qb3xV6Iac73A9NrwHjBwYQVlTJz3bsvL15k4Xlt8ntVYjQ6eF+RCdrgnzZGlSo3tOk2h9F/VCUKML5RpH/78sItKlWAaVdxMsMHVaJoOx0VDSCmXSpVgFt7igNo7VGJAjXXX/sAoOb6ax8A1Fx/7QMAB/0Z02GX21ubKxqMN1f6CGMrGAATNm3oO23wpWu7C9vSCGCLGQAbceMPup3vjh9AwgZk3dZSMAMGt+B/aMZWsADqbgB06JmQBgwa/pLxws4wAYgBfbe8gF8FyQl1NyALPAX91wR63/sdUt0NgJBJeHh7vvoAxID+v/pjVRu6RwwIshDD05Un5S1xBbCb/rVH80w/O5nAeHrbQ81rkgogBuBZv51e7DTjaMJHamnpkqQCqBoIoB8YX6wsKYsBQ+j1ZjXTB44GrGamdb+aFjFgOHY7izb4pdtURL+CoTvUNIgBkZOyGOCQlN22v0yXlMWAYsDgC8GSshgQOSmLAZGTshgQOSmLAZNht2i6r5Tp1cIDigFBk/LqnME7xx9MHkWETsofjj2WGBA2KduX+mPXBmJA+KS8ttlrFGJAOTTTcpEBWae1OPIAYkA5SvefGFAOMYDjvlASA1gMiAqIAQ71hQLW94EpDfClL6kpaKO+kP3f8bC/vgao7wMT6A+hLw0Der3Z9VoTP05U34dpuWx9Hxf9ukN7Q+mLbkDZ+kK6ZH0ft72heCqUvqgG+KovpEvU96lic+44ffEM8F1fiKer71PZ7ugR+qIZMKgp53ukYSdZA0boi2JAqPpCeor6PpUaMERfJQboi7Z30yuhgsyYjkxWvoYOV2XAMH22b0oaUFysY7r2T32hCev79Ktp1emzC72RBtiXBSGCG1ZfyKW+D1TU+VXq0w/vvnHsPKoZv/V6QoPHRp7L4NuxDahSn2b6RhUBTM95DvLQyHOZxUOxDahY31OFBtjMDozf1zTAfqr6NNOnzpt1s05+l2b83cuJDb056jya8XhsA6rQpw39Zp+wOnX+hgm8sNO6VloA4wWb0P5/fDD0QBJJOLg+PLXdLN6qpqLXvBSYnrbJo2yQYOj1RpsO2KYZjyXR+Saovq8145Ol/7j3N41uflPWbs0PWfwcCdYxbXx56pqibTqQMT6bMZ6sVF+7NV94q+kT+2TQ1tIJEOAZHy9qUtfnBfuxBN8BaiazVfT5YEYzvuUvQHzX89cvUtdXHns5rr2sKD2y8LMQl3bq+rwwmG/pnRKX9fGQwaWuzxcz9mMJEya+M2ByruiyTl2fH+xIWX9TtmKrll80mga/rdgEGaOieer6vGI3OdnV4No6ot2atxXMU/rw2o7E9QmCIAiCIAiCIAiCICg//AVVcNUBj7o61QAAAABJRU5ErkJggg==" alt="" width="23" height="23"></span><div><strong>Cash on Delivery</strong><small>Pay when your order arrives, if confirmed</small></div></div></div><div class="benefit"><div class="benefit-inner"><span class="icon service-icon" aria-hidden="true"><img src="data:image/png;base64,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" alt="" width="23" height="23"></span><div><strong>WhatsApp Support</strong><small>Ask about products and delivery</small></div></div></div><div class="benefit benefit-clone" aria-hidden="true"><div class="benefit-inner"><span class="icon service-icon" aria-hidden="true"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAACXBIWXMAAAsTAAALEwEAmpwYAAAFf0lEQVR4nO2dWYhcRRSGyywaxeAy6aqeSTSgo2gCvoyCC9jqTJ9zNTH40oJIHOee0x2MisYQXEBbUdGnKIi+iaAPSnxzARcQBYkRDL4oqJBMQF/cBzQucXSkZnAbO1013fd23apbH5yXEOi/6tzlnL/q1ggRiUQixWT9ZG1VNb1qvZwaP+NoMbJ1fMi1zuCoTiUbFMFrivA3xThnCkl4UDI0XesOAsW4URHO2Ex8h3jAtX7vmb/ye5v8OX3H6MeS6zF4/cxXDLM9J0A/jhhudz0Obzn9pk2n9DP5CwnAF1yPw2skwXRfCSCYdj0Gr5EMrb7vArpCuR6H1+hqpq93AdWvdj0G79HVTLWZbFcED0vCR/8KxfCsRRIecq0/WE6arJ2sCH7vfgfAm651Bo1k+MTQD8yIdnuZa53BYvMYGm7BOa51BotivNmUgCrVJ13rDJZqOnG+xYv4Kdc6w6U1tlIS/GRoyPa7lhk0imGv4UV8ZLi1+QTXOoNFET5megxVqH6Ja53BIhmvM1sS9R2udQbdKRsTEJ3RfJEMX3VPABzqtp4syxB5GpOS4ZV+nVNVgtAXqiS4T1eP2SaA8F7Xg1MehWTYk2kCKozoelDKs9BzlvUS5h+uB6U8Csn4hBioMxpj7j8JIHgm0wRYLtDE4L/vgHsG7ozGwH/mIIXLM01AtZlcECcYLS8ymK1sr52YaQI2NBrHSsafu754CL7797pyiKEsvDFF+KHIA0XwnuGHj6zb0TheBEylCRcbKyCCJ3P5cUXwuOnHtUARMJJgp3EOUtyaz49HZ1RIwheNCSAYzScB0RkVkuBzw+PnayHEMbkkYD4JhF92F4AHRaCM3AinWXTAL+UqwsYZDXXPqGK81qICujtXEdputaiDN4sAUXYl6GW5irByRgkeFAGiTGV4Hg1Yxz2jZmf0DREYo7cmx0mCX5w0YItRBJ+Wbc+oTPGiwmxSK+OeUcl4h7MGbDGK4BajGIYbREBIlw1YL85obn5IURswxm9ybcCWvGeU8QNRpgaM8OWBiiqTM1qlpDHwFTATZXJGFePuga+AmSiTM6qK0IAtptJKzrR4ET8vPGe0SA1YGZ1RWaQG7H/iGF4N3RmVNg2Yq56nDM6oZNhjGuOabRNnORFXBmdUFqoB680ZfV14ylA6MVK4BmzJzijj9746o4VswBajGJ4zi0wuFB4iGZ82ji1Nxp2KtNwz+q4+Jk14Vn5Khl8NBcbsULpltVOh2oK1SMCcNudkCtfoBs7591xdYuE0SbhLEf5gfv7D26IISIaPbZKgAgvZxNtEEdCHubqeDDXoIJzRXw6JQtAaW6kIPyvV1c+Oq59Oq2RG04rDCEm4T2/XF0VDpZAajzlj7+PAWk7WiaIiGa43l2/oZUiCj07dtmmtKDqSkvN02el6wlRmMX+0526/lljb7WW67peMb9kej1+00FvNtdc/sO0meTGUblldSeugy1VdPbj+zuuowfiI9v/1BqthhjFfPaxIJBKJRCKRiNA7BqrNpKbDh3raN72daddWKIY79WF+HZqbaUV4v/OVJJ/1dkN/GSMZ3zd2mgRfaAc16s168gkOL6HVP1yliXNdJcE3vd1p11Zon7wHv2V/5sc8hqjXhH6G9mF87Yp6Hf5dMslwaNAJ8E2vsXTr2/qdGtzfpvRNrxF9PkL3Kwa/1ceZdfs/uu6Oeh0mQOV9yIXHejPbHacKckv7ptcK/TlSHwM6EPX2iW7Xe76aCHYOOgG+6TWivRJtLyx9QLBXNBrLo97sdsfZt/aMP67hK88e9OT7qteK+W3ejO+Yb2PcV4QjbXzTa0ejsVzbC51ezHLh33a5eOwEo3cp6A8yqnqBI61fWrjSLQC9kUgkIsz8CWu1qb7Xwh72AAAAAElFTkSuQmCC" alt="" width="23" height="23"></span><div><strong>Easy Ordering</strong></div></div></div></div><button type="button" class="benefits-pause" id="benefitsPause" aria-label="Pause service notices" onclick="toggleBenefitsPause()">Ⅱ</button></div>
 <section id="productsSection"><div class="sectionhead"><div><h2 id="productHeading">All products</h2><span class="muted" id="resultCount" aria-live="polite"></span></div><div class="tools"><select id="sortSelect" aria-label="Sort products"><option value="default">Recommended</option><option value="new">Latest arrivals</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="offer">Active offers</option></select><button class="secondary small" onclick="setCategory('All')">Show all</button></div></div><div class="grid" id="productGrid"><div class="empty">Loading products...</div></div></section>
 <section class="recent" id="recentSection" hidden><div class="sectionhead"><h2>Recently viewed</h2><button class="linkbtn" onclick="clearRecent()">Clear</button></div><div id="recentGrid" class="recent-grid"></div></section>
 </main>
@@ -213,14 +244,14 @@ function stockFor(p,size="",color=""){if(p.stockStatus==="out")return "out";cons
 function available(p,size="",color=""){return !!p&&visible(p)&&stockFor(p,size,color)!=="out"&&(!productSizes(p).length||productSizes(p).includes(size))&&(!productColors(p).length||productColors(p).includes(color))}
 function displayedPrice(p){const vals=[priceFor(p),...(Array.isArray(p.variants)?p.variants.map(v=>priceFor(p,v.size,v.color)):[])];return {price:Math.min(...vals),range:Math.max(...vals)>Math.min(...vals)}}
 function priceHtml(p,size,color,detail=false){const d=detail&&(!productSizes(p).length||size)&&(!productColors(p).length||color)?{price:priceFor(p,size,color),range:false}:displayedPrice(p);const old=Number(p.old)||0;return `<span class="price">${d.range?"From ":""}${money(d.price)}</span>${old>d.price?`<span class="oldprice">${money(old)}</span><span class="discount">${Math.round((1-d.price/old)*100)}% OFF</span>`:""}`}
-function badges(p,showOffer=true){const tag=p.tag&&p.tag!=="Featured"?`<span class="badge gold">${esc(p.tag)}</span>`:"";return tag+(showOffer&&offerStatus(p)==="active"?'<span class="badge offer">Flash offer</span>':"")+(p.stockStatus==="out"?'<span class="badge stock">Out of stock</span>':p.stockStatus==="limited"?'<span class="badge stock">Limited stock</span>':"")}
+function badges(p,showOffer=true){const tag=p.tag&&p.tag!=="Featured"?`<span class="badge gold">${esc(p.tag)}</span>`:"";return tag+(showOffer&&offerStatus(p)==="active"?'<span class="badge offer">Flash Offer</span>':"")+(p.stockStatus==="out"?'<span class="badge stock">Out of stock</span>':p.stockStatus==="limited"?'<span class="badge stock">Limited stock</span>':"")}
 function countdownText(end){const ms=Math.max(0,Math.ceil((end-Date.now())/1000));const d=Math.floor(ms/86400),h=Math.floor(ms%86400/3600),m=Math.floor(ms%3600/60),s=ms%60;return (d?d+"d ":"")+[h,m,s].map(x=>String(x).padStart(2,"0")).join(":")}
 function countdownParts(end){const sec=Math.max(0,Math.ceil((end-Date.now())/1000));return [Math.floor(sec/3600),Math.floor(sec%3600/60),sec%60].map(n=>String(n).padStart(2,"0"))}
 function countdownInline(end){const [h,m,s]=countdownParts(end);return h+"h : "+m+"m : "+s+"s"}
 function countdownHtml(p,onImage=false){
   if(offerStatus(p)!=="active")return "";
   const end=timeMs(p.offer.endAt),hours=countdownParts(end)[0];
-  const label=onImage?'<span class="timer-label"><span class="full-label">Flash offer</span><span class="short-label">Offer</span></span>':'<span class="timer-label">Offer ends in</span>';
+  const label=onImage?'<span class="timer-label">Flash Offer</span>':'<span class="timer-label">Offer ends in</span>';
   return `<span class="timer${onImage?" media-timer":""}" data-end="${end}">${label}<span class="timer-clock"><span class="timer-icon" aria-hidden="true">◷</span><strong class="timer-value${hours.length>2?" long-hours":""}" data-timer-value>${countdownInline(end)}</strong></span></span>`;
 }
 
