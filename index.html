@@ -44,13 +44,18 @@ main.wrap{padding-top:24px;padding-bottom:35px}.hero{background:linear-gradient(
 .benefit{padding:11px 14px}
 .benefit .icon{flex-shrink:0}
 .benefit-clone,.benefits-pause{display:none}
-.timer{display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:8px;color:#a52e35}
-.timer-label{font-size:11px;line-height:1.2;font-weight:700}
-.timer-digits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
-.timer-box{min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:center;background:#a52e35;color:white;border-radius:6px;padding:5px 2px 4px;line-height:1.1}
-.timer-box strong{font-size:clamp(18px,2vw,24px);font-weight:850;letter-spacing:-.5px;font-variant-numeric:tabular-nums;max-width:100%;white-space:nowrap}
-.timer-box small{font-size:9px;font-weight:650;letter-spacing:.25px;color:#fff2ee;margin-top:3px}
-.timer-box strong.long-hours{font-size:clamp(12px,1.5vw,18px);letter-spacing:-.6px}
+/* V2.2: a compact, single-line offer clock, over the existing image frame. */
+.timer{display:inline-flex;align-items:center;justify-content:flex-start;flex-wrap:nowrap;gap:6px;background:transparent;color:#a34c26;padding:0;border-radius:0;font-size:12px;font-weight:700;white-space:nowrap;max-width:100%}
+.timer-clock{display:inline-flex;align-items:center;justify-content:center;gap:4px;background:#fff0d9;color:#9a411d;border-radius:6px;padding:5px 7px;min-width:0;white-space:nowrap;line-height:1.15}
+.timer-icon{flex-shrink:0;font-size:14px;line-height:1}
+.timer strong.timer-value{font-size:14px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.25px;white-space:nowrap;line-height:1.2}
+.timer .timer-label{font-size:12px;line-height:1.2;color:#884322;white-space:nowrap}
+.product-media .media-timer{position:absolute;bottom:6px;left:5px;right:5px;display:flex;justify-content:center;gap:4px;width:auto;pointer-events:none;z-index:1;overflow:hidden}
+.media-timer .timer-label{flex-shrink:0;background:#a52e35;color:#fff;padding:5px 6px;border-radius:6px;font-weight:800;font-size:11px;line-height:1.2;box-shadow:0 1px 4px #0002}
+.media-timer .timer-clock{box-shadow:0 1px 4px #0002}
+.media-timer .short-label{display:none}
+.media-timer .timer-value.long-hours{font-size:12px}
+#detailTimer .timer{margin:4px 0}
 @keyframes benefitCycle{0%,25%{transform:translateX(0)}33%,58%{transform:translateX(-100%)}66%,91%{transform:translateX(-200%)}100%{transform:translateX(-300%)}}
 @media(max-width:720px){
  main.wrap{padding-top:12px}
@@ -66,8 +71,23 @@ main.wrap{padding-top:24px;padding-bottom:35px}.hero{background:linear-gradient(
  .benefits-pause{position:absolute;right:3px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:26px;height:26px;border-radius:6px;background:#f0f5ef;color:var(--dark);font-weight:800;font-size:12px}
  .benefits.is-paused .benefit-track{animation-play-state:paused}
  .sectionhead{margin:14px 0 10px}
- .timer{padding:6px;gap:5px}.timer-label{font-size:10px}
- .timer-box strong{font-size:18px}.timer-box strong.long-hours{font-size:13px}.timer-box small{font-size:8px}
+ .product-media .media-timer{bottom:5px;left:4px;right:4px;gap:3px}
+ .media-timer .timer-label{font-size:10px;padding:4px 5px}
+ .media-timer .timer-clock{padding:4px 5px;gap:3px}
+ .media-timer .timer-icon{font-size:12px}
+ .media-timer strong.timer-value{font-size:12px;letter-spacing:-.3px}
+ .media-timer .timer-value.long-hours{font-size:10.5px}
+ .timer{flex-wrap:nowrap}
+}
+@media(max-width:440px){
+ .media-timer .full-label{display:none}
+ .media-timer .short-label{display:inline}
+}
+@media(max-width:380px){
+ .media-timer .timer-clock{padding-inline:4px}
+ .media-timer .timer-icon{display:none}
+ .media-timer strong.timer-value{font-size:11.5px}
+ .media-timer .timer-value.long-hours{font-size:10px}
 }
 @media(prefers-reduced-motion:reduce){
  .banner-layer{animation:none!important}
@@ -193,10 +213,16 @@ function stockFor(p,size="",color=""){if(p.stockStatus==="out")return "out";cons
 function available(p,size="",color=""){return !!p&&visible(p)&&stockFor(p,size,color)!=="out"&&(!productSizes(p).length||productSizes(p).includes(size))&&(!productColors(p).length||productColors(p).includes(color))}
 function displayedPrice(p){const vals=[priceFor(p),...(Array.isArray(p.variants)?p.variants.map(v=>priceFor(p,v.size,v.color)):[])];return {price:Math.min(...vals),range:Math.max(...vals)>Math.min(...vals)}}
 function priceHtml(p,size,color,detail=false){const d=detail&&(!productSizes(p).length||size)&&(!productColors(p).length||color)?{price:priceFor(p,size,color),range:false}:displayedPrice(p);const old=Number(p.old)||0;return `<span class="price">${d.range?"From ":""}${money(d.price)}</span>${old>d.price?`<span class="oldprice">${money(old)}</span><span class="discount">${Math.round((1-d.price/old)*100)}% OFF</span>`:""}`}
-function badges(p){const tag=p.tag&&p.tag!=="Featured"?`<span class="badge gold">${esc(p.tag)}</span>`:"";return tag+(offerStatus(p)==="active"?'<span class="badge offer">Limited time offer</span>':"")+(p.stockStatus==="out"?'<span class="badge stock">Out of stock</span>':p.stockStatus==="limited"?'<span class="badge stock">Limited stock</span>':"")}
+function badges(p,showOffer=true){const tag=p.tag&&p.tag!=="Featured"?`<span class="badge gold">${esc(p.tag)}</span>`:"";return tag+(showOffer&&offerStatus(p)==="active"?'<span class="badge offer">Flash offer</span>':"")+(p.stockStatus==="out"?'<span class="badge stock">Out of stock</span>':p.stockStatus==="limited"?'<span class="badge stock">Limited stock</span>':"")}
 function countdownText(end){const ms=Math.max(0,Math.ceil((end-Date.now())/1000));const d=Math.floor(ms/86400),h=Math.floor(ms%86400/3600),m=Math.floor(ms%3600/60),s=ms%60;return (d?d+"d ":"")+[h,m,s].map(x=>String(x).padStart(2,"0")).join(":")}
 function countdownParts(end){const sec=Math.max(0,Math.ceil((end-Date.now())/1000));return [Math.floor(sec/3600),Math.floor(sec%3600/60),sec%60].map(n=>String(n).padStart(2,"0"))}
-function countdownHtml(p){if(offerStatus(p)!=="active")return "";const end=timeMs(p.offer.endAt),parts=countdownParts(end);return `<div class="timer" data-end="${end}"><span class="timer-label">Offer ends in</span><div class="timer-digits">${["HRS","MIN","SEC"].map((label,i)=>`<span class="timer-box"><strong data-timer-part="${i}" class="${i===0&&parts[i].length>2?"long-hours":""}">${parts[i]}</strong><small>${label}</small></span>`).join("")}</div></div>`}
+function countdownInline(end){const [h,m,s]=countdownParts(end);return h+"h : "+m+"m : "+s+"s"}
+function countdownHtml(p,onImage=false){
+  if(offerStatus(p)!=="active")return "";
+  const end=timeMs(p.offer.endAt),hours=countdownParts(end)[0];
+  const label=onImage?'<span class="timer-label"><span class="full-label">Flash offer</span><span class="short-label">Offer</span></span>':'<span class="timer-label">Offer ends in</span>';
+  return `<span class="timer${onImage?" media-timer":""}" data-end="${end}">${label}<span class="timer-clock"><span class="timer-icon" aria-hidden="true">◷</span><strong class="timer-value${hours.length>2?" long-hours":""}" data-timer-value>${countdownInline(end)}</strong></span></span>`;
+}
 
 function renderCategories(){const names=["All",...new Set(products.filter(visible).map(p=>p.category).filter(Boolean))];$("categories").innerHTML=names.map(c=>`<button class="${viewMode==="all"&&activeCategory===c?"active":""}" onclick="setCategory(${arg(c)})">${esc(c==="All"?"All products":c)}</button>`).join("")}
 function setCategory(c){activeCategory=c;viewMode="all";$("searchInput").value="";$("sortSelect").value="default";renderCategories();renderProducts()}
@@ -207,7 +233,7 @@ function renderProducts(){const grid=$("productGrid");if(productsLoading){grid.i
  let list=products.filter(p=>visible(p)&&(viewMode!=="wishlist"||wishlist.includes(String(p.id)))&&(activeCategory==="All"||p.category===activeCategory)&&([p.name,p.category,p.tag,p.description].some(x=>String(x||"").toLowerCase().includes(q))));
  if(sort==="low")list.sort((a,b)=>displayedPrice(a).price-displayedPrice(b).price);if(sort==="high")list.sort((a,b)=>displayedPrice(b).price-displayedPrice(a).price);if(sort==="new")list.sort((a,b)=>(timeMs(b.updatedAt)||0)-(timeMs(a.updatedAt)||0));if(sort==="offer")list=list.filter(p=>offerStatus(p)==="active");
  $("productHeading").textContent=viewMode==="wishlist"?"Your wishlist":sort==="offer"?"Limited time offers":activeCategory==="All"?"All products":activeCategory;$("resultCount").textContent=list.length+" "+(list.length===1?"item":"items");
- grid.innerHTML=list.length?list.map(p=>{const pid=arg(p.id),w=wishlist.includes(String(p.id));return `<article class="product"><button class="product-media" onclick="openProduct(${pid})" aria-label="View ${esc(p.name)}">${image(productImages(p)[0],p.name)}<div class="media-tags">${badges(p)}</div></button><button class="wish ${w?"on":""}" aria-label="${w?"Remove from":"Add to"} wishlist" aria-pressed="${w}" onclick="toggleWish(${pid})">${w?"♥":"♡"}</button><div class="productbody"><span class="muted">${esc(p.category)}</span><h3><button class="product-title" onclick="openProduct(${pid})">${esc(p.name)}</button></h3><div>${priceHtml(p)}</div>${countdownHtml(p)}<div class="actions"><button class="secondary" onclick="openProduct(${pid})">Details</button><button class="secondary" onclick="addToCart(${pid})" ${p.stockStatus==="out"?"disabled":""}>＋ Cart</button><button class="primary action-full" onclick="quickOrder(${pid})" ${p.stockStatus==="out"?"disabled":""}>${p.stockStatus==="out"?"Out of stock":"Order on WhatsApp"}</button></div></div></article>`}).join(""):'<div class="empty">No products found.</div>';renderRecent()
+ grid.innerHTML=list.length?list.map(p=>{const pid=arg(p.id),w=wishlist.includes(String(p.id));return `<article class="product"><button class="product-media" onclick="openProduct(${pid})" aria-label="View ${esc(p.name)}">${image(productImages(p)[0],p.name)}<div class="media-tags">${badges(p,false)}</div>${countdownHtml(p,true)}</button><button class="wish ${w?"on":""}" aria-label="${w?"Remove from":"Add to"} wishlist" aria-pressed="${w}" onclick="toggleWish(${pid})">${w?"♥":"♡"}</button><div class="productbody"><span class="muted">${esc(p.category)}</span><h3><button class="product-title" onclick="openProduct(${pid})">${esc(p.name)}</button></h3><div>${priceHtml(p)}</div><div class="actions"><button class="secondary" onclick="openProduct(${pid})">Details</button><button class="secondary" onclick="addToCart(${pid})" ${p.stockStatus==="out"?"disabled":""}>＋ Cart</button><button class="primary action-full" onclick="quickOrder(${pid})" ${p.stockStatus==="out"?"disabled":""}>${p.stockStatus==="out"?"Out of stock":"Order on WhatsApp"}</button></div></div></article>`}).join(""):'<div class="empty">No products found.</div>';renderRecent()
 }
 function renderRecent(){const list=recent.map(getProduct).filter(p=>p&&visible(p)).slice(0,6);$("recentSection").hidden=!list.length;$("recentGrid").innerHTML=list.map(p=>`<button class="recent-item" onclick="openProduct(${arg(p.id)})">${image(productImages(p)[0],p.name)}<div><strong>${esc(p.name)}</strong><br>${money(displayedPrice(p).price)}</div></button>`).join("")}
 function clearRecent(){recent=[];writeLocal("recent",recent);renderRecent()}
@@ -294,7 +320,7 @@ if(matchMedia("(prefers-reduced-motion: reduce)").matches){benefitsPaused=true;$
 $("bannerWrap").addEventListener("touchstart",e=>{const t=e.changedTouches[0];bannerTouch={x:t.clientX,y:t.clientY}},{passive:true});
 $("bannerWrap").addEventListener("touchend",e=>{if(!bannerTouch)return;const t=e.changedTouches[0],dx=t.clientX-bannerTouch.x,dy=t.clientY-bannerTouch.y;bannerTouch=null;if(liveBanners().length>1&&Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.3){if(e.cancelable)e.preventDefault();moveBanner(dx<0?1:-1)}},{passive:false});
 $("bannerWrap").addEventListener("touchcancel",()=>{bannerTouch=null});
-function dynamicTick(){document.querySelectorAll(".timer[data-end]").forEach(timer=>{const parts=countdownParts(Number(timer.dataset.end));timer.querySelectorAll("[data-timer-part]").forEach(el=>{const i=Number(el.dataset.timerPart);el.textContent=parts[i];el.classList.toggle("long-hours",i===0&&parts[i].length>2)})});const sig=JSON.stringify(products.map(p=>[p.id,offerStatus(p)]));if(sig!==lastPriceSignature){lastPriceSignature=sig;renderCategories();renderProducts();updateCart();if(detailProductId&&$("detailModal").classList.contains("show")){const p=getProduct(detailProductId);if(!p||!visible(p)){closeModal("detailModal");toast("This offer has ended and the product is unavailable.")}else refreshDetail()}if(isAdmin())renderAdminList()}renderBanner()}
+function dynamicTick(){document.querySelectorAll(".timer[data-end]").forEach(timer=>{const end=Number(timer.dataset.end),clock=timer.querySelector("[data-timer-value]");if(clock){clock.textContent=countdownInline(end);clock.classList.toggle("long-hours",countdownParts(end)[0].length>2)}});const sig=JSON.stringify(products.map(p=>[p.id,offerStatus(p)]));if(sig!==lastPriceSignature){lastPriceSignature=sig;renderCategories();renderProducts();updateCart();if(detailProductId&&$("detailModal").classList.contains("show")){const p=getProduct(detailProductId);if(!p||!visible(p)){closeModal("detailModal");toast("This offer has ended and the product is unavailable.")}else refreshDetail()}if(isAdmin())renderAdminList()}renderBanner()}
 function openAdmin(){showModal("adminModal");if(isAdmin())showAdminWorkspace();else showAdminLogin()}
 function showAdminLogin(){adminInitialized=false;privateReady=false;privateRecords={};privateSession++;["apSupplier","apSource","apCost","apOtherCost"].forEach(id=>$(id).value="");$("supplierList").innerHTML="";$("profitPreview").textContent="Estimated profit per unit: —";$("adminLogin").hidden=false;$("adminWorkspace").hidden=true;$("adminPassword").value=""}
 async function loadPrivateRecords(){const session=++privateSession;privateRecords={};privateReady=false;if(!isAdmin())return false;try{const snap=await db.collection("adminPrivate").get({source:"server"});if(session!==privateSession||!isAdmin())return false;privateRecords=Object.fromEntries(snap.docs.map(d=>[d.id,d.data()]));privateReady=true;return true}catch(e){if(session===privateSession)console.warn("Private data access unavailable:",e.message);return false}finally{if(session===privateSession&&isAdmin()){renderPrivateStatus();renderSuppliers()}}}
