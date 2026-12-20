@@ -1,232 +1,80 @@
-<!DOCTYPE html>
-<!-- GitHub update marker: 2026-11-29 revision 3 -->
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#154c39">
+<meta name="description" content="Shop fashion, beauty, electronics, home and more at Sainas Mart. Order easily on WhatsApp.">
 <title>Sainas Mart | Online Shopping</title>
-<meta name="description" content="Shop fashion, beauty, electronics, kids products and more at Sainas Mart.">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <style>
-:root{--green:#128C4A;--green-dark:#075e36;--ink:#202923;--muted:#68736c;--bg:#f5f7f5;--line:#e4eae5;--border:#d5e4da;--gold:#ffbd2e}
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink)}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer}
-.topbar{background:#164c35;color:#fff;text-align:center;padding:8px 12px;font-size:12px}
-header{background:#fff;padding:15px 5%;display:flex;align-items:center;gap:16px;flex-wrap:wrap;box-shadow:0 2px 10px #0000000a}
-.logo{font-size:25px;font-weight:900;color:var(--green);white-space:nowrap}.logo span{color:#e9a400}.shop-logo-img{max-height:64px;max-width:100px;object-fit:contain;vertical-align:middle}.logo-brand{display:flex;align-items:center;gap:10px}.logo-brand-name{font-size:25px;font-weight:900;color:var(--green);white-space:nowrap}.logo-brand-name span{color:#e9a400}
-.search{flex:1;min-width:190px;display:flex}
-.search input{width:100%;padding:12px;border:1px solid #dce4de;border-radius:9px 0 0 9px;outline:none}
-.search button{background:var(--green);color:#fff;border:0;padding:0 17px;border-radius:0 9px 9px 0}
-.cartbtn{border:0;background:#e7f6ec;color:#164c35;padding:12px 15px;border-radius:9px;font-weight:bold}
-nav{display:flex;gap:8px;overflow-x:auto;padding:12px 5%;background:#fff;border-top:1px solid #eee}
-nav button{white-space:nowrap;background:#fff;border:1px solid #e3e8e5;border-radius:20px;padding:9px 15px}
-nav button.active,nav button:hover{background:var(--green);color:#fff;border-color:var(--green)}
-main{max-width:1250px;margin:auto;padding:22px 4%}
-.hero{background:linear-gradient(115deg,#d8f2e3,#f9f1d1);border-radius:20px;padding:30px;display:flex;align-items:center;justify-content:space-between;gap:20px;overflow:hidden}
-.hero h1{font-size:clamp(28px,5vw,48px);margin:0 0 12px;color:#174b38}
-.hero p{line-height:1.6;color:#35594a}
-.hero button,.primary{background:var(--green);color:#fff;border:0;border-radius:9px;padding:12px 18px;font-weight:bold}
-.hero img{width:36%;max-width:320px;border-radius:15px;object-fit:cover;aspect-ratio:1.2}
-.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:28px 0 15px;gap:10px}
-.sectionhead h2{font-size:22px;margin:0 0 5px}
-.muted{color:var(--muted);font-size:13px}
-.banner-wrap a{display:block}.banner-img{width:100%;height:auto;display:block;border-radius:20px}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.product{background:#fff;border:1px solid #e9eeeb;border-radius:13px;overflow:hidden;display:flex;flex-direction:column}
-.product img{width:100%;aspect-ratio:1/1;object-fit:cover;background:#eee}
-.productbody{padding:12px;display:flex;flex-direction:column;gap:9px;flex:1}
-.product h3{font-size:15px;margin:0;line-height:1.4}
-.price{font-size:19px;font-weight:800;color:var(--green)}
-.oldprice{font-size:12px;color:#888;text-decoration:line-through;margin-left:6px}
-.tag{font-size:11px;color:#795900;background:#fff2cb;padding:5px 7px;border-radius:5px;align-self:flex-start}
-.actions{display:grid;gap:8px;margin-top:auto}
-.add{background:#e9f5ed;color:#145a36;border:1px solid #cfe8d7;padding:10px;border-radius:8px;font-weight:bold}
-.wa{display:flex;align-items:center;justify-content:center;gap:7px;background:#25D366;color:#fff;border:0;padding:11px 8px;border-radius:8px;font-weight:bold;text-decoration:none}
-.wa:hover{background:#128C4A}
-.empty{text-align:center;padding:30px;background:#fff;border-radius:12px;grid-column:1/-1}
-.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:28px 0}
-.benefit{background:#fff;border-radius:12px;padding:18px;text-align:center}
-.benefit strong{display:block;margin-bottom:7px}
-footer{background:#164c35;color:#fff;padding:28px 5%;text-align:center;margin-top:25px}
-footer p{font-size:13px;line-height:1.7;color:#d4e4dc}
-.modal{display:none;position:fixed;inset:0;background:#0009;z-index:10;overflow-y:auto;padding:20px}
-.modal.show{display:block}
-.panel{background:#fff;max-width:620px;margin:20px auto;border-radius:16px;padding:22px}
-.panelhead{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.panelhead h2{margin:0}
-.close{border:0;background:#eee;border-radius:50%;width:36px;height:36px;font-size:20px}
-.cartline{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid #eee}
-.qty{display:flex;align-items:center;gap:8px}.qty button{width:28px;height:28px;border:1px solid #ddd;background:#fff;border-radius:6px}
-.remove{border:0;background:none;color:#c33}
-.total{display:flex;justify-content:space-between;font-size:19px;font-weight:bold;padding:17px 0}
-.field{margin:14px 0}.field label{display:block;font-weight:bold;font-size:13px;margin-bottom:7px}
-.field input,.field textarea,.field select{width:100%;padding:12px;border:1px solid #d5ddd8;border-radius:8px;background:#fff}
-.field textarea{min-height:85px;resize:vertical}
-.payoption{display:flex;gap:10px;align-items:flex-start;border:1px solid #dce5df;border-radius:9px;padding:12px;margin:9px 0}
-.payoption input{margin-top:4px}.payoption small{display:block;color:#68736d;margin-top:5px;line-height:1.5}
-.notice{font-size:12px;color:#7a5a00;background:#fff5d8;border-radius:8px;padding:11px;line-height:1.5}
-.checkoutbtn{width:100%;padding:14px;margin-top:10px}
-@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.hero{padding:22px}.hero img{width:38%}.benefits{grid-template-columns:1fr}}
-@media(max-width:430px){header{gap:10px}.logo{font-size:22px}.search{order:3;flex-basis:100%}.hero{padding:18px}.hero img{width:34%}.hero p{font-size:13px}.grid{gap:8px}.product h3{font-size:13px}.price{font-size:17px}main{padding:16px 3%}.productbody{padding:9px}}
+:root{--g:#176447;--dark:#123e30;--gold:#d7a543;--ink:#1d3028;--sub:#62736b;--bg:#f6f8f5;--line:#e1e8e1;--white:#fff;--red:#ad3037;--shadow:0 12px 40px #1f453511;--r:16px}
+[hidden]{display:none!important}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg)}button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:var(--g)}button:disabled{opacity:.55;cursor:not-allowed}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #d7a543;outline-offset:2px}button{border:0;background:none;color:inherit}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}.wrap{width:min(1400px,100%);margin:auto;padding-inline:clamp(16px,4vw,64px)}.topbar{background:var(--dark);color:#fff;text-align:center;padding:7px;font-size:12px;letter-spacing:.06em}.header{background:#fff;border-bottom:1px solid var(--line)}.headrow{display:flex;gap:26px;align-items:center;padding-block:18px}.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--dark);font-size:24px;font-weight:850;letter-spacing:-1px;white-space:nowrap}.brand img{height:47px;max-width:76px;object-fit:contain;border-radius:8px}.brand span span{color:#b97f16}.brand img.brand-emblem{width:62px;height:62px;max-width:none;object-fit:cover;background:#123e30;border-radius:50%}.footer .brand img.brand-emblem{width:108px;height:108px;background:transparent}.footer .brand{gap:14px}@media(max-width:720px){.brand img.brand-emblem{width:49px;height:49px}.footer .brand img.brand-emblem{width:90px;height:90px}}.search{flex:1;display:flex;align-items:center;background:#f2f5f1;border:1px solid var(--line);border-radius:12px;padding:0 12px;min-width:100px}.search input{background:transparent;border:0;min-width:0;width:100%;padding:12px 8px;outline:none}.search input:focus-visible{outline:none}.search:focus-within{outline:2px solid var(--g)}.head-actions{display:flex;gap:9px;align-items:center}.head-actions button{display:flex;align-items:center;gap:7px;padding:10px 12px;border-radius:10px;white-space:nowrap}.head-actions button:hover{background:#e9f2ea}.cartbtn{background:#e8f2e9;color:var(--dark);font-weight:700}.count{font-size:11px;background:var(--g);color:white;border-radius:20px;padding:2px 7px}.icon{display:inline-flex;width:20px;height:20px;align-items:center;justify-content:center;font-size:19px;line-height:1}.navigation{background:white;border-bottom:1px solid var(--line)}nav{display:flex;gap:7px;overflow-x:auto;scrollbar-width:thin;padding-block:11px}nav button{white-space:nowrap;border:1px solid var(--line);background:white;padding:8px 15px;border-radius:50px;font-size:13px;font-weight:600}nav button.active{background:var(--dark);color:#fff;border-color:var(--dark)}
+main.wrap{padding-top:24px;padding-bottom:35px}.hero{background:linear-gradient(100deg,#dcebdd,#f5e8c9);display:flex;align-items:center;justify-content:space-between;gap:20px;padding:clamp(24px,4vw,56px);border-radius:20px;overflow:hidden}.hero h1{font-size:clamp(32px,4.7vw,63px);line-height:1.07;letter-spacing:-2px;color:var(--dark);margin:0 0 14px}.hero p{color:#38594a;max-width:420px;margin:0 0 22px}.hero img{width:min(34%,340px);aspect-ratio:1.2;object-fit:cover;border-radius:18px}.banner{position:relative;overflow:hidden;border-radius:20px;background:#e0e9db}.banner img{width:100%;max-height:460px;object-fit:contain;display:block}.banner a{display:block}.banner-arrow{position:absolute;top:50%;transform:translateY(-50%);background:#fffffff0;box-shadow:0 4px 16px #0002;border-radius:50%;width:40px;height:40px;font-size:23px}.banner-arrow.prev{left:12px}.banner-arrow.next{right:12px}.dots{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);display:flex;gap:7px;background:#fffe;padding:7px 9px;border-radius:20px}.dots button{width:8px;height:8px;border-radius:50%;background:#a7b4a8;padding:0}.dots button.active{background:var(--g);width:20px}.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:19px 0 38px}.benefit{display:flex;align-items:center;gap:12px;background:white;padding:14px 17px;border:1px solid var(--line);border-radius:12px}.benefit .icon{width:40px;height:40px;background:#e8f2e8;border-radius:50%}.benefit strong{display:block}.muted,.benefit small{color:var(--sub);font-size:13px}.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:30px 0 17px}.sectionhead h2{font-size:clamp(23px,2vw,32px);letter-spacing:-.8px;margin:0}.tools{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.tools select{width:auto;font-size:13px;padding:9px 12px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.product{position:relative;background:white;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;min-width:0;display:flex;flex-direction:column;transition:.2s box-shadow,.2s transform}.product:hover{box-shadow:var(--shadow);transform:translateY(-2px)}.product-media{display:block;width:100%;padding:0;position:relative;background:#edf0ec;overflow:hidden;aspect-ratio:1}.product-media img{width:100%;height:100%;object-fit:cover;display:block}.image-empty{display:grid;place-items:center;width:100%;height:100%;min-height:80px;color:var(--sub);font-size:13px;text-align:center;background:#eaf0e9}.media-tags{position:absolute;top:10px;left:10px;max-width:75%;display:flex;flex-direction:column;align-items:start;gap:5px;pointer-events:none}.badge{font-size:11px;font-weight:750;padding:5px 8px;border-radius:6px;background:#e8f2e8;color:var(--dark);white-space:normal;line-height:1.2}.badge.offer,.badge.stock{background:#a72e35;color:white}.badge.gold{background:#f6e8bc;color:#614406}.wish{position:absolute;right:10px;top:10px;background:#ffffffed;width:38px;height:38px;border-radius:50%;font-size:24px;box-shadow:0 3px 12px #0001;z-index:1}.wish.on{color:#b12b3c}.productbody{padding:14px;display:flex;flex-direction:column;gap:7px;flex:1}.product h3{font-size:15px;line-height:1.35;margin:0;overflow-wrap:anywhere}.product-title{text-align:left;padding:0;font-weight:700;display:block}.price{font-size:21px;font-weight:840;color:var(--dark);letter-spacing:-.5px}.oldprice{font-size:12px;color:#7c857e;text-decoration:line-through;margin-left:6px;white-space:nowrap}.discount{font-size:11px;color:var(--g);font-weight:750;margin-left:6px;white-space:nowrap}.actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:auto;padding-top:6px}.action-full{grid-column:1/-1}.primary,.secondary,.danger,.linkbtn{display:inline-flex;justify-content:center;align-items:center;gap:6px;min-height:39px;border-radius:9px;padding:9px 13px;font-weight:700;text-decoration:none;text-align:center}.primary{background:var(--g);color:#fff}.primary:hover{background:var(--dark)}.secondary{border:1px solid #cfddd1;background:#f0f5ef;color:var(--dark)}.secondary:hover{background:#e3eee2}.danger{color:var(--red);background:#f9e9e8}.linkbtn{color:var(--g);text-decoration:underline;padding-inline:5px}.small{font-size:12px;min-height:32px;padding:6px 9px}.timer{display:flex;align-items:center;justify-content:space-between;gap:6px;color:#a52e35;background:#fff1ef;padding:7px 9px;border-radius:8px;font-size:11px;font-weight:700}.timer strong{font-variant-numeric:tabular-nums;font-size:12px;white-space:nowrap}.empty{grid-column:1/-1;background:white;border:1px dashed #ccd9ce;border-radius:12px;text-align:center;padding:35px 15px;color:var(--sub)}.recent{margin-top:36px}.recent[hidden]{display:none}.recent-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}.recent-item{background:white;border:1px solid var(--line);border-radius:12px;overflow:hidden;text-align:left;padding:0}.recent-item img{display:block;width:100%;aspect-ratio:1;object-fit:cover}.recent-item div{padding:9px;font-size:12px}.footer{background:var(--dark);color:#fff;padding:30px 0}.footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}.footer .brand{color:white}.footer p{color:#d2e1d9;font-size:13px;margin:8px 0}.footer .secondary{background:transparent;color:white;border-color:#ffffff60}.mobilebar{display:none}.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);background:#173c2e;color:white;padding:12px 18px;border-radius:10px;box-shadow:0 5px 25px #0002;z-index:100;max-width:90vw;font-size:14px}.toast[hidden]{display:none}.network{background:#fff2d4;padding:10px 15px;text-align:center;color:#715214;font-size:13px}.network[hidden]{display:none}
+.modal{display:none;position:fixed;inset:0;background:#10231ba0;z-index:20;overflow:auto;padding:20px;overscroll-behavior:contain}.modal.show{display:block}#posterModal{z-index:50}.panel{background:white;max-width:650px;margin:35px auto;padding:24px;border-radius:18px;box-shadow:0 16px 60px #0002}.panel.wide{max-width:1000px}.panelhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:19px}.panelhead h2{margin:0;font-size:23px;letter-spacing:-.6px}.close{background:#edf2ed;width:38px;height:38px;border-radius:50%;font-size:24px;flex:none}.detail-layout{display:grid;grid-template-columns:1fr 1fr;gap:26px}.detail-main{display:block;width:100%;aspect-ratio:1;object-fit:contain;background:#f1f3ef;border-radius:12px}.detail-thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.detail-thumbs button{width:66px;height:66px;padding:2px;border:2px solid transparent;border-radius:8px;background:#f1f3ef}.detail-thumbs button.selected{border-color:var(--g)}.detail-thumbs img{width:100%;height:100%;object-fit:cover;border-radius:5px}.detail-info h2{line-height:1.18;margin:8px 0;font-size:27px;letter-spacing:-.7px}.detail-info .price{font-size:28px}.detail-info p{white-space:pre-wrap;overflow-wrap:anywhere}.detail-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.detail-actions button{flex:1;min-width:120px}.field{display:flex;flex-direction:column;gap:6px;margin:12px 0;min-width:0}.field>label,.label{font-size:13px;font-weight:700}.field input,.field select,.field textarea,select,input[type=search],.input{border:1px solid #cfdad0;border-radius:9px;background:white;padding:11px 12px;color:var(--ink);width:100%;min-width:0}.field input[type=checkbox],.field input[type=radio],input[type=checkbox],input[type=radio]{width:auto;accent-color:var(--g)}.field input[type=file]{padding:8px}.field textarea{min-height:90px;resize:vertical}.field small{color:var(--sub)}.check{display:flex!important;flex-direction:row;align-items:center;gap:8px;font-weight:600}.notice{background:#fff5db;border-radius:10px;padding:12px 14px;color:#6e531d;font-size:13px}.notice.good{background:#e8f3e9;color:#245337}.split{display:grid;grid-template-columns:1fr 1fr;gap:0 15px}.cartline{display:grid;grid-template-columns:62px 1fr auto;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:12px 0}.cartline img{width:62px;height:62px;object-fit:cover;border-radius:8px}.cartline .controls{display:flex;align-items:center;gap:5px}.qtybtn{width:30px;height:30px;border:1px solid var(--line);border-radius:6px;background:#f5f7f4}.summary{padding:12px;background:#f4f7f3;border-radius:12px;margin:14px 0}.sumrow{display:flex;justify-content:space-between;gap:12px;margin:7px 0}.sumrow.total{border-top:1px solid var(--line);padding-top:10px;font-size:18px;font-weight:800}.full{width:100%}.admin-fab{display:none;position:fixed;right:15px;bottom:15px;background:var(--dark);color:white;padding:12px 18px;border-radius:50px;z-index:12;box-shadow:0 4px 15px #0002}.admin-fab.visible{display:block}
+#adminModal{padding:0;background:var(--bg)}#adminModal .admin-shell{min-height:100vh;background:var(--bg);max-width:1600px;margin:auto}.admin-top{display:flex;justify-content:space-between;align-items:center;gap:12px;background:white;border-bottom:1px solid var(--line);padding:15px 24px;position:sticky;top:0;z-index:3}.admin-top strong{font-size:19px}.admin-login{max-width:460px;margin:60px auto;padding:24px;background:white;border:1px solid var(--line);border-radius:18px}.admin-work{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:calc(100vh - 70px)}.admin-sidebar{background:#143f31;color:#e1eee5;padding:22px 14px}.admin-sidebar p{font-size:11px;color:#a6c7b5;margin:10px 12px}.admin-sidebar button{display:block;text-align:left;width:100%;padding:12px 13px;border-radius:8px;font-size:14px;margin:3px 0}.admin-sidebar button.active,.admin-sidebar button:hover{background:#28644b;color:white}.admin-sidebar button.logout{margin-top:28px;border-top:1px solid #ffffff25}.admin-content{padding:clamp(15px,3vw,36px);min-width:0}.admin-page[hidden],#adminWorkspace[hidden],#adminLogin[hidden]{display:none!important}.page-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;flex-wrap:wrap}.page-title h1{font-size:27px;letter-spacing:-.7px;margin:0}.page-title p{margin:4px 0 0}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:18px 0}.stat,.admin-card{background:white;border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 4px 20px #183d2504;min-width:0}.stat small{display:block;color:var(--sub)}.stat strong{display:block;font-size:30px;line-height:1.4;color:var(--dark)}.admin-card{margin-bottom:15px}.admin-card h2,.admin-card h3{margin:0 0 12px;letter-spacing:-.3px}.admin-card h2{font-size:19px}.admin-card h3{font-size:16px}.admin-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}.admin-toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}.admin-toolbar input{flex:1;min-width:150px}.table-wrap{overflow-x:auto}.admin-table{border-collapse:collapse;width:100%;font-size:13px;min-width:710px}.admin-table th{background:#f2f6f1;color:var(--sub);font-weight:650;text-align:left;padding:11px;white-space:nowrap}.admin-table td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:middle}.table-product{display:flex;align-items:center;gap:10px;min-width:155px}.table-product img{width:53px;height:53px;object-fit:cover;border-radius:8px}.table-actions{display:flex;gap:5px;flex-wrap:wrap;min-width:175px}.size-options,.platform-shortcuts,.buttonrow{display:flex;gap:8px;flex-wrap:wrap}.size-chip{display:flex;gap:5px;align-items:center;border:1px solid var(--line);padding:7px 9px;border-radius:8px;font-size:13px}.platform-shortcuts a{padding:8px 12px;background:#edf4ed;border:1px solid var(--line);border-radius:8px;font-size:13px;text-decoration:none}.image-manager{display:flex;gap:9px;flex-wrap:wrap;margin:10px 0}.image-card{width:112px;text-align:center;border:1px solid var(--line);border-radius:10px;padding:5px}.image-card img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px}.image-card .buttonrow{justify-content:center;gap:3px}.image-card button{padding:4px 6px;background:#eef3ee;border-radius:5px;font-size:12px}.variant-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:8px;align-items:end;padding:10px 0;border-bottom:1px solid var(--line)}.variant-row .field{margin:0}.banner-row{border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}.banner-row img{max-width:250px;max-height:100px;object-fit:contain;display:block;border-radius:8px}.sticky-save{position:sticky;bottom:0;background:#fffffff5;border:1px solid var(--line);border-radius:12px;padding:12px;z-index:2;display:flex;gap:8px;box-shadow:0 -5px 18px #00008}.poster-preview{width:100%;max-height:62vh;object-fit:contain;border-radius:12px;background:#eef3ee}.status-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--g);margin-right:5px}.status-dot.off{background:#a1a9a0}
+@media(max-width:1050px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.headrow{gap:15px}.head-actions .hlabel{display:none}.stats{grid-template-columns:repeat(2,1fr)}.recent-grid{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:720px){.wrap{padding-inline:14px}.headrow{flex-wrap:wrap;gap:8px;padding-block:12px}.brand{font-size:22px}.brand img{height:37px}.search{order:3;flex-basis:100%}.head-actions{margin-left:auto}.head-actions button{padding:8px}.navigation nav{padding-block:9px}.hero{padding:23px}.hero img{width:31%}.hero h1{letter-spacing:-1px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.productbody{padding:10px;gap:6px}.product h3{font-size:13px}.price{font-size:19px}.actions{gap:5px}.actions button{font-size:11px;padding:8px 4px;min-height:36px}.timer{flex-wrap:wrap;font-size:10px;justify-content:start}.timer strong{font-size:11px}.benefits{grid-template-columns:1fr;gap:7px;margin-bottom:22px}.benefit{padding:10px 12px}.benefit .icon{width:30px;height:30px}.sectionhead{align-items:start;flex-direction:column;gap:7px}.recent-grid{grid-template-columns:repeat(3,1fr)}.mobilebar{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);z-index:8;padding:7px 0 max(7px,env(safe-area-inset-bottom));justify-content:space-around;box-shadow:0 -5px 24px #00007}.mobilebar button{display:flex;flex-direction:column;gap:3px;align-items:center;color:var(--dark);font-size:11px;min-width:65px}.mobilebar .icon{font-size:20px}.footer{padding-bottom:85px}.admin-fab{bottom:75px}.toast{bottom:75px}.modal{padding:8px}.panel{margin:10px auto;padding:16px}.detail-layout{grid-template-columns:1fr;gap:16px}.detail-main{max-height:370px}.split{grid-template-columns:1fr}.cartline{grid-template-columns:48px 1fr;gap:9px}.cartline img{width:48px;height:48px}.cartline .controls{grid-column:2}.admin-work{display:block}.admin-sidebar{display:flex;overflow:auto;white-space:nowrap;padding:8px;position:sticky;top:65px;z-index:3}.admin-sidebar p{display:none}.admin-sidebar button{width:auto;flex:none;margin:0;padding:9px 12px}.admin-sidebar button.logout{margin:0;border:0}.admin-top{padding:12px}.admin-top strong{font-size:16px}.admin-card{padding:14px}.admin-form-grid{grid-template-columns:1fr}.variant-row{grid-template-columns:1fr 1fr}.stats .stat{padding:13px}.admin-login{margin:25px 14px}.media-tags{top:7px;left:7px}.wish{width:33px;height:33px;top:7px;right:7px}.banner-arrow{width:32px;height:32px}.admin-toolbar select{width:auto}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<style>
-.detail-layout{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-.detail-main{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:12px;background:#eee}
-.detail-thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.detail-thumbs img{width:70px;height:70px;object-fit:cover;border-radius:8px;border:2px solid transparent;cursor:pointer}
-.detail-thumbs img.selected{border-color:var(--green)}
-.detail-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
-.detail-actions button{flex:1;min-width:150px}
-.backbtn{background:#eef3ef;border:1px solid #dce5df;border-radius:8px;padding:10px 14px;font-weight:bold;margin-bottom:16px}
-.admin-fab{display:none;position:fixed;right:12px;bottom:12px;z-index:9;background:#164c35;color:#fff;border:0;border-radius:30px;padding:10px 14px;font-size:12px;opacity:.78}
-.admin-fab.admin-visible{display:block}
-.source-link-row{display:flex;gap:8px;align-items:stretch}
-.source-link-row input{flex:1;min-width:0}
-.source-link-row button{white-space:nowrap}
-.platform-shortcuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0 18px}
-.size-options{display:flex;flex-wrap:wrap;gap:8px}.size-chip{display:inline-flex;align-items:center;gap:5px;background:#f3f7f4;border:1px solid #d5e4da;border-radius:8px;padding:8px 10px;font-size:13px}.size-select{width:100%;padding:11px;border:1px solid var(--border);border-radius:8px;background:#fff}
-.platform-shortcuts a{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;background:#eef6f0;color:#164c35;border:1px solid #d6e8dc;border-radius:9px;padding:11px 8px;font-weight:bold;font-size:13px}
-.platform-shortcuts a:hover{background:#d9eee0}
-@media(max-width:520px){.platform-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.admin-list-row{display:grid;grid-template-columns:58px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #eee}
-.admin-list-row img{width:58px;height:58px;object-fit:cover;border-radius:8px;background:#eee}
-.admin-list-row button{margin:2px}
-.admin-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-@media(max-width:650px){.detail-layout{grid-template-columns:1fr}.admin-form-grid{grid-template-columns:1fr}.detail-main{max-height:380px}}
-</style>
 </head>
 <body>
-<div class="topbar">Welcome to Sainas Mart · Happy Shopping!</div>
-<header>
-  <div class="logo" id="headerLogo">Sainas <span>Mart</span></div>
-  <div class="search"><input id="searchInput" placeholder="Search products..." aria-label="Search products"><button onclick="renderProducts()">Search</button></div>
-  <button class="cartbtn" onclick="openCart()">🛒 Cart (<span id="cartCount">0</span>)</button>
-</header>
-<nav id="categories"></nav>
-<main>
-  <div id="bannerWrap" class="banner-wrap" style="display:none"></div>
-  <section class="hero" id="heroSection" style="display:none">
-    <div><span class="tag">YOUR EVERYDAY STORE</span><h1>Shopping made<br>simple!</h1>
-      <p>Discover products for you and your family.<br>Choose your favourites and order easily on WhatsApp.</p>
-      <button onclick="document.getElementById('productsSection').scrollIntoView({behavior:'smooth'})">Shop Now ↓</button>
-    </div>
-    <img src="https://images.unsplash.com/photo-1607082349566-187342175e2f?auto=format&fit=crop&w=650&q=80" alt="Shopping">
-  </section>
-  <div class="sectionhead" id="productsSection"><div><h2 id="productHeading">Popular Products</h2><span class="muted">Explore our collection</span></div><span class="muted" id="resultCount"></span></div>
-  <div class="grid" id="productGrid"></div>
-  <section class="benefits">
-    <div class="benefit"><strong>🛍️ Easy Ordering</strong><span class="muted">Order a single item or multiple products</span></div>
-    <div class="benefit"><strong>💵 Payment Choice</strong><span class="muted">Cash on Delivery available</span></div>
-    <div class="benefit"><strong>💬 WhatsApp Support</strong><span class="muted">Contact us for product and delivery details</span></div>
-  </section>
+<div class="topbar">Sainas Mart • Shop online, order on WhatsApp</div>
+<header class="header"><div class="wrap headrow">
+<a href="./" class="brand" id="headerLogo" aria-label="Sainas Mart home"><img src="./sainas-emblem.webp" class="brand-emblem" alt="Sainas Mart logo"><span>Sainas <span>Mart</span></span></a>
+<div class="search"><span class="icon" aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Search products, categories..." aria-label="Search products"></div>
+<div class="head-actions"><button onclick="showWishlist()" aria-label="Wishlist"><span class="icon">♡</span><span class="hlabel">Wishlist</span></button><button class="cartbtn" onclick="openCart()"><span class="icon">🛒</span><span class="hlabel">Cart</span><span class="count" id="cartCount">0</span></button><button id="installBtn" hidden onclick="installApp()" title="Install app" aria-label="Install app">↓ <span class="hlabel">Install</span></button></div>
+</div></header>
+<div class="navigation"><nav class="wrap" id="categories" aria-label="Product categories"></nav></div>
+<div id="networkStatus" class="network" hidden></div>
+<main class="wrap">
+<div id="bannerWrap" class="banner" hidden></div>
+<section class="hero" id="heroSection" hidden><div><h1>Shopping<br>made simple.</h1><p>Discover products for you and your family. Choose your favourites and order easily on WhatsApp.</p><button class="primary" onclick="document.getElementById('productsSection').scrollIntoView()">Shop now →</button></div><img src="https://images.unsplash.com/photo-1607082349566-187342175e2f?auto=format&fit=crop&w=650&q=80" alt="Shopping bags" onerror="this.hidden=true"></section>
+<div class="benefits"><div class="benefit"><span class="icon">🛍</span><div><strong>Easy ordering</strong><small>One item or a full shopping cart</small></div></div><div class="benefit"><span class="icon">₹</span><div><strong>Cash on delivery</strong><small>Pay when your order arrives, if confirmed</small></div></div><div class="benefit"><span class="icon">💬</span><div><strong>WhatsApp support</strong><small>Ask about products and delivery</small></div></div></div>
+<section id="productsSection"><div class="sectionhead"><div><h2 id="productHeading">All products</h2><span class="muted" id="resultCount" aria-live="polite"></span></div><div class="tools"><select id="sortSelect" aria-label="Sort products"><option value="default">Recommended</option><option value="new">Latest arrivals</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="offer">Active offers</option></select><button class="secondary small" onclick="setCategory('All')">Show all</button></div></div><div class="grid" id="productGrid"><div class="empty">Loading products...</div></div></section>
+<section class="recent" id="recentSection" hidden><div class="sectionhead"><h2>Recently viewed</h2><button class="linkbtn" onclick="clearRecent()">Clear</button></div><div id="recentGrid" class="recent-grid"></div></section>
 </main>
-<footer>
-  <div class="logo" id="footerLogo" style="color:white">Sainas <span>Mart</span></div>
-  <p>Thank you for shopping with us.<br>For product details and delivery charges, contact us on WhatsApp.</p>
-  <button class="primary" onclick="contactWhatsApp()">Contact Us on WhatsApp</button>
-  <p>© <span id="year"></span> Sainas Mart</p>
-</footer>
-
-<div class="modal" id="cartModal"><div class="panel">
-  <div class="panelhead"><h2>Your Shopping Cart</h2><button class="close" onclick="closeModal('cartModal')">×</button></div>
-  <div id="cartItems"></div><div class="total"><span>Total</span><span id="cartTotal">₹0</span></div>
-  <button class="primary checkoutbtn" onclick="goCheckout()">Proceed to Checkout</button>
-</div></div>
-
-<div class="modal" id="checkoutModal"><div class="panel">
-  <div class="panelhead"><h2>Checkout</h2><button class="close" onclick="closeModal('checkoutModal')">×</button></div>
-  <form id="checkoutForm">
-    <div class="field"><label for="customerName">Full Name *</label><input id="customerName" required maxlength="100" autocomplete="name"></div>
-    <div class="field"><label for="customerPhone">Mobile Number *</label><input id="customerPhone" required type="tel" inputmode="tel" pattern="[0-9+ ()-]{7,20}" autocomplete="tel"></div>
-    <div class="field"><label for="customerAddress">Full Delivery Address *</label><textarea id="customerAddress" required maxlength="500" autocomplete="street-address"></textarea></div>
-    <div class="field"><label for="customerPincode">PIN Code *</label><input id="customerPincode" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="postal-code"></div>
-    <div class="field"><label>Payment Method *</label>
-      <label class="payoption"><input type="radio" name="payment" value="COD" checked><span><strong>Cash on Delivery</strong><small>Pay when your order is delivered. Availability will be confirmed by the seller.</small></span></label>
-    </div>
-    <div class="notice">Delivery charges are not included unless confirmed. Check all order details in WhatsApp before sending. A WhatsApp message is not proof of payment.</div>
-    <button type="submit" class="primary checkoutbtn">Continue to WhatsApp Order</button>
-  </form>
-</div></div>
-
-<div class="modal" id="detailModal"><div class="panel">
-  <button class="backbtn" onclick="closeModal('detailModal')">← Back to Products</button>
-  <div id="detailContent"></div>
-</div></div>
-
-<div class="modal" id="adminModal"><div class="panel" style="max-width:850px">
-  <div class="panelhead"><h2>Admin Panel</h2><button class="close" onclick="closeModal('adminModal')">×</button></div>
-  <div id="adminLogin">
-    <p class="muted">അധികൃത അഡ്മിൻ അക്കൗണ്ട് ഉപയോഗിച്ച് മാത്രം പ്രവേശിക്കുക.</p>
-    <div class="field"><label for="adminEmail">Admin Email</label><input id="adminEmail" type="email" autocomplete="username"></div>
-    <div class="field"><label for="adminPassword">Password</label><input id="adminPassword" type="password" autocomplete="current-password"></div>
-    <button class="primary" onclick="adminLogin()">Login</button>
-    <p id="adminLoginMessage" class="muted"></p>
-  </div>
-  <div id="adminWorkspace" style="display:none">
-    <p class="notice">പുതിയ ഉൽപ്പന്നങ്ങൾ, വില, വിഭാഗം, വിവരണം, ചിത്രങ്ങളുടെ URL എന്നിവ ഇവിടെ നിയന്ത്രിക്കാം. ചിത്രങ്ങൾക്ക് Cloudinary സൗജന്യ അക്കൗണ്ടിലെ Unsigned Upload Preset ക്രമീകരിക്കണം.</p>
-    <div class="field" style="border:1px solid #dce5df;border-radius:12px;padding:15px;margin:18px 0"><h3>Website Settings</h3><div class="field"><label>WhatsApp Number (country code സഹിതം, digits മാത്രം)</label><input id="shopWhatsAppInput" type="tel" placeholder="916235830017"></div><div class="field"><label>Website Logo</label><div id="shopLogoPreview" style="margin:8px 0"></div><input id="shopLogoFile" type="file" accept="image/*"></div><div class="field" style="border-top:1px solid #dce5df;padding-top:14px;margin-top:14px"><h3>Home Page Banner</h3>
-      <label style="display:flex;gap:8px;align-items:center;font-weight:bold"><input type="checkbox" id="shopBannerEnabled" style="width:auto"> ഹോം പേജിൽ ബാനർ കാണിക്കുക</label>
-      <small class="muted">ടിക്ക് മാറ്റിയാൽ ബാനർ പൂർണ്ണമായും മറയും. ചിത്രം ഇല്ലെങ്കിൽ സാധാരണ "Shopping made simple" ബാനർ കാണിക്കും.</small>
-      <div id="shopBannerPreview" style="margin:10px 0"></div>
-      <label>ബാനർ ചിത്രം (Canva തുടങ്ങിയവയിൽ ഡിസൈൻ ചെയ്തത്; ശുപാർശ: 1600×600)</label><input id="shopBannerFile" type="file" accept="image/*">
-      <label style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" id="shopBannerRemove" style="width:auto"> നിലവിലെ ബാനർ ചിത്രം നീക്കം ചെയ്യുക</label>
-      <label style="margin-top:8px">ബാനറിൽ ക്ലിക്ക് ചെയ്താൽ പോകേണ്ട ലിങ്ക് (ഓപ്ഷണൽ)</label><input id="shopBannerLink" type="url" placeholder="https://...">
-    </div>
-    <button class="primary" onclick="saveShopSettings()">Save Website Settings</button><small class="muted">WhatsApp നമ്പറും Logo-യും ഇവിടെ മാറ്റി സൂക്ഷിക്കാം.</small></div>
-    <div class="field"><label>ഓൺലൈൻ ഷോപ്പിംഗ് പ്ലാറ്റ്ഫോമുകൾ — വിലയും ഉൽപ്പന്ന വിവരങ്ങളും പരിശോധിക്കാൻ</label>
-      <div class="platform-shortcuts">
-        <a href="https://www.meesho.com/" target="_blank" rel="noopener noreferrer">Meesho</a>
-        <a href="https://www.amazon.in/" target="_blank" rel="noopener noreferrer">Amazon</a>
-        <a href="https://www.myntra.com/" target="_blank" rel="noopener noreferrer">Myntra</a>
-        <a href="https://www.flipkart.com/" target="_blank" rel="noopener noreferrer">Flipkart</a>
-        <a href="https://www.shopsy.in/" target="_blank" rel="noopener noreferrer">Shopsy</a>
-        <a href="https://shescale.in/" target="_blank" rel="noopener noreferrer">SheScale</a>
-        <a href="https://dropsetu.com/" target="_blank" rel="noopener noreferrer">DropSetu</a>
-      </div>
-      <small class="muted">ഈ ബട്ടണുകൾ ബന്ധപ്പെട്ട വെബ്സൈറ്റുകൾ നേരിട്ട് തുറക്കാനുള്ള കുറുക്കുവഴികൾ മാത്രമാണ്.</small>
-    </div>
-    <div class="admin-form-grid">
-      <div class="field"><label>Product Name *</label><input id="apName" maxlength="120"></div>
-      <div class="field"><label>Category *</label><select id="apCategory">
-        <option value="">കാറ്റഗറി തിരഞ്ഞെടുക്കുക</option>
-        <option>Fashion</option><option>Clothing</option><option>Footwear</option><option>Bags & Luggage</option>
+<footer class="footer"><div class="wrap"><div><div class="brand" id="footerLogo"><img src="./sainas-emblem.webp" class="brand-emblem" alt="Sainas Mart logo"><span>Sainas <span>Mart</span></span></div><p>© <span id="year"></span> Sainas Mart</p></div><div><button class="secondary" onclick="contactWhatsApp()">Contact on WhatsApp</button> <button class="secondary" onclick="installApp()">Install app</button><p>Orders and availability are confirmed by the seller.</p></div></div></footer>
+<nav class="mobilebar" aria-label="Mobile navigation"><button onclick="setCategory('All');window.scrollTo({top:0,behavior:'smooth'})"><span class="icon">⌂</span>Home</button><button onclick="document.getElementById('searchInput').focus();window.scrollTo({top:0,behavior:'smooth'})"><span class="icon">⌕</span>Search</button><button onclick="showWishlist()"><span class="icon">♡</span>Wishlist</button><button onclick="openCart()"><span class="icon">🛒</span>Cart</button></nav>
+<div id="toast" class="toast" role="status" hidden></div>
+<div id="detailModal" class="modal" role="dialog" aria-modal="true" aria-label="Product details"><div class="panel wide"><div class="panelhead"><button class="secondary" onclick="closeModal('detailModal')">← Back to products</button><button class="close" onclick="closeModal('detailModal')" aria-label="Close">×</button></div><div id="detailContent"></div></div></div>
+<div id="cartModal" class="modal" role="dialog" aria-modal="true" aria-label="Shopping cart"><div class="panel"><div class="panelhead"><h2>Your cart</h2><button class="close" onclick="closeModal('cartModal')" aria-label="Close">×</button></div><div id="cartItems"></div><div id="cartSummary" class="summary"></div><button class="primary full" onclick="goCheckout()">Proceed to checkout →</button></div></div>
+<div id="checkoutModal" class="modal" role="dialog" aria-modal="true" aria-label="Checkout"><div class="panel"><div class="panelhead"><h2>Checkout</h2><button class="close" onclick="closeModal('checkoutModal')" aria-label="Close">×</button></div><div id="checkoutSummary" class="summary"></div><form id="checkoutForm"><div class="field"><label for="customerName">Full name *</label><input id="customerName" required maxlength="100" autocomplete="name"></div><div class="field"><label for="customerPhone">Mobile number *</label><input id="customerPhone" type="tel" required pattern="[0-9+\s\(\)\-]{7,20}" autocomplete="tel"></div><div class="field"><label for="customerAddress">Full delivery address *</label><textarea id="customerAddress" required maxlength="500" autocomplete="street-address"></textarea></div><div class="field"><label for="customerPincode">PIN code *</label><input id="customerPincode" required pattern="[0-9]{6}" maxlength="6" inputmode="numeric" autocomplete="postal-code"></div><div class="notice good"><strong>Cash on delivery</strong><br>Availability is confirmed by the seller.</div><p class="muted">The order is not placed until you send the WhatsApp message. Final price, availability and delivery are confirmed by the seller.</p><button class="primary full" id="checkoutBtn" type="submit">Continue to WhatsApp</button></form></div></div>
+<div id="posterModal" class="modal" role="dialog" aria-modal="true" aria-label="Promotional poster"><div class="panel"><div class="panelhead"><h2>Product poster</h2><button class="close" onclick="closeModal('posterModal')" aria-label="Close">×</button></div><canvas id="posterCanvas" class="poster-preview" width="1080" height="1080"></canvas><p id="posterStatus" class="muted"></p><div class="buttonrow"><button class="primary" id="posterDownload" onclick="downloadPoster()" disabled>Download PNG</button><button class="secondary" id="posterShare" onclick="sharePoster()" disabled>Share poster</button></div></div></div>
+<div id="adminModal" class="modal" role="dialog" aria-modal="true" aria-label="Admin dashboard"><div class="admin-shell"><div class="admin-top"><strong>SAINAS MART <span style="color:#b98b32">ADMIN</span></strong><button class="secondary" onclick="closeModal('adminModal')">← Storefront</button></div>
+<div id="adminLogin" class="admin-login"><h2>Admin sign in</h2><p class="muted">അധികൃത അഡ്മിൻ അക്കൗണ്ട് ഉപയോഗിച്ച് പ്രവേശിക്കുക.</p><form id="adminLoginForm"><div class="field"><label for="adminEmail">Email</label><input id="adminEmail" type="email" required autocomplete="username"></div><div class="field"><label for="adminPassword">Password</label><input id="adminPassword" type="password" required autocomplete="current-password"></div><button class="primary full" type="submit">Sign in</button><p id="adminLoginMessage" role="status" class="muted"></p></form></div>
+<div id="adminWorkspace" class="admin-work" hidden><aside class="admin-sidebar"><p>STORE MANAGEMENT</p><button data-tab="dashboard" class="active">▦ &nbsp; Overview</button><button data-tab="products">▤ &nbsp; Products</button><button data-tab="editor">＋ &nbsp; Add product</button><button data-tab="settings">⚙ &nbsp; Website settings</button><button data-tab="suppliers">₹ &nbsp; Suppliers & profit</button><button data-tab="backup">↓ &nbsp; Backup</button><button class="logout" onclick="adminLogout()">↪ &nbsp; Sign out</button></aside>
+<div class="admin-content">
+<section class="admin-page" id="page-dashboard"><div class="page-title"><div><h1>Store overview</h1><p class="muted">Manage your products and storefront.</p></div><button class="primary" onclick="newProduct()">＋ Add product</button></div><div class="stats" id="dashboardStats"></div><div class="admin-card"><h2>Quick actions</h2><div class="buttonrow"><button class="secondary" onclick="adminTab('products')">Manage products</button><button class="secondary" onclick="adminTab('settings')">Manage banners & delivery</button><button class="secondary" onclick="adminTab('backup')">Export backup</button></div></div><div id="privateWarning" class="notice" hidden></div><div id="adminNetwork" class="notice" hidden></div></section>
+<section class="admin-page" id="page-products" hidden><div class="page-title"><div><h1>Products</h1><p class="muted" id="adminProductCount"></p></div><button class="primary" onclick="newProduct()">＋ Add product</button></div><div class="admin-card"><div class="admin-toolbar"><input id="adminSearch" type="search" placeholder="Search products..." aria-label="Search admin products"><select id="adminFilter" style="width:auto" aria-label="Filter admin products"><option value="all">All products</option><option value="visible">Visible</option><option value="hidden">Hidden</option><option value="offer">Active offers</option></select></div><div class="table-wrap"><table class="admin-table"><thead><tr><th>Product</th><th>Price</th><th>Status</th><th>Offer</th><th>Actions</th></tr></thead><tbody id="adminProductList"></tbody></table></div></div></section>
+<section class="admin-page" id="page-editor" hidden><div class="page-title"><div><h1 id="editorTitle">Add product</h1><p class="muted">Existing product fields and new optional features.</p></div><button class="secondary" onclick="adminTab('products')">← Products</button></div><form id="productForm">
+<div class="admin-card"><h2>Product details</h2><div class="admin-form-grid"><div class="field"><label for="apName">Product name *</label><input id="apName" required maxlength="120"></div><div class="field"><label for="apCategory">Category *</label><select id="apCategory" required><option value="">Choose category</option>
+<option>Fashion</option><option>Clothing</option><option>Footwear</option><option>Bags & Luggage</option>
         <option>Jewellery & Accessories</option><option>Watches</option><option>Beauty</option><option>Personal Care</option>
         <option>Health & Wellness</option><option>Electronics</option><option>Mobiles & Accessories</option><option>Computers & Accessories</option>
         <option>Home & Kitchen</option><option>Home Decor</option><option>Furniture</option><option>Kitchen Appliances</option>
         <option>Large Appliances</option><option>Grocery</option><option>Food & Beverages</option><option>Kids & Baby</option>
         <option>Toys & Games</option><option>Books & Stationery</option><option>Sports & Fitness</option><option>Pet Supplies</option>
         <option>Automotive Accessories</option><option>Office Supplies</option><option>Other</option>
-      </select></div>
-      <div class="field" id="apSizeField" style="display:none"><label id="apSizeLabel">Available Sizes</label><div id="apSizeOptions" class="size-options"></div><small class="muted">ഉൽപ്പന്നത്തിന് ലഭ്യമായ സൈസുകൾ തിരഞ്ഞെടുക്കുക.</small></div>
-      <div class="field"><label>Price (₹) *</label><input id="apPrice" type="number" min="0" step="1"></div>
-      <div class="field"><label>Old Price (₹)</label><input id="apOld" type="number" min="0" step="1"></div>
-      <div class="field"><label>Tag</label><input id="apTag" maxlength="40" placeholder="Popular"></div>
-      <div class="field"><label>Stock / Short note</label><input id="apNote" maxlength="160"></div>
-      <div class="field"><label>Display Position (1 = ഏറ്റവും ആദ്യം)</label><input id="apOrder" type="number" min="1" step="1" placeholder="ശൂന്യം = സാധാരണ ക്രമം"><small class="muted">ഓഫർ ഉള്ള ഉൽപ്പന്നങ്ങൾക്ക് 1, 2, 3... നൽകിയാൽ അവ ഏറ്റവും മുന്നിൽ വരും. ഒഴിവാക്കാൻ ശൂന്യമാക്കുക.</small></div>
-    </div>
-    <div class="field"><label>Product Description</label><textarea id="apDescription" maxlength="1500"></textarea></div>
-    <div class="field"><label>Product Images (പരമാവധി 5) — ആദ്യത്തെ ചിത്രമാണ് ഹോം പേജിൽ കാണുന്ന Cover</label>
-      <div id="apImageManager" style="display:flex;gap:10px;flex-wrap:wrap;margin:8px 0"></div>
-      <small class="muted">ഏത് ചിത്രം Cover ആക്കണമോ അതിന്റെ താഴെയുള്ള "Set Cover" അമർത്തുക. ◀ ▶ കൊണ്ട് ക്രമം മാറ്റാം, ✕ കൊണ്ട് നീക്കം ചെയ്യാം.</small></div>
-    <div class="field"><label>ചിത്രത്തിന്റെ URL ചേർക്കുക (ഓരോ വരിയിലും ഒന്ന്)</label><textarea id="apImages" placeholder="https://...&#10;https://..."></textarea><button type="button" class="backbtn" style="margin-top:8px" onclick="addImageUrls()">Add URLs</button></div>
-    <div class="field"><label>അല്ലെങ്കിൽ ചിത്രങ്ങൾ അപ്‌ലോഡ് ചെയ്യുക (Cloudinary)</label><input id="apImageFiles" type="file" accept="image/*" multiple onchange="addImageFiles(this)"><small class="muted" id="apImageStatus"></small></div>
-    <button class="primary" id="saveProductBtn" onclick="saveProduct()">Save Product</button>
-    <button class="backbtn" onclick="resetProductForm()">Clear Form</button>
-    <h3>Products (<span id="adminProductCount">0</span>)</h3>
-    <div id="adminProductList"></div>
-    <button class="backbtn" onclick="adminLogout()">Logout</button>
-  </div>
-</div></div>
+      </select></div><div class="field"><label for="apPrice">Normal selling price (₹) *</label><input id="apPrice" type="number" min="0" step="0.01" required></div><div class="field"><label for="apOld">Original price / MRP (₹)</label><input id="apOld" type="number" min="0" step=".01"></div><div class="field"><label for="apTag">Product label</label><input id="apTag" list="labels" maxlength="40" placeholder="Optional"><datalist id="labels"><option>New Arrival</option><option>Best Seller</option><option>Trending</option><option>Special Offer</option><option>Popular</option></datalist></div><div class="field"><label for="apNote">Stock / short note</label><input id="apNote" maxlength="160"></div><div class="field"><label for="apOrder">Display position (1 = first)</label><input id="apOrder" type="number" min="1" step="1" placeholder="Automatic"></div><div class="field"><label for="apStock">Stock status</label><select id="apStock"><option value="available">Available / confirm with seller</option><option value="limited">Limited stock</option><option value="out">Out of stock</option></select></div></div><label class="check"><input id="apVisible" type="checkbox" checked> Show product on storefront</label><div class="field"><label for="apDescription">Product description</label><textarea id="apDescription" maxlength="1500"></textarea></div></div>
+<div class="admin-card"><h2>Product images</h2><p class="muted">Up to 5 images. Set cover, change image order or remove images.</p><div id="apImageManager" class="image-manager"></div><div class="field"><label for="apImages">Image URLs (one per line)</label><textarea id="apImages" placeholder="https://..."></textarea><button class="secondary" type="button" onclick="addImageUrls()">Add URLs</button></div><div class="field"><label for="apImageFiles">Upload images to Cloudinary</label><input id="apImageFiles" type="file" accept="image/*" multiple><small id="apImageStatus"></small></div><div class="field"><label for="apVideo">Product demo video URL (optional)</label><input id="apVideo" type="url" placeholder="https://..."><small>MP4/WebM links play inline; other HTTPS video links open separately.</small></div></div>
+<div class="admin-card"><h2>Sizes & colours</h2><div id="apSizeField" class="field" hidden><label>Available sizes</label><div id="apSizeOptions" class="size-options"></div></div><div class="field"><label for="apExtraSizes">Additional sizes (comma separated)</label><input id="apExtraSizes" placeholder="Optional"></div><div class="field"><label for="apColors">Available colours (comma separated)</label><input id="apColors" placeholder="Black, Blue, Green"></div><h3>Optional variant-specific settings</h3><p class="muted">Add a size/colour combination to override normal price, availability or image. Unlisted combinations use normal product settings.</p><div id="variantRows"></div><button class="secondary" type="button" onclick="addVariant()">＋ Add variant</button></div>
+<div class="admin-card"><h2>Limited time offer</h2><label class="check"><input id="apOfferEnabled" type="checkbox"> Enable countdown for this product</label><div id="offerFields" hidden><div class="admin-form-grid"><div class="field"><label for="apOfferPrice">Offer price (₹)</label><input id="apOfferPrice" type="number" min="0" step=".01"></div><div class="field"><label for="apExpiry">After expiry</label><select id="apExpiry"><option value="keep">Keep offer price, remove countdown</option><option value="normal">Restore normal price</option><option value="hide">Hide product</option></select></div><div class="field"><label for="apStart">Start date & time (IST)</label><input id="apStart" type="datetime-local"></div><div class="field"><label for="apEnd">End date & time (IST)</label><input id="apEnd" type="datetime-local"></div></div><p class="muted">Offer price overrides variant price during the offer. The timer uses an absolute end date, not a resettable countdown.</p></div></div>
+<div class="admin-card" id="privateFormCard"><h2>Supplier & purchase cost <span class="badge">Admin only</span></h2><p id="privateFormNotice" class="muted"></p><fieldset id="privateFields" style="border:0;padding:0;margin:0;min-width:0"><div class="admin-form-grid"><div class="field"><label for="apSupplier">Supplier name</label><input id="apSupplier" maxlength="120"></div><div class="field"><label for="apSource">Supplier / purchase link</label><input id="apSource" type="url"></div><div class="field"><label for="apCost">Purchase price (₹)</label><input id="apCost" type="number" min="0" step=".01"></div><div class="field"><label for="apOtherCost">Other cost per item (₹)</label><input id="apOtherCost" type="number" min="0" step=".01"></div></div><p id="profitPreview" class="notice good">Estimated profit: —</p></fieldset><div class="platform-shortcuts"><a href="https://www.meesho.com/" target="_blank" rel="noopener noreferrer">Meesho</a><a href="https://www.amazon.in/" target="_blank" rel="noopener noreferrer">Amazon</a><a href="https://www.myntra.com/" target="_blank" rel="noopener noreferrer">Myntra</a><a href="https://www.flipkart.com/" target="_blank" rel="noopener noreferrer">Flipkart</a><a href="https://www.shopsy.in/" target="_blank" rel="noopener noreferrer">Shopsy</a><a href="https://shescale.in/" target="_blank" rel="noopener noreferrer">SheScale</a><a href="https://dropsetu.com/" target="_blank" rel="noopener noreferrer">DropSetu</a></div></div>
+<div class="sticky-save"><button class="primary" type="submit" id="saveProductBtn">Save product</button><button class="secondary" type="button" onclick="resetProductForm()">Clear form</button></div></form></section>
+<section class="admin-page" id="page-settings" hidden><div class="page-title"><div><h1>Website settings</h1><p class="muted">Brand, banners, delivery and WhatsApp ordering.</p></div></div><form id="settingsForm"><div class="admin-card"><h2>Brand & contact</h2><div class="field"><label for="shopWhatsAppInput">WhatsApp number (country code included)</label><input id="shopWhatsAppInput" type="tel" required></div><div class="field"><label for="shopLogoFile">Website logo</label><div id="shopLogoPreview"></div><label class="check"><input id="shopUseCustomLogo" type="checkbox"> Use uploaded custom logo instead of the Sainas Mart emblem</label><input id="shopLogoFile" type="file" accept="image/*"><small>Uploading a new logo switches to the custom logo. The supplied emblem remains the default.</small></div></div>
+<div class="admin-card"><h2>Home page banners</h2><label class="check"><input id="shopBannerEnabled" type="checkbox"> Enable home page banners</label><p class="muted">The existing banner is preserved as the primary banner. Add more slides below.</p><div id="shopBannerPreview"></div><div class="field"><label for="shopBannerFile">Primary banner image</label><input id="shopBannerFile" type="file" accept="image/*"></div><label class="check"><input id="shopBannerRemove" type="checkbox"> Remove primary banner</label><div class="field"><label for="shopBannerLink">Primary banner click link</label><input id="shopBannerLink" type="url"></div><div id="bannerRows"></div><button type="button" class="secondary" onclick="addBanner()">＋ Add banner slide</button><div class="field"><label for="bannerInterval">Slide duration (seconds)</label><input id="bannerInterval" type="number" min="3" max="30" value="5"></div></div>
+<div class="admin-card"><h2>Delivery charges</h2><label class="check"><input id="deliveryEnabled" type="checkbox"> Calculate delivery at checkout</label><div id="deliveryFields" hidden><div class="admin-form-grid"><div class="field"><label for="deliveryFee">Fixed charge per order (₹)</label><input id="deliveryFee" type="number" min="0" step=".01"></div><div class="field"><label for="freeDelivery">Free delivery from (₹)</label><input id="freeDelivery" type="number" min="0" step=".01" placeholder="Blank = no threshold"></div></div></div><p class="muted">If disabled, delivery charges remain subject to seller confirmation.</p></div><button class="primary" type="submit" id="saveSettingsBtn">Save website settings</button></form></section>
+<section class="admin-page" id="page-suppliers" hidden><div class="page-title"><div><h1>Suppliers & profit</h1><p class="muted">Private purchase information and estimated per-unit margin.</p></div></div><div id="supplierList" class="admin-card"></div></section>
+<section class="admin-page" id="page-backup" hidden><div class="page-title"><div><h1>Data backup</h1><p class="muted">Download a read-only JSON export of accessible store documents.</p></div></div><div class="admin-card"><h2>Export store data</h2><p>Includes products, website settings, and private supplier records when permission is available. Cloudinary URLs are included, not original image binaries.</p><button class="primary" id="backupBtn" onclick="exportBackup()">Download backup</button><p id="backupStatus" class="muted" role="status"></p><div class="notice">Keep the backup private. No restore or database overwrite is performed by this tool. Back up GitHub code and original media separately.</div></div></section>
+</div></div></div></div>
 <button class="admin-fab" onclick="openAdmin()">Admin</button>
-
 <script>
-/* SHOP SETTINGS: change the WhatsApp number here later if needed.
-   Use country code + number, digits only, without + or spaces. */
-const selectedSizes = {};
 const SHOP = {
   whatsapp: "916235830017",
   upiId: "", // UPI ID ചേർത്താലും UPI ഓപ്ഷൻ ഇപ്പോൾ checkout-ൽ മറച്ചിരിക്കുന്നു
@@ -247,404 +95,182 @@ const FIREBASE_CONFIG = {
 const CLOUDINARY_CLOUD_NAME = "sltdymeg";
 const CLOUDINARY_UNSIGNED_PRESET = "sainasmart_product_images";
 const ADMIN_UID = "GcwIBTJHnPd8qfo8LaW2fLCav442"; // നിങ്ങളുടെ Firebase Admin UID
-let db = null, auth = null, editingProductId = null, detailProductId = null, directOrder = null;
-let cloudReady = false;
-try {
-  if (FIREBASE_CONFIG.apiKey !== "PASTE_YOUR_API_KEY_HERE" &&
-      FIREBASE_CONFIG.projectId !== "PASTE_YOUR_PROJECT_ID") {
-    firebase.initializeApp(FIREBASE_CONFIG);
-    auth = firebase.auth();
-    db = firebase.firestore();
-    cloudReady = true;
-  }
-} catch (err) { console.warn("Firebase initialization:", err); }
-let productsLoading = cloudReady;
-let settingsLoaded = !cloudReady;
-
-/* Products load from Firestore. (ഡെമോ ഉൽപ്പന്നങ്ങൾ ഒഴിവാക്കി.) */
-const products = [];
-SHOP.logoUrl="";SHOP.bannerEnabled=true;SHOP.bannerImage="";SHOP.bannerLink="";
-let cart = {};
-let activeCategory = "All";
-const money = n => "₹" + Number(n).toLocaleString("en-IN");
-
-function renderCategories(){
-  const names=["All",...new Set(products.map(p=>p.category))];
-  document.getElementById("categories").innerHTML=names.map(c=>
-    `<button class="${c===activeCategory?"active":""}" onclick="setCategory(${safeText(JSON.stringify(c))})">${safeText(c==="All"?"All Products":c)}</button>`
-  ).join("");
+"use strict";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const arg=s=>esc(JSON.stringify(String(s)));
+const safeUrl=(value,httpsOnly=false)=>{try{const u=new URL(String(value||""));return (u.protocol==="https:"||(!httpsOnly&&u.protocol==="http:"))?u.href:""}catch{return ""}};
+const money=n=>"₹"+Number(n||0).toLocaleString("en-IN",{maximumFractionDigits:2});
+const round=n=>Math.round((Number(n)||0)*100)/100;
+const validMoney=n=>n!==""&&Number.isFinite(Number(n))&&Number(n)>=0;
+const numOrNull=n=>n===""||n==null?null:(validMoney(n)?round(n):null);
+const splitList=s=>[...new Set(String(s||"").split(",").map(v=>v.trim()).filter(Boolean))].slice(0,40);
+const timeMs=t=>typeof t==="number"?t:(t?.toMillis?.()??(typeof t==="string"?Date.parse(t):NaN));
+const toISTInput=t=>Number.isFinite(timeMs(t))?new Date(timeMs(t)+19800000).toISOString().slice(0,16):"";
+const fromISTInput=s=>s?Date.parse(s+":00+05:30"):NaN;
+const readLocal=(k,f)=>{try{return JSON.parse(localStorage.getItem("sainasmart-v2-"+k))??f}catch{return f}};
+const writeLocal=(k,v)=>{try{localStorage.setItem("sainasmart-v2-"+k,JSON.stringify(v))}catch{}};
+const image=(url,alt="",classes="")=>safeUrl(url)?`<img class="${classes}" src="${esc(safeUrl(url))}" alt="${esc(alt)}" loading="lazy" onerror="this.hidden=true;this.parentElement.classList.add('image-failed')">`:`<span class="image-empty">No image</span>`;
+let db=null,auth=null,cloudReady=false;
+try{firebase.initializeApp(FIREBASE_CONFIG);auth=firebase.auth();db=firebase.firestore();cloudReady=true}catch(err){console.warn("Firebase initialization:",err.message)}
+Object.assign(SHOP,{logoUrl:"",useCustomLogo:false,bannerEnabled:true,bannerImage:"",bannerLink:"",banners:[],bannerInterval:5,delivery:{enabled:false,fee:0,freeAbove:null}});
+let products=[],privateRecords={},privateReady=false,privateSession=0,adminInitialized=false,productsLoading=true,productsError="",settingsLoaded=false,settingsError="",activeCategory="All",viewMode="all",detailProductId=null,directOrder=null,editingProductId=null,duplicateSource=null,adminImages=[],uploadingImages=false,savingProduct=false,savingSettings=false,bannerIndex=0,bannerTimer=null,bannerSignature="",lastPriceSignature="",checkoutSignature="",posterId=null,installEvent=null;
+let cart=readLocal("cart",[]),wishlist=readLocal("wishlist",[]),recent=readLocal("recent",[]);
+if(!Array.isArray(cart))cart=[];if(!Array.isArray(wishlist))wishlist=[];if(!Array.isArray(recent))recent=[];
+cart=cart.filter(x=>x&&typeof x.id==="string"&&Number.isInteger(x.qty)&&x.qty>0).map(x=>({id:x.id,size:String(x.size||""),color:String(x.color||""),qty:Math.min(x.qty,99)}));wishlist=wishlist.filter(x=>typeof x==="string");recent=recent.filter(x=>typeof x==="string");
+let toastTimer;
+function toast(msg){$("toast").textContent=msg;$("toast").hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").hidden=true,3500)}
+function showModal(id){$(id).classList.add("show");document.body.style.overflow="hidden"}
+function closeModal(id){$(id).classList.remove("show");if(id==="detailModal"){$("detailContent").innerHTML="";detailProductId=null}if(id==="checkoutModal"){directOrder=null;checkoutSignature=""}if(!document.querySelector(".modal.show"))document.body.style.overflow=""}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){if($("posterModal").classList.contains("show")){closeModal("posterModal");return}let mods=[...document.querySelectorAll(".modal.show")];if(mods.length)closeModal(mods.at(-1).id)}});
+function isAdmin(){return !!(db&&auth?.currentUser?.uid===ADMIN_UID)}
+function requireAdmin(){if(!isAdmin()){alert("Please sign in as the authorized admin.");return false}return true}
+function getProduct(id){return products.find(p=>String(p.id)===String(id))}
+function productImages(p){return (Array.isArray(p.images)&&p.images.length?p.images:[p.image]).map(u=>safeUrl(u)).filter(Boolean)}
+function productSizes(p){return Array.isArray(p.sizes)?p.sizes.map(String).filter(Boolean):[]}
+function productColors(p){return Array.isArray(p.colors)?p.colors.map(String).filter(Boolean):[]}
+function variantFor(p,size,color){return (Array.isArray(p.variants)?p.variants:[]).find(v=>String(v.size||"")===String(size||"")&&String(v.color||"")===String(color||""))}
+function hasOptions(p){return productSizes(p).length>0||productColors(p).length>0}
+function offerStatus(p,now=Date.now()){const o=p.offer;if(!o?.enabled||!Number.isFinite(timeMs(o.startAt))||!Number.isFinite(timeMs(o.endAt))||timeMs(o.endAt)<=timeMs(o.startAt)||!validMoney(o.price))return "off";if(now<timeMs(o.startAt))return "upcoming";if(now<timeMs(o.endAt))return "active";return "expired"}
+function visible(p){return p.visible!==false&&!(offerStatus(p)==="expired"&&p.offer?.expiry==="hide")}
+function priceFor(p,size="",color="",now=Date.now()){const o=p.offer,state=offerStatus(p,now);if(state==="active"||(state==="expired"&&o.expiry==="keep"))return round(o.price);const v=variantFor(p,size,color);return v?.price!=null&&validMoney(v.price)?round(v.price):round(p.price)}
+function stockFor(p,size="",color=""){if(p.stockStatus==="out")return "out";const v=variantFor(p,size,color);return v?.stock==="out"?"out":(v?.stock==="limited"||p.stockStatus==="limited"?"limited":"available")}
+function available(p,size="",color=""){return !!p&&visible(p)&&stockFor(p,size,color)!=="out"&&(!productSizes(p).length||productSizes(p).includes(size))&&(!productColors(p).length||productColors(p).includes(color))}
+function displayedPrice(p){const vals=[priceFor(p),...(Array.isArray(p.variants)?p.variants.map(v=>priceFor(p,v.size,v.color)):[])];return {price:Math.min(...vals),range:Math.max(...vals)>Math.min(...vals)}}
+function priceHtml(p,size,color,detail=false){const d=detail&&(!productSizes(p).length||size)&&(!productColors(p).length||color)?{price:priceFor(p,size,color),range:false}:displayedPrice(p);const old=Number(p.old)||0;return `<span class="price">${d.range?"From ":""}${money(d.price)}</span>${old>d.price?`<span class="oldprice">${money(old)}</span><span class="discount">${Math.round((1-d.price/old)*100)}% OFF</span>`:""}`}
+function badges(p){const tag=p.tag&&p.tag!=="Featured"?`<span class="badge gold">${esc(p.tag)}</span>`:"";return tag+(offerStatus(p)==="active"?'<span class="badge offer">Limited time offer</span>':"")+(p.stockStatus==="out"?'<span class="badge stock">Out of stock</span>':p.stockStatus==="limited"?'<span class="badge stock">Limited stock</span>':"")}
+function countdownText(end){const ms=Math.max(0,Math.ceil((end-Date.now())/1000));const d=Math.floor(ms/86400),h=Math.floor(ms%86400/3600),m=Math.floor(ms%3600/60),s=ms%60;return (d?d+"d ":"")+[h,m,s].map(x=>String(x).padStart(2,"0")).join(":")}
+function countdownHtml(p){return offerStatus(p)==="active"?`<div class="timer" data-end="${timeMs(p.offer.endAt)}"><span>Offer ends in</span><strong>${countdownText(timeMs(p.offer.endAt))}</strong></div>`:""}
+function renderCategories(){const names=["All",...new Set(products.filter(visible).map(p=>p.category).filter(Boolean))];$("categories").innerHTML=names.map(c=>`<button class="${viewMode==="all"&&activeCategory===c?"active":""}" onclick="setCategory(${arg(c)})">${esc(c==="All"?"All products":c)}</button>`).join("")}
+function setCategory(c){activeCategory=c;viewMode="all";$("searchInput").value="";$("sortSelect").value="default";renderCategories();renderProducts()}
+function showWishlist(){viewMode="wishlist";activeCategory="All";$("searchInput").value="";$("sortSelect").value="default";renderCategories();renderProducts();$("productsSection").scrollIntoView()}
+function toggleWish(id){id=String(id);wishlist=wishlist.includes(id)?wishlist.filter(x=>x!==id):[...wishlist,id];writeLocal("wishlist",wishlist);renderProducts();const b=$("detailWish");if(b){b.textContent=wishlist.includes(id)?"♥ Saved":"♡ Wishlist";b.setAttribute("aria-pressed",wishlist.includes(id))}toast(wishlist.includes(id)?"Saved to wishlist":"Removed from wishlist")}
+function renderProducts(){const grid=$("productGrid");if(productsLoading){grid.innerHTML='<div class="empty">Loading products…</div>';return}if(productsError&&!products.length){grid.innerHTML='<div class="empty">Could not load products. Check your connection and refresh.</div>';$("resultCount").textContent="";return}
+ const q=$("searchInput").value.trim().toLowerCase(),sort=$("sortSelect").value;
+ let list=products.filter(p=>visible(p)&&(viewMode!=="wishlist"||wishlist.includes(String(p.id)))&&(activeCategory==="All"||p.category===activeCategory)&&([p.name,p.category,p.tag,p.description].some(x=>String(x||"").toLowerCase().includes(q))));
+ if(sort==="low")list.sort((a,b)=>displayedPrice(a).price-displayedPrice(b).price);if(sort==="high")list.sort((a,b)=>displayedPrice(b).price-displayedPrice(a).price);if(sort==="new")list.sort((a,b)=>(timeMs(b.updatedAt)||0)-(timeMs(a.updatedAt)||0));if(sort==="offer")list=list.filter(p=>offerStatus(p)==="active");
+ $("productHeading").textContent=viewMode==="wishlist"?"Your wishlist":sort==="offer"?"Limited time offers":activeCategory==="All"?"All products":activeCategory;$("resultCount").textContent=list.length+" "+(list.length===1?"item":"items");
+ grid.innerHTML=list.length?list.map(p=>{const pid=arg(p.id),w=wishlist.includes(String(p.id));return `<article class="product"><button class="product-media" onclick="openProduct(${pid})" aria-label="View ${esc(p.name)}">${image(productImages(p)[0],p.name)}<div class="media-tags">${badges(p)}</div></button><button class="wish ${w?"on":""}" aria-label="${w?"Remove from":"Add to"} wishlist" aria-pressed="${w}" onclick="toggleWish(${pid})">${w?"♥":"♡"}</button><div class="productbody"><span class="muted">${esc(p.category)}</span><h3><button class="product-title" onclick="openProduct(${pid})">${esc(p.name)}</button></h3><div>${priceHtml(p)}</div>${countdownHtml(p)}<div class="actions"><button class="secondary" onclick="openProduct(${pid})">Details</button><button class="secondary" onclick="addToCart(${pid})" ${p.stockStatus==="out"?"disabled":""}>＋ Cart</button><button class="primary action-full" onclick="quickOrder(${pid})" ${p.stockStatus==="out"?"disabled":""}>${p.stockStatus==="out"?"Out of stock":"Order on WhatsApp"}</button></div></div></article>`}).join(""):'<div class="empty">No products found.</div>';renderRecent()
 }
-function setCategory(c){activeCategory=c;renderCategories();renderProducts();}
-function safeText(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function productImages(p){return (Array.isArray(p.images)&&p.images.length?p.images:[p.image]).filter(Boolean);}
-function hasSizes(p){return Array.isArray(p.sizes)&&p.sizes.length>0;}
-function renderProducts(){
-  const grid=document.getElementById("productGrid");
-  if(productsLoading){
-    document.getElementById("resultCount").textContent="";
-    grid.innerHTML=`<div class="empty">Loading products...</div>`;
-    return;
-  }
-  const q=document.getElementById("searchInput").value.trim().toLowerCase();
-  const filtered=products.filter(p=>(activeCategory==="All"||p.category===activeCategory)&&
-    (String(p.name||"").toLowerCase().includes(q)||String(p.category||"").toLowerCase().includes(q)));
-  document.getElementById("productHeading").textContent=activeCategory==="All"?"Popular Products":activeCategory;
-  document.getElementById("resultCount").textContent=filtered.length+" items";
-  grid.innerHTML=filtered.length?filtered.map(p=>`
-    <article class="product">
-      <img src="${safeText(productImages(p)[0]||"")}" alt="${safeText(p.name)}" loading="lazy" onerror="this.style.display='none'" onclick="openProduct(${safeText(JSON.stringify(String(p.id)))})" style="cursor:pointer">
-      <div class="productbody">
-        <span class="tag">${safeText(p.tag||"Featured")}</span><h3>${safeText(p.name)}</h3>
-        <div><span class="price">${money(p.price)}</span>${p.old?`<span class="oldprice">${money(p.old)}</span>`:""}</div>
-        <div class="actions">
-          <button class="add" onclick="openProduct(${safeText(JSON.stringify(String(p.id)))})">View Details</button>
-          <button class="wa" onclick="quickOrder(${safeText(JSON.stringify(String(p.id)))})">Order on WhatsApp</button>
-          <button class="add" onclick="addToCart(${safeText(JSON.stringify(String(p.id)))})">＋ Add to Cart</button>
-        </div>
-      </div>
-    </article>`).join(""):`<div class="empty">No products found. Try another search.</div>`;
+function renderRecent(){const list=recent.map(getProduct).filter(p=>p&&visible(p)).slice(0,6);$("recentSection").hidden=!list.length;$("recentGrid").innerHTML=list.map(p=>`<button class="recent-item" onclick="openProduct(${arg(p.id)})">${image(productImages(p)[0],p.name)}<div><strong>${esc(p.name)}</strong><br>${money(displayedPrice(p).price)}</div></button>`).join("")}
+function clearRecent(){recent=[];writeLocal("recent",recent);renderRecent()}
+function optionSelect(id,label,options,selected){return options.length?`<div class="field"><label for="${id}">${label} *</label><select id="${id}" onchange="refreshDetail()"><option value="">Choose ${label.toLowerCase()}</option>${options.map(v=>`<option value="${esc(v)}" ${selected===v?"selected":""}>${esc(v)}</option>`).join("")}</select></div>`:""}
+function openProduct(id,preserve=false){const p=getProduct(id);if(!p||!visible(p)){toast("This product is currently unavailable.");return}const prior=preserve?{size:$("detailSize")?.value||"",color:$("detailColor")?.value||"",qty:$("detailQty")?.value||"1"}:{size:"",color:"",qty:"1"};detailProductId=String(p.id);if(!preserve){recent=[detailProductId,...recent.filter(x=>x!==detailProductId)].slice(0,12);writeLocal("recent",recent);renderRecent()}
+ const imgs=productImages(p),video=safeUrl(p.videoUrl,true),videoHtml=video?(/\.(mp4|webm|ogg)(?:[?#]|$)/i.test(video)?`<div class="field"><label>Product demo</label><video controls playsinline preload="none" src="${esc(video)}" style="width:100%;max-height:260px;border-radius:10px;background:#000"></video></div>`:`<a class="secondary" href="${esc(video)}" target="_blank" rel="noopener noreferrer">▶ Watch product demo</a>`):"";
+ $("detailContent").innerHTML=`<div class="detail-layout"><div>${imgs[0]?`<img id="detailMainImage" class="detail-main" src="${esc(imgs[0])}" alt="${esc(p.name)}">`:'<div class="detail-main image-empty">No image</div>'}<div class="detail-thumbs">${imgs.map((u,i)=>`<button class="${i===0?"selected":""}" onclick="selectDetailImage(this,${arg(u)})" aria-label="Image ${i+1}">${image(u,"Product image "+(i+1))}</button>`).join("")}</div>${videoHtml}</div><div class="detail-info"><div>${badges(p)}</div><h2>${esc(p.name)}</h2><span class="muted">${esc(p.category)}</span><div id="detailPrice">${priceHtml(p)}</div><div id="detailTimer">${countdownHtml(p)}</div>${optionSelect("detailSize","Size",productSizes(p),prior.size)}${optionSelect("detailColor","Colour",productColors(p),prior.color)}<p>${esc(p.description||p.note||"Product details available on request.")}</p>${p.description&&p.note?`<p class="muted">${esc(p.note)}</p>`:""}<div class="field"><label for="detailQty">Quantity</label><input id="detailQty" type="number" min="1" max="99" step="1" value="${esc(prior.qty)}"></div><p id="detailAvailability" class="muted"></p><div class="detail-actions"><button id="detailAdd" class="secondary" onclick="addDetailToCart()">＋ Add to cart</button><button id="detailOrder" class="primary" onclick="orderSingle()">Order on WhatsApp</button></div><div class="detail-actions"><button class="secondary" id="detailWish" aria-pressed="${wishlist.includes(String(p.id))}" onclick="toggleWish(${arg(p.id)})">${wishlist.includes(String(p.id))?"♥ Saved":"♡ Wishlist"}</button><button class="secondary" onclick="shareProduct(${arg(p.id)})">Share product</button></div></div></div>`;refreshDetail();showModal("detailModal")
 }
-function openProduct(id){
-  const p=products.find(item=>String(item.id)===String(id));if(!p)return;
-  detailProductId=p.id;
-  const imgs=productImages(p);
-  const pid=safeText(JSON.stringify(String(p.id)));
-  document.getElementById("detailContent").innerHTML=`
-    <div class="detail-layout">
-      <div><img id="detailMainImage" class="detail-main" src="${safeText(imgs[0]||"")}" alt="${safeText(p.name)}">
-      <div class="detail-thumbs">${imgs.map((u,i)=>`<img class="${i===0?"selected":""}" src="${safeText(u)}" alt="Product image ${i+1}" onclick="selectDetailImage(this,'${safeText(u).replace(/'/g,"&#39;")}')">`).join("")}</div></div>
-      <div><span class="tag">${safeText(p.tag||"Featured")}</span><h2>${safeText(p.name)}</h2>
-      <div class="price">${money(p.price)} ${p.old?`<span class="oldprice">${money(p.old)}</span>`:""}</div>
-      <p class="muted">Category: ${safeText(p.category||"General")}</p>
-      ${hasSizes(p)?`<div class="field"><label for="detailSize">Select Size *</label><select id="detailSize" class="size-select"><option value="">Choose size</option>${p.sizes.map(sz=>`<option value="${safeText(sz)}">${safeText(sz)}</option>`).join("")}</select></div>`:""}
-      <p style="line-height:1.7;white-space:pre-wrap">${safeText(p.description||p.note||"Product details available on request.")}</p>
-      <div class="field"><label>Quantity</label><input id="detailQty" type="number" min="1" max="99" value="1"></div>
-      <div class="detail-actions"><button class="add" onclick="addDetailToCart()">Add to Cart</button><button class="wa" onclick="orderSingle(${pid})">Order on WhatsApp</button></div>
-      </div>
-    </div>`;
-  document.getElementById("detailModal").classList.add("show");
-}
-function selectDetailImage(el,url){document.getElementById("detailMainImage").src=url;document.querySelectorAll(".detail-thumbs img").forEach(i=>i.classList.remove("selected"));el.classList.add("selected");}
-function addDetailToCart(){
-  const p=products.find(item=>String(item.id)===String(detailProductId));if(!p)return;
-  const sizeEl=document.getElementById("detailSize"),size=sizeEl?sizeEl.value:"";
-  if(sizeEl&&!size){alert("ദയവായി സൈസ് തിരഞ്ഞെടുക്കുക.");return;}
-  const qty=Math.max(1,Math.min(99,parseInt(document.getElementById("detailQty").value,10)||1));
-  if(size)selectedSizes[p.id]=size;
-  cart[p.id]=(cart[p.id]||0)+qty;updateCart();closeModal("detailModal");alert("Cart-ലേക്ക് ചേർത്തു.");
-}
-/* Detail modal-ൽ നിന്നുള്ള ഓർഡർ: ആ ഉൽപ്പന്നത്തിന്റെ സൈസും എണ്ണവും മാത്രം. നിലവിലെ cart മായ്ക്കുന്നില്ല. */
-function orderSingle(id){
-  const p=products.find(item=>String(item.id)===String(id));if(!p)return;
-  const sizeEl=document.getElementById("detailSize"),size=sizeEl?sizeEl.value:"";
-  if(sizeEl&&!size){alert("ദയവായി സൈസ് തിരഞ്ഞെടുക്കുക.");return;}
-  const qty=Math.max(1,Math.min(99,parseInt(document.getElementById("detailQty")?.value||"1",10)||1));
-  directOrder={id:p.id,qty,size};
-  closeModal("detailModal");document.getElementById("checkoutModal").classList.add("show");
-}
-/* Product grid-ൽ നിന്നുള്ള ഓർഡർ: സൈസ് ഉള്ള ഉൽപ്പന്നമാണെങ്കിൽ ആദ്യം details തുറന്ന് സൈസ് തിരഞ്ഞെടുപ്പിക്കും. */
-function quickOrder(id){
-  const p=products.find(item=>String(item.id)===String(id));if(!p)return;
-  if(hasSizes(p)){openProduct(p.id);return;}
-  directOrder={id:p.id,qty:1,size:""};
-  document.getElementById("checkoutModal").classList.add("show");
-}
-function openWhatsApp(message){
-  const url="https://wa.me/"+SHOP.whatsapp+"?text="+encodeURIComponent(message);
-  window.open(url,"_blank","noopener");
-}
-function contactWhatsApp(){openWhatsApp("Hello Sainas Mart! I would like to know more about your products.");}
-function addToCart(id){
-  const p=products.find(item=>String(item.id)===String(id));if(!p)return;
-  if(hasSizes(p)){openProduct(p.id);return;}
-  cart[p.id]=(cart[p.id]||0)+1;updateCart();
-}
-function total(){return products.reduce((sum,p)=>sum+p.price*(cart[p.id]||0),0);}
-function currentOrder(){
-  if(directOrder){
-    const p=products.find(x=>String(x.id)===String(directOrder.id));
-    return p?[{p,qty:directOrder.qty,size:directOrder.size}]:[];
-  }
-  return products.filter(p=>cart[p.id]).map(p=>({p,qty:cart[p.id],size:selectedSizes[p.id]||""}));
-}
-function orderTotal(){return currentOrder().reduce((s,i)=>s+i.p.price*i.qty,0);}
-function updateCart(){
-  document.getElementById("cartCount").textContent=Object.values(cart).reduce((a,b)=>a+b,0);
-  const items=products.filter(p=>cart[p.id]);
-  document.getElementById("cartItems").innerHTML=items.length?items.map(p=>{
-    const pid=safeText(JSON.stringify(String(p.id)));
-    return `
-    <div class="cartline"><div><strong>${safeText(p.name)}</strong>${selectedSizes[p.id]?`<br><span class="muted">Size: ${safeText(selectedSizes[p.id])}</span>`:""}<br><span class="muted">${money(p.price)} each</span></div>
-    <div class="qty"><button onclick="changeQty(${pid},-1)">−</button><span>${cart[p.id]}</span><button onclick="changeQty(${pid},1)">+</button></div>
-    <button class="remove" onclick="removeItem(${pid})">Remove</button></div>`;}).join(""):`<div class="empty">Your cart is empty.</div>`;
-  document.getElementById("cartTotal").textContent=money(total());
-}
-function changeQty(id,amount){cart[id]=(cart[id]||0)+amount;if(cart[id]<=0)delete cart[id];updateCart();}
-function removeItem(id){delete cart[id];updateCart();}
-function openCart(){updateCart();document.getElementById("cartModal").classList.add("show");}
-function closeModal(id){
-  document.getElementById(id).classList.remove("show");
-  if(id==="detailModal")document.getElementById("detailContent").innerHTML="";
-  if(id==="checkoutModal")directOrder=null;
-}
-document.addEventListener("keydown",e=>{
-  if(e.key==="Escape")document.querySelectorAll(".modal.show").forEach(m=>closeModal(m.id));
-});
-function goCheckout(){
-  if(!Object.keys(cart).length){alert("Please add a product to your cart first.");return;}
-  directOrder=null;
-  closeModal("cartModal");document.getElementById("checkoutModal").classList.add("show");
-}
-function orderLines(){return currentOrder().map(i=>`${i.p.name} (ID ${i.p.id})${i.size?` | Size: ${i.size}`:""} x ${i.qty} = ${money(i.p.price*i.qty)}\nLink: ${makeProductLink(i.p.id)}`).join("\n\n");}
-
-function openAdmin(){document.getElementById("adminModal").classList.add("show");if(auth&&auth.currentUser&&auth.currentUser.uid===ADMIN_UID)showAdminWorkspace();else showAdminLogin();}
-// Admin button is hidden on the normal public storefront. Add ?manage=1 to the site URL to reveal it.
-function configureAdminButton(){
-  const btn=document.querySelector(".admin-fab");
-  if(btn && new URLSearchParams(window.location.search).get("manage")==="1") btn.classList.add("admin-visible");
-}
-function showAdminLogin(){document.getElementById("adminLogin").style.display="block";document.getElementById("adminWorkspace").style.display="none";}
-function showAdminWorkspace(){document.getElementById("adminLogin").style.display="none";document.getElementById("adminWorkspace").style.display="block";document.getElementById("shopWhatsAppInput").value=SHOP.whatsapp;renderShopLogo();fillBannerAdmin();renderAdminList();}
-async function adminLogin(){
-  const msg=document.getElementById("adminLoginMessage");
-  if(!cloudReady){msg.textContent="Firebase config ചേർത്തിട്ടില്ല. ആദ്യം ഫയലിലെ FIREBASE_CONFIG പൂർത്തിയാക്കണം.";return;}
-  try{
-    const cred=await auth.signInWithEmailAndPassword(document.getElementById("adminEmail").value.trim(),document.getElementById("adminPassword").value);
-    if(cred.user.uid!==ADMIN_UID){await auth.signOut();msg.textContent="ഈ അക്കൗണ്ടിന് അഡ്മിൻ അനുമതിയില്ല.";return;}
-    msg.textContent="";showAdminWorkspace();
-  }catch(e){msg.textContent="Login പരാജയപ്പെട്ടു: "+e.message;}
-}
-async function adminLogout(){if(auth)await auth.signOut();showAdminLogin();document.getElementById("adminModal").classList.remove("show");}
-let adminImages=[];
-function renderImageManager(){
-  const box=document.getElementById("apImageManager");if(!box)return;
-  if(!adminImages.length){box.innerHTML='<span class="muted">ചിത്രങ്ങൾ ഇതുവരെ ചേർത്തിട്ടില്ല.</span>';return;}
-  const bs='style="margin:3px 2px 0;padding:5px 8px;border:1px solid #dce5df;background:#eef3ef;border-radius:6px"';
-  box.innerHTML=adminImages.map((u,i)=>`<div style="width:104px;text-align:center">
-    <img src="${safeText(u)}" alt="Image ${i+1}" style="width:104px;height:104px;object-fit:cover;border-radius:8px;border:3px solid ${i===0?"var(--green)":"transparent"}">
-    ${i===0?'<div class="tag" style="margin:4px auto 0">⭐ Cover</div>':`<button type="button" ${bs} onclick="makeCover(${i})">Set Cover</button>`}
-    <div><button type="button" ${bs} onclick="moveImage(${i},-1)">◀</button><button type="button" ${bs} onclick="moveImage(${i},1)">▶</button><button type="button" ${bs} onclick="removeImage(${i})">✕</button></div>
-  </div>`).join("");
-}
-function makeCover(i){const [u]=adminImages.splice(i,1);adminImages.unshift(u);renderImageManager();}
-function moveImage(i,d){const j=i+d;if(j<0||j>=adminImages.length)return;[adminImages[i],adminImages[j]]=[adminImages[j],adminImages[i]];renderImageManager();}
-function removeImage(i){adminImages.splice(i,1);renderImageManager();}
-function addImageUrls(){
-  const ta=document.getElementById("apImages");
-  const urls=ta.value.split(/\n/).map(x=>x.trim()).filter(x=>/^https?:\/\//i.test(x));
-  let skipped=false;
-  for(const u of urls){if(adminImages.includes(u))continue;if(adminImages.length>=5){skipped=true;break;}adminImages.push(u);}
-  ta.value="";renderImageManager();
-  if(skipped)alert("പരമാവധി 5 ചിത്രങ്ങൾ മാത്രം.");
-}
-async function addImageFiles(input){
-  const files=Array.from(input.files||[]);if(!files.length)return;
-  const room=5-adminImages.length;
-  if(room<=0){alert("പരമാവധി 5 ചിത്രങ്ങൾ മാത്രം. ഒന്ന് നീക്കം ചെയ്ത ശേഷം ചേർക്കുക.");input.value="";return;}
-  if(files.length>room)alert("പരമാവധി 5 ചിത്രങ്ങൾ മാത്രം. ആദ്യത്തെ "+room+" എണ്ണം മാത്രം ചേർക്കുന്നു.");
-  const status=document.getElementById("apImageStatus");status.textContent="Uploading...";
-  try{adminImages.push(...await uploadCloudinaryFiles(files.slice(0,room)));}
-  catch(e){alert("ചിത്രം അപ്‌ലോഡ് ചെയ്യാൻ കഴിഞ്ഞില്ല: "+e.message);}
-  input.value="";status.textContent="";renderImageManager();
-}
-function resetProductForm(){
-  editingProductId=null;
-  ["apName","apCategory","apPrice","apOld","apTag","apNote","apOrder","apDescription","apImages","apImageFiles"].forEach(id=>document.getElementById(id).value="");
-  document.getElementById("saveProductBtn").textContent="Save Product";
-  adminImages=[];renderImageManager();
-  renderAdminSizeOptions();
-}
-async function uploadCloudinaryFiles(files){
-  const urls=[];
-  for(const file of files){
-    const fd=new FormData();fd.append("file",file);fd.append("upload_preset",CLOUDINARY_UNSIGNED_PRESET);
-    const res=await fetch(`https://api.cloudinary.com/v1_1/${encodeURIComponent(CLOUDINARY_CLOUD_NAME)}/image/upload`,{method:"POST",body:fd});
-    const data=await res.json();if(!res.ok)throw new Error(data.error?.message||"Image upload failed");urls.push(data.secure_url);
-  }
-  return urls;
-}
-function sizeTypeForCategory(category){
-  const c=(category||"").toLowerCase();
-  if(/footwear|shoe|sandal|slipper/.test(c))return "footwear";
-  if(/clothing|fashion|dress|apparel/.test(c))return "clothing";
-  if(/kids|baby/.test(c))return "kids";
-  return "none";
-}
-function renderAdminSizeOptions(existing=[]){
-  const category=document.getElementById("apCategory").value;
-  const type=sizeTypeForCategory(category),field=document.getElementById("apSizeField"),wrap=document.getElementById("apSizeOptions"),label=document.getElementById("apSizeLabel");
-  if(type==="none"){field.style.display="none";wrap.innerHTML="";return;}
-  field.style.display="block";
-  const options=type==="clothing"?["XS","S","M","L","XL","XXL","XXXL","4XL","5XL","6XL"]:type==="footwear"?["UK 3","UK 4","UK 5","UK 6","UK 7","UK 8","UK 9","UK 10","UK 11","UK 12","EU 36","EU 37","EU 38","EU 39","EU 40","EU 41","EU 42","EU 43","EU 44","EU 45","EU 46"]:["0–3 months","3–6 months","6–12 months","1–2 years","2–3 years","3–4 years","4–5 years","5–6 years","6–7 years","7–8 years","8–9 years","9–10 years"];
-  label.textContent=type==="clothing"?"Available Clothing Sizes":type==="footwear"?"Available Shoe / Footwear Sizes":"Available Kids Sizes";
-  wrap.innerHTML=options.map((v,i)=>`<label class="size-chip"><input type="checkbox" value="${v}" ${existing.includes(v)?"checked":""}> ${v}</label>`).join("");
-}
-document.getElementById("apCategory").addEventListener("change",()=>renderAdminSizeOptions());
-async function saveProduct(){
-  if(!auth?.currentUser||auth.currentUser.uid!==ADMIN_UID){alert("ആദ്യം അഡ്മിൻ ആയി login ചെയ്യുക.");return;}
-  if(!db){alert("Firebase config ചേർത്തിട്ടില്ല.");return;}
-  const name=document.getElementById("apName").value.trim(),category=document.getElementById("apCategory").value.trim();
-  const price=Number(document.getElementById("apPrice").value),old=Number(document.getElementById("apOld").value)||0;
-  if(!name||!category||!Number.isFinite(price)||price<0){alert("Product name, category, price എന്നിവ നൽകണം.");return;}
-  const btn=document.getElementById("saveProductBtn");btn.disabled=true;btn.textContent="Saving...";
-  try{
-    addImageUrls();
-    const imgs=adminImages.slice(0,5);
-    const id=editingProductId||String(Date.now());
-    const sizes=Array.from(document.querySelectorAll("#apSizeOptions input[type=checkbox]:checked")).map(el=>el.value);
-    if(sizeTypeForCategory(category)!=="none"&&!sizes.length&&!confirm("ഈ വിഭാഗത്തിന് സൈസുകൾ തിരഞ്ഞെടുത്തിട്ടില്ല. ഉപഭോക്താവിന് സൈസ് തിരഞ്ഞെടുക്കാൻ കഴിയില്ല. എങ്കിലും സേവ് ചെയ്യണോ?"))return;
-    const sortOrder=Math.max(0,Math.floor(Number(document.getElementById("apOrder").value)||0));
-    const data={id,name,category,price,old,sortOrder,tag:document.getElementById("apTag").value.trim()||"Featured",note:document.getElementById("apNote").value.trim(),description:document.getElementById("apDescription").value.trim(),sizes,sourceUrl:"",images:imgs,image:imgs[0]||"",updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
-    await db.collection("products").doc(String(id)).set(data,{merge:true});
-    await loadCloudProducts();resetProductForm();renderAdminList();alert("Product save ചെയ്തു.");
-  }catch(e){alert("Save ചെയ്യാൻ കഴിഞ്ഞില്ല: "+e.message);}
-  finally{btn.disabled=false;btn.textContent=editingProductId?"Update Product":"Save Product";}
-}
-function makeProductLink(id){
-  const url=new URL(window.location.origin+window.location.pathname);
-  url.searchParams.set("product",String(id));
-  return url.toString();
-}
-async function copyProductLink(id){
-  if(!auth?.currentUser||auth.currentUser.uid!==ADMIN_UID){alert("ഈ ലിങ്ക് എടുക്കാൻ അഡ്മിൻ ആയി login ചെയ്യണം.");return;}
-  const link=makeProductLink(id);
-  try{
-    if(navigator.clipboard && window.isSecureContext){await navigator.clipboard.writeText(link);alert("Product link copy ചെയ്തു. ഇത് വീഡിയോ/സോഷ്യൽ മീഡിയയിൽ പങ്കിടാം.\n\n"+link);}
-    else {window.prompt("Product link copy ചെയ്യുക:",link);}
-  }catch(e){window.prompt("Product link copy ചെയ്യുക:",link);}
-}
-function openProductFromUrl(){
-  const id=new URLSearchParams(window.location.search).get("product");
-  if(id && products.some(p=>String(p.id)===String(id))) openProduct(id);
-}
-async function loadShopSettings(){
-  if(!db){settingsLoaded=true;renderBanner();return;}
-  try{
-    const doc=await db.collection("shopSettings").doc("main").get();
-    if(doc.exists){
-      const data=doc.data();
-      if(data.whatsapp)SHOP.whatsapp=String(data.whatsapp).replace(/\D/g,"");
-      if(data.logoUrl)SHOP.logoUrl=data.logoUrl;
-      SHOP.bannerEnabled=data.bannerEnabled!==false;
-      SHOP.bannerImage=data.bannerImage||"";
-      SHOP.bannerLink=data.bannerLink||"";
-      renderShopLogo();
-    }
-  }catch(e){console.warn("Shop settings load:",e.message);}
-  finally{settingsLoaded=true;renderBanner();}
-}
-function renderBanner(){
-  const hero=document.getElementById("heroSection"),wrap=document.getElementById("bannerWrap");
-  if(!hero||!wrap)return;
-  if(!settingsLoaded||!SHOP.bannerEnabled){hero.style.display="none";wrap.style.display="none";wrap.innerHTML="";return;}
-  if(SHOP.bannerImage){
-    const img=`<img class="banner-img" src="${safeText(SHOP.bannerImage)}" alt="Sainas Mart offers">`;
-    wrap.innerHTML=/^https?:\/\//i.test(SHOP.bannerLink||"")?`<a href="${safeText(SHOP.bannerLink)}">${img}</a>`:img;
-    wrap.style.display="block";hero.style.display="none";
-  }else{
-    wrap.style.display="none";wrap.innerHTML="";hero.style.display="";
-  }
-}
-function fillBannerAdmin(){
-  const en=document.getElementById("shopBannerEnabled");if(!en)return;
-  en.checked=!!SHOP.bannerEnabled;
-  document.getElementById("shopBannerLink").value=SHOP.bannerLink||"";
-  document.getElementById("shopBannerFile").value="";
-  document.getElementById("shopBannerRemove").checked=false;
-  document.getElementById("shopBannerPreview").innerHTML=SHOP.bannerImage?`<img src="${safeText(SHOP.bannerImage)}" alt="Banner preview" style="max-width:100%;border-radius:10px">`:'<span class="muted">ബാനർ ചിത്രം ഇതുവരെ ചേർത്തിട്ടില്ല.</span>';
-}
-function renderShopLogo(){
-  const html=SHOP.logoUrl?`<div class="logo-brand"><img class="shop-logo-img" src="${safeText(SHOP.logoUrl)}" alt="Sainas Mart Logo"><div class="logo-brand-name">Sainas <span>Mart</span></div></div>`:'Sainas <span>Mart</span>';
-  ["headerLogo","footerLogo"].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML=html;});
-  const preview=document.getElementById("shopLogoPreview");if(preview)preview.innerHTML=SHOP.logoUrl?`<img class="shop-logo-img" src="${safeText(SHOP.logoUrl)}" alt="Logo preview">`:'<span class="muted">Custom logo ഇതുവരെ ചേർത്തിട്ടില്ല.</span>';
-}
-async function saveShopSettings(){
-  if(!auth?.currentUser||auth.currentUser.uid!==ADMIN_UID){alert("ആദ്യം അഡ്മിൻ ആയി login ചെയ്യുക.");return;}if(!db){alert("Firebase ലഭ്യമല്ല.");return;}
-  const num=document.getElementById("shopWhatsAppInput").value.trim().replace(/\D/g,"");if(num.length<7){alert("ശരിയായ WhatsApp നമ്പർ നൽകുക.");return;}
-  const bannerEnabled=document.getElementById("shopBannerEnabled").checked;
-  const bannerLink=document.getElementById("shopBannerLink").value.trim();
-  if(bannerLink&&!/^https?:\/\//i.test(bannerLink)){alert("ബാനർ ലിങ്ക് https:// ൽ തുടങ്ങണം.");return;}
-  const file=document.getElementById("shopLogoFile").files[0],bannerFile=document.getElementById("shopBannerFile").files[0];
-  let logoUrl=SHOP.logoUrl||"",bannerImage=SHOP.bannerImage||"";
-  try{
-    if((file||bannerFile)&&(!CLOUDINARY_CLOUD_NAME||!CLOUDINARY_UNSIGNED_PRESET))throw new Error("Cloudinary ക്രമീകരണം ലഭ്യമല്ല.");
-    if(file)logoUrl=(await uploadCloudinaryFiles([file]))[0];
-    if(document.getElementById("shopBannerRemove").checked)bannerImage="";
-    if(bannerFile)bannerImage=(await uploadCloudinaryFiles([bannerFile]))[0];
-    await db.collection("shopSettings").doc("main").set({whatsapp:num,logoUrl,bannerEnabled,bannerImage,bannerLink,updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});
-    SHOP.whatsapp=num;SHOP.logoUrl=logoUrl;SHOP.bannerEnabled=bannerEnabled;SHOP.bannerImage=bannerImage;SHOP.bannerLink=bannerLink;
-    renderShopLogo();renderBanner();fillBannerAdmin();alert("Website settings സൂക്ഷിച്ചു.");
-  }catch(e){alert("Settings save ചെയ്യാൻ കഴിഞ്ഞില്ല: "+e.message);}
-}
-function renderAdminList(){
-  const list=document.getElementById("adminProductList");
-  document.getElementById("adminProductCount").textContent=products.length;
-  list.innerHTML=products.map(p=>`<div class="admin-list-row"><img src="${safeText(productImages(p)[0]||"")}" alt=""><div><strong>${safeText(p.name)}</strong><br><span class="muted">${money(p.price)} · ${safeText(p.category)}${p.sortOrder>0?` · ⭐ Position ${Number(p.sortOrder)}`:""}</span></div><div><button class="backbtn" onclick="editProduct('${String(p.id).replace(/'/g,"")}')">Edit</button><button class="primary" onclick="copyProductLink('${String(p.id).replace(/'/g,"")}')">Copy Product Link</button><button class="remove" onclick="deleteProduct('${String(p.id).replace(/'/g,"")}')">Delete</button></div></div>`).join("");
-}
-function editProduct(id){
-  const p=products.find(x=>String(x.id)===String(id));if(!p)return;
-  editingProductId=String(p.id);
-  document.getElementById("apName").value=p.name||"";
-  const categorySelect=document.getElementById("apCategory");
-  if(p.category && !Array.from(categorySelect.options).some(o=>o.value===p.category)){const opt=document.createElement("option");opt.value=p.category;opt.textContent=p.category;categorySelect.appendChild(opt);}
-  categorySelect.value=p.category||"";
-  renderAdminSizeOptions(Array.isArray(p.sizes)?p.sizes:[]);
-  document.getElementById("apPrice").value=p.price??"";document.getElementById("apOld").value=p.old||"";
-  document.getElementById("apTag").value=p.tag||"";document.getElementById("apNote").value=p.note||"";document.getElementById("apOrder").value=p.sortOrder>0?p.sortOrder:"";
-  document.getElementById("apDescription").value=p.description||"";
-  adminImages=productImages(p).slice(0,5);document.getElementById("apImages").value="";renderImageManager();
-  document.getElementById("saveProductBtn").textContent="Update Product";
-  document.getElementById("adminWorkspace").scrollIntoView({behavior:"smooth"});
-}
-async function deleteProduct(id){
-  if(!auth?.currentUser||auth.currentUser.uid!==ADMIN_UID||!db)return;
-  if(!confirm("ഈ product delete ചെയ്യണോ?"))return;
-  try{await db.collection("products").doc(String(id)).delete();await loadCloudProducts();renderAdminList();}
-  catch(e){alert("Delete ചെയ്യാൻ കഴിഞ്ഞില്ല: "+e.message);}
-}
-/* Display Position ഉള്ള ഉൽപ്പന്നങ്ങൾ ആദ്യം (1,2,3...), ബാക്കിയുള്ളവ സാധാരണ ക്രമത്തിൽ. */
-function sortProducts(){
-  const rank=p=>p.sortOrder>0?Number(p.sortOrder):Infinity;
-  products.sort((a,b)=>{const x=rank(a),y=rank(b);return x===y?0:(x<y?-1:1);});
-}
-async function loadCloudProducts(){
-  if(!db){productsLoading=false;renderProducts();return;}
-  try{
-    const snap=await db.collection("products").get();
-    const remote=snap.docs.map(doc=>{const d=doc.data();return {...d,id:d.id??doc.id,image:d.image||(d.images||[])[0]||""};});
-    products.splice(0,products.length,...remote);sortProducts();
-    if(!products.length)activeCategory="All";
-  }catch(e){console.warn("Products cloud load failed:",e.message);}
-  finally{
-    productsLoading=false;
-    renderCategories();renderProducts();updateCart();openProductFromUrl();
-  }
-}
-if(cloudReady){
-  loadShopSettings();loadCloudProducts();
-  auth.onAuthStateChanged(user=>{if(user&&user.uid===ADMIN_UID&&document.getElementById("adminModal").classList.contains("show"))showAdminWorkspace();});
-}
-
-document.getElementById("checkoutForm").addEventListener("submit",function(e){
-  e.preventDefault();
-  const order=currentOrder();
-  if(!order.length){alert("Your order is empty.");return;}
-  const name=document.getElementById("customerName").value.trim();
-  const phone=document.getElementById("customerPhone").value.trim();
-  const address=document.getElementById("customerAddress").value.trim();
-  const pin=document.getElementById("customerPincode").value.trim();
-  if(!name||!phone||!address||!pin){alert("Please fill in all required fields.");return;}
-  const msg=`NEW ORDER - ${SHOP.shopName}\n\nCustomer: ${name}\nPhone: ${phone}\nAddress: ${address}\nPIN Code: ${pin}\n\nProducts:\n${orderLines()}\n\nTotal before delivery: ${money(orderTotal())}\nPayment: Cash on Delivery\n\nPlease confirm product availability and delivery charges.`;
-  openWhatsApp(msg);
-  if(directOrder){directOrder=null;}else{cart={};}
-  updateCart();
-  document.getElementById("checkoutModal").classList.remove("show");
-  this.reset();
-  alert("നന്ദി! WhatsApp തുറന്നുവരുന്ന സന്ദേശം 'Send' ചെയ്താൽ മാത്രമേ ഓർഡർ ഞങ്ങളിലേക്ക് എത്തുകയുള്ളൂ.");
-});
-document.getElementById("searchInput").addEventListener("input",renderProducts);
-document.getElementById("year").textContent=new Date().getFullYear();
-renderCategories();renderProducts();updateCart();configureAdminButton();renderShopLogo();renderBanner();renderImageManager();if(!cloudReady)openProductFromUrl();
+function selectDetailImage(btn,url){if($("detailMainImage"))$("detailMainImage").src=safeUrl(url);document.querySelectorAll(".detail-thumbs button").forEach(b=>b.classList.remove("selected"));btn.classList.add("selected")}
+function detailSelection(){return {id:detailProductId,size:$("detailSize")?.value||"",color:$("detailColor")?.value||"",qty:Math.max(1,Math.min(99,parseInt($("detailQty")?.value,10)||1))}}
+function refreshDetail(){const p=getProduct(detailProductId);if(!p)return;const {size,color}=detailSelection();$("detailPrice").innerHTML=priceHtml(p,size,color,true);$("detailTimer").innerHTML=countdownHtml(p);const stock=stockFor(p,size,color),ok=available(p,size,color);$("detailAvailability").textContent=stock==="out"?"This option is out of stock.":stock==="limited"?"Limited stock — confirm availability with seller.":ok?"Available — seller confirmation required.":"Choose all required options.";$("detailAdd").disabled=!ok;$("detailOrder").disabled=!ok;const v=variantFor(p,size,color);const main=$("detailMainImage");if(main){const vu=safeUrl(v?.image);if(vu){main.src=vu;main.dataset.variantImage="1"}else if(main.dataset.variantImage==="1"){main.src=productImages(p)[0]||"";delete main.dataset.variantImage}}}
+function addDetailToCart(){const item=detailSelection(),p=getProduct(item.id);if(!available(p,item.size,item.color)){toast("Choose an available size and colour.");return}addCartItem(item);closeModal("detailModal")}
+function addToCart(id){const p=getProduct(id);if(!p||!visible(p))return;if(hasOptions(p)){openProduct(id);return}if(!available(p))return toast("Product unavailable.");addCartItem({id:String(id),size:"",color:"",qty:1})}
+function addCartItem(item){const ix=cart.findIndex(x=>x.id===item.id&&x.size===item.size&&x.color===item.color);if(ix>=0)cart[ix].qty=Math.min(99,cart[ix].qty+item.qty);else cart.push(item);updateCart();toast("Added to cart")}
+function orderSingle(){const item=detailSelection();if(!available(getProduct(item.id),item.size,item.color))return toast("Choose an available option.");directOrder=item;closeModal("detailModal");openCheckout()}
+function quickOrder(id){const p=getProduct(id);if(!p||!visible(p))return;if(hasOptions(p)){openProduct(id);return}if(!available(p))return toast("Product unavailable.");directOrder={id:String(id),size:"",color:"",qty:1};openCheckout()}
+function resolveOrder(items){return items.map(i=>({...i,p:getProduct(i.id)}))}
+function currentOrder(){return resolveOrder(directOrder?[directOrder]:cart)}
+function invalidItem(i){return !available(i.p,i.size,i.color)}
+function orderAmount(items){return round(items.filter(i=>!invalidItem(i)).reduce((s,i)=>s+priceFor(i.p,i.size,i.color)*i.qty,0))}
+function deliveryAmount(subtotal){const d=SHOP.delivery;if(!d?.enabled)return null;return d.freeAbove!=null&&subtotal>=Number(d.freeAbove)?0:round(d.fee)}
+function totalsHtml(items){const sub=orderAmount(items),fee=items.length?deliveryAmount(sub):0;return `<div class="sumrow"><span>Items subtotal</span><strong>${money(sub)}</strong></div><div class="sumrow"><span>Delivery</span><strong>${fee===null?"To be confirmed":fee===0?"FREE":money(fee)}</strong></div><div class="sumrow total"><span>${fee===null?"Total before delivery":"Estimated total"}</span><span>${money(sub+(fee||0))}</span></div>`}
+function updateCart(){writeLocal("cart",cart);$("cartCount").textContent=cart.reduce((s,x)=>s+x.qty,0);const items=resolveOrder(cart);$("cartItems").innerHTML=items.length?items.map((i,index)=>`<div class="cartline">${image(i.p&&productImages(i.p)[0],i.p?.name||"")}<div><strong>${esc(i.p?.name||"Unavailable product")}</strong>${i.size||i.color?`<div class="muted">${esc([i.size,i.color].filter(Boolean).join(" · "))}</div>`:""}<div class="muted">${invalidItem(i)?"Unavailable — remove to continue":money(priceFor(i.p,i.size,i.color))+" each"}</div></div><div class="controls"><button class="qtybtn" onclick="changeQty(${index},-1)" aria-label="Decrease">−</button><span>${i.qty}</span><button class="qtybtn" onclick="changeQty(${index},1)" aria-label="Increase" ${invalidItem(i)?"disabled":""}>+</button><button class="danger small" onclick="removeItem(${index})">Remove</button></div></div>`).join(""):'<div class="empty">Your cart is empty.</div>';$("cartSummary").innerHTML=totalsHtml(items);if($("checkoutModal").classList.contains("show"))renderCheckout()}
+function changeQty(index,n){if(!cart[index])return;cart[index].qty=Math.min(99,cart[index].qty+n);if(cart[index].qty<=0)cart.splice(index,1);updateCart()}
+function removeItem(index){cart.splice(index,1);updateCart()}
+function openCart(){updateCart();showModal("cartModal")}
+function goCheckout(){if(!cart.length)return toast("Your cart is empty.");if(resolveOrder(cart).some(invalidItem))return toast("Remove unavailable products from the cart first.");directOrder=null;closeModal("cartModal");openCheckout()}
+function orderSignature(items){return JSON.stringify({items:items.map(i=>[i.id,i.qty,i.size,i.color,invalidItem(i)?null:priceFor(i.p,i.size,i.color)]),fee:deliveryAmount(orderAmount(items)),whatsapp:SHOP.whatsapp})}
+function renderCheckout(){const items=currentOrder();$("checkoutSummary").innerHTML=items.map(i=>`<div class="sumrow"><span>${esc(i.p?.name||"Unavailable")}${i.size||i.color?" — "+esc([i.size,i.color].filter(Boolean).join(" / ")):""} × ${i.qty}</span><strong>${invalidItem(i)?"Unavailable":money(priceFor(i.p,i.size,i.color)*i.qty)}</strong></div>`).join("")+totalsHtml(items)}
+function openCheckout(){renderCheckout();checkoutSignature=orderSignature(currentOrder());showModal("checkoutModal")}
+function openWhatsApp(message){const number=String(SHOP.whatsapp||"").replace(/\D/g,"");if(number.length<7||number.length>15){toast("Shop contact is unavailable.");return}const url="https://wa.me/"+number+"?text="+encodeURIComponent(message);window.open(url,"_blank","noopener,noreferrer")}
+function contactWhatsApp(){openWhatsApp("Hello Sainas Mart! I would like to know more about your products.")}
+function makeProductLink(id){const u=new URL(location.pathname,location.origin);u.searchParams.set("product",String(id));return u.href}
+async function copyText(t){try{await navigator.clipboard.writeText(t);toast("Link copied")}catch{window.prompt("Copy this link",t)}}
+function copyProductLink(id){copyText(makeProductLink(id))}
+async function shareProduct(id){const p=getProduct(id);if(!p)return;const data={title:p.name,text:p.name+" — "+money(displayedPrice(p).price),url:makeProductLink(id)};if(navigator.share){try{await navigator.share(data);return}catch(e){if(e.name==="AbortError")return}}copyProductLink(id)}
+function orderLines(items){return items.map(i=>`${i.p.name} (ID ${i.p.id})${i.size?" | Size: "+i.size:""}${i.color?" | Colour: "+i.color:""} x ${i.qty} = ${money(priceFor(i.p,i.size,i.color)*i.qty)}\nLink: ${makeProductLink(i.p.id)}`).join("\n\n")}
+$("checkoutForm").addEventListener("submit",async e=>{e.preventDefault();if(!db||!navigator.onLine)return toast("Connect to the internet before ordering.");const btn=$("checkoutBtn");btn.disabled=true;btn.textContent="Checking latest prices…";try{const previous=checkoutSignature,requested=JSON.stringify(directOrder?[directOrder]:cart);await Promise.all([loadCloudProducts(true),loadShopSettings(true)]);if(!$("checkoutModal").classList.contains("show")||JSON.stringify(directOrder?[directOrder]:cart)!==requested)return;if(productsError||settingsError)throw Error("Could not confirm current product prices or shop settings. Please retry.");const items=currentOrder();if(!items.length||items.some(invalidItem)){renderCheckout();throw Error("An item is no longer available. Please review your order.")}const signature=orderSignature(items);renderCheckout();if(signature!==previous){checkoutSignature=signature;toast("Price or delivery changed. Review the updated total and tap again.");return}const name=$("customerName").value.trim(),phone=$("customerPhone").value.trim(),addr=$("customerAddress").value.trim(),pin=$("customerPincode").value.trim();if(!name||phone.replace(/\D/g,"").length<7||phone.replace(/\D/g,"").length>15||!addr||!/^\d{6}$/.test(pin))throw Error("Please complete all required fields.");const sub=orderAmount(items),fee=deliveryAmount(sub),number=String(SHOP.whatsapp).replace(/\D/g,"");if(number.length<7||number.length>15)throw Error("Shop WhatsApp is unavailable.");const msg=`NEW ORDER - ${SHOP.shopName}\n\nCustomer: ${name}\nPhone: ${phone}\nAddress: ${addr}\nPIN Code: ${pin}\n\nProducts:\n${orderLines(items)}\n\nItems subtotal: ${money(sub)}\nDelivery: ${fee===null?"To be confirmed":money(fee)}\nEstimated total${fee===null?" before delivery":""}: ${money(sub+(fee||0))}\nPayment: Cash on Delivery\n\nPlease confirm prices, stock and delivery.`;const url="https://wa.me/"+number+"?text="+encodeURIComponent(msg);location.assign(url); // Retain cart: sending the WhatsApp message cannot be verified by this site.
+ }catch(err){toast(err.message)}finally{btn.disabled=false;btn.textContent="Continue to WhatsApp"}});
+function normalizeProduct(doc){const d=doc.data();return {...d,id:String(d.id??doc.id),_docId:doc.id,image:d.image||(d.images||[])[0]||""}}
+function sortProducts(){products.sort((a,b)=>{const x=Number(a.sortOrder)>0?Number(a.sortOrder):Infinity,y=Number(b.sortOrder)>0?Number(b.sortOrder):Infinity;return x===y?0:x<y?-1:1})}
+async function loadCloudProducts(serverOnly=false){if(!db){productsLoading=false;productsError="Firebase unavailable";renderProducts();updateCart();renderNetwork();return false}try{const snap=await db.collection("products").get(serverOnly?{source:"server"}:undefined);products=snap.docs.map(normalizeProduct);sortProducts();productsError="";if(activeCategory!=="All"&&!products.some(p=>visible(p)&&p.category===activeCategory))activeCategory="All";return true}catch(e){productsError=e.message;console.warn("Products load:",e.message);return false}finally{productsLoading=false;renderCategories();renderProducts();updateCart();renderNetwork();if(isAdmin())renderAdminList()}}
+async function loadShopSettings(serverOnly=false){if(!db){settingsLoaded=true;settingsError="Firebase unavailable";renderBanner();renderNetwork();return false}try{const doc=await db.collection("shopSettings").doc("main").get(serverOnly?{source:"server"}:undefined);if(doc.exists){const d=doc.data();if(d.whatsapp)SHOP.whatsapp=String(d.whatsapp).replace(/\D/g,"");SHOP.logoUrl=safeUrl(d.logoUrl);SHOP.useCustomLogo=d.useCustomLogo===true;SHOP.bannerEnabled=d.bannerEnabled!==false;SHOP.bannerImage=safeUrl(d.bannerImage);SHOP.bannerLink=safeUrl(d.bannerLink);SHOP.banners=Array.isArray(d.banners)?d.banners:[];SHOP.bannerInterval=Math.max(3,Math.min(30,Number(d.bannerInterval)||5));SHOP.delivery=d.delivery?.enabled?{enabled:true,fee:Math.max(0,round(d.delivery.fee)),freeAbove:d.delivery.freeAbove==null?null:Math.max(0,round(d.delivery.freeAbove))}:{enabled:false,fee:0,freeAbove:null};}settingsError="";return true}catch(e){settingsError=e.message;return false}finally{settingsLoaded=true;renderShopLogo();renderBanner(true);updateCart();renderNetwork()}}
+function renderNetwork(){const msg=!navigator.onLine?"You are offline. Connect to view current products and order.":productsError||settingsError?"Store data could not be fully loaded. Refresh or try again before ordering.":"";$("networkStatus").hidden=!msg;$("networkStatus").textContent=msg;$("adminNetwork").hidden=!msg;$("adminNetwork").textContent=msg}
+addEventListener("offline",renderNetwork);addEventListener("online",()=>{renderNetwork();loadCloudProducts();loadShopSettings()});
+function activeLogoUrl(){return SHOP.useCustomLogo&&safeUrl(SHOP.logoUrl)?safeUrl(SHOP.logoUrl):"./sainas-emblem.webp"}
+function renderShopLogo(){const url=activeLogoUrl(),html=`<img class="${url==="./sainas-emblem.webp"?"brand-emblem":""}" src="${esc(url)}" alt="Sainas Mart logo" onerror="this.src='./sainas-emblem.webp';this.classList.add('brand-emblem');this.onerror=null"><span>Sainas <span>Mart</span></span>`;$("headerLogo").innerHTML=html;$("footerLogo").innerHTML=html}
+function liveBanners(){if(!SHOP.bannerEnabled)return [];const now=Date.now(),list=[];if(SHOP.bannerImage)list.push({image:SHOP.bannerImage,link:SHOP.bannerLink});for(const b of SHOP.banners){const start=timeMs(b.startAt),end=timeMs(b.endAt);if(b.enabled!==false&&safeUrl(b.image)&&(!Number.isFinite(start)||now>=start)&&(!Number.isFinite(end)||now<end))list.push(b)}return list}
+function renderBanner(force=false){const list=liveBanners(),sig=JSON.stringify([SHOP.bannerEnabled,settingsLoaded,SHOP.bannerInterval,list]);if(!force&&sig===bannerSignature)return;bannerSignature=sig;bannerIndex=0;clearInterval(bannerTimer);drawBanner();if(list.length>1&&!matchMedia("(prefers-reduced-motion: reduce)").matches)bannerTimer=setInterval(()=>moveBanner(1),SHOP.bannerInterval*1000)}
+function drawBanner(){const list=liveBanners(),wrap=$("bannerWrap"),hero=$("heroSection");wrap.hidden=!settingsLoaded||!SHOP.bannerEnabled||!list.length;hero.hidden=!settingsLoaded||!SHOP.bannerEnabled||!!list.length;if(wrap.hidden){wrap.innerHTML="";return}bannerIndex=((bannerIndex%list.length)+list.length)%list.length;const b=list[bannerIndex],img=`<img src="${esc(safeUrl(b.image))}" alt="Sainas Mart banner ${bannerIndex+1}">`;wrap.innerHTML=(safeUrl(b.link)?`<a href="${esc(safeUrl(b.link))}">${img}</a>`:img)+(list.length>1?`<button class="banner-arrow prev" onclick="moveBanner(-1)" aria-label="Previous banner">‹</button><button class="banner-arrow next" onclick="moveBanner(1)" aria-label="Next banner">›</button><div class="dots">${list.map((_,i)=>`<button class="${i===bannerIndex?"active":""}" onclick="goBanner(${i})" aria-label="Banner ${i+1}"></button>`).join("")}</div>`:"")}
+function moveBanner(n){bannerIndex+=n;drawBanner()}function goBanner(i){bannerIndex=i;drawBanner()}
+function dynamicTick(){document.querySelectorAll(".timer[data-end] strong").forEach(el=>el.textContent=countdownText(Number(el.parentElement.dataset.end)));const sig=JSON.stringify(products.map(p=>[p.id,offerStatus(p)]));if(sig!==lastPriceSignature){lastPriceSignature=sig;renderCategories();renderProducts();updateCart();if(detailProductId&&$("detailModal").classList.contains("show")){const p=getProduct(detailProductId);if(!p||!visible(p)){closeModal("detailModal");toast("This offer has ended and the product is unavailable.")}else refreshDetail()}if(isAdmin())renderAdminList()}renderBanner()}
+function openAdmin(){showModal("adminModal");if(isAdmin())showAdminWorkspace();else showAdminLogin()}
+function showAdminLogin(){adminInitialized=false;privateReady=false;privateRecords={};privateSession++;["apSupplier","apSource","apCost","apOtherCost"].forEach(id=>$(id).value="");$("supplierList").innerHTML="";$("profitPreview").textContent="Estimated profit per unit: —";$("adminLogin").hidden=false;$("adminWorkspace").hidden=true;$("adminPassword").value=""}
+async function loadPrivateRecords(){const session=++privateSession;privateRecords={};privateReady=false;if(!isAdmin())return false;try{const snap=await db.collection("adminPrivate").get({source:"server"});if(session!==privateSession||!isAdmin())return false;privateRecords=Object.fromEntries(snap.docs.map(d=>[d.id,d.data()]));privateReady=true;return true}catch(e){if(session===privateSession)console.warn("Private data access unavailable:",e.message);return false}finally{if(session===privateSession&&isAdmin()){renderPrivateStatus();renderSuppliers()}}}
+function renderPrivateStatus(){const warning=$("privateWarning");warning.hidden=privateReady;warning.textContent=privateReady?"":"Supplier & profit fields are disabled until the admin-only Firestore rule is published and verified. Other features do not require the new rule.";$("privateFields").disabled=!privateReady;$("privateFormNotice").textContent=privateReady?"Saved separately in the admin-only collection.":"Private data access unavailable. Publish the provided rule and reopen Admin."}
+async function showAdminWorkspace(){if(!isAdmin())return;$("adminLogin").hidden=true;$("adminWorkspace").hidden=false;if(adminInitialized)return;adminInitialized=true;fillSettingsAdmin();renderAdminList();resetProductForm();adminTab("dashboard");renderPrivateStatus();await loadPrivateRecords();if(isAdmin()&&!editingProductId)renderProfit()}
+$("adminLoginForm").addEventListener("submit",async e=>{e.preventDefault();const msg=$("adminLoginMessage"),btn=e.currentTarget.querySelector('button[type="submit"]');if(!auth){msg.textContent="Firebase unavailable. Check your connection.";return}btn.disabled=true;msg.textContent="Signing in…";try{const cred=await auth.signInWithEmailAndPassword($("adminEmail").value.trim(),$("adminPassword").value);if(cred.user.uid!==ADMIN_UID){await auth.signOut();throw Error("This account is not authorized.")}msg.textContent="";$("adminPassword").value="";await showAdminWorkspace()}catch(e){msg.textContent="Login failed: "+e.message}finally{btn.disabled=false}});
+async function adminLogout(){if(auth)try{await auth.signOut()}catch(e){toast(e.message);return}showAdminLogin();resetProductForm();closeModal("adminModal")}
+function adminTab(tab){if(!isAdmin())return;document.querySelectorAll(".admin-page").forEach(s=>s.hidden=s.id!=="page-"+tab);document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));if(tab==="products"||tab==="dashboard")renderAdminList();if(tab==="suppliers")renderSuppliers();$("adminModal").scrollTop=0}
+document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.tab==="editor")newProduct();else adminTab(b.dataset.tab)}));
+function renderDashboard(){const visibleCount=products.filter(visible).length,activeCount=products.filter(p=>offerStatus(p)==="active").length,outCount=products.filter(p=>p.stockStatus==="out").length;$("dashboardStats").innerHTML=[["Total products",products.length],["Visible",visibleCount],["Active offers",activeCount],["Out of stock",outCount]].map(([label,value])=>`<div class="stat"><small>${label}</small><strong>${value}</strong></div>`).join("")}
+function renderAdminList(){if(!isAdmin())return;renderDashboard();const q=$("adminSearch").value.trim().toLowerCase(),filter=$("adminFilter").value,list=products.filter(p=>[p.name,p.category,p.id].some(x=>String(x||"").toLowerCase().includes(q))&&(filter==="all"||(filter==="visible"&&visible(p))||(filter==="hidden"&&!visible(p))||(filter==="offer"&&offerStatus(p)==="active")));$("adminProductCount").textContent=products.length+" products · "+list.length+" shown";$("adminProductList").innerHTML=list.length?list.map(p=>{const pid=arg(p.id),o=offerStatus(p);return `<tr><td><div class="table-product">${image(productImages(p)[0],p.name)}<div><strong>${esc(p.name)}</strong><br><span class="muted">${esc(p.category)}${p.sortOrder>0?" · #"+Number(p.sortOrder):""}</span></div></div></td><td><strong>${money(p.price)}</strong><br><button class="linkbtn small" onclick="quickEdit(${pid})">Quick edit</button></td><td><span class="status-dot ${visible(p)?"":"off"}"></span>${visible(p)?"Visible":"Hidden"}<br><span class="muted">${esc(p.stockStatus||"available")}</span></td><td><span class="badge ${o==="active"?"offer":o==="upcoming"?"gold":""}">${esc(o)}</span>${o==="active"?`<br><span class="muted">${money(p.offer.price)}</span>`:""}</td><td><div class="table-actions"><button class="primary small" onclick="editProduct(${pid})">Edit</button><button class="secondary small" onclick="duplicateProduct(${pid})">Duplicate</button><button class="secondary small" onclick="toggleVisibility(${pid})">${visible(p)?"Hide":"Show"}</button><button class="secondary small" onclick="copyProductLink(${pid})">Copy link</button><button class="secondary small" onclick="generatePoster(${pid})">Poster</button><button class="danger small" onclick="deleteProduct(${pid})">Delete</button></div></td></tr>`}).join(""):'<tr><td colspan="5" class="muted">No products found.</td></tr>';renderSuppliers()}
+$("adminSearch").addEventListener("input",renderAdminList);$("adminFilter").addEventListener("change",renderAdminList);
+function sizeTypeForCategory(c){c=String(c||"").toLowerCase();if(/footwear|shoe|sandal|slipper/.test(c))return"footwear";if(/clothing|fashion|dress|apparel/.test(c))return"clothing";if(/kids|baby/.test(c))return"kids";return"none"}
+function sizePresets(category){const t=sizeTypeForCategory(category);return t==="footwear"?[...Array.from({length:10},(_,i)=>"UK "+(i+3)),...Array.from({length:11},(_,i)=>"EU "+(i+36))]:t==="clothing"?["XS","S","M","L","XL","XXL","XXXL","4XL","5XL","6XL"]:t==="kids"?["0–3 months","3–6 months","6–12 months",...Array.from({length:9},(_,i)=>(i+1)+"–"+(i+2)+" years")]:[]}
+function renderAdminSizeOptions(existing=[]){const presets=sizePresets($("apCategory").value);$("apSizeField").hidden=!presets.length;$("apSizeOptions").innerHTML=presets.map(v=>`<label class="size-chip"><input type="checkbox" value="${esc(v)}" ${existing.includes(v)?"checked":""}> ${esc(v)}</label>`).join("");$("apExtraSizes").value=existing.filter(v=>!presets.includes(v)).join(", ")}
+function selectedAdminSizes(){return [...new Set([...Array.from(document.querySelectorAll("#apSizeOptions input:checked")).map(el=>el.value),...splitList($("apExtraSizes").value)])]}
+$("apCategory").addEventListener("change",()=>renderAdminSizeOptions(selectedAdminSizes()));
+function renderImageManager(){$("apImageManager").innerHTML=adminImages.length?adminImages.map((u,i)=>`<div class="image-card">${image(u,"Product image "+(i+1))}<div>${i===0?'<span class="badge">Cover</span>':`<button type="button" onclick="makeCover(${i})">Set cover</button>`}</div><div class="buttonrow"><button type="button" onclick="moveImage(${i},-1)" aria-label="Move left">◀</button><button type="button" onclick="moveImage(${i},1)" aria-label="Move right">▶</button><button type="button" onclick="removeImage(${i})" aria-label="Remove image">×</button></div></div>`).join(""):'<span class="muted">No images added yet.</span>'}
+function makeCover(i){if(!adminImages[i])return;adminImages.unshift(adminImages.splice(i,1)[0]);renderImageManager()}function moveImage(i,d){const j=i+d;if(!adminImages[i]||j<0||j>=adminImages.length)return;[adminImages[i],adminImages[j]]=[adminImages[j],adminImages[i]];renderImageManager()}function removeImage(i){adminImages.splice(i,1);renderImageManager()}
+function addImageUrls(){const lines=$("apImages").value.split(/\n/).map(x=>x.trim()).filter(Boolean),urls=lines.map(u=>safeUrl(u)).filter(Boolean);if(urls.length!==lines.length){alert("Use valid HTTP or HTTPS image URLs.");return false}const combined=[...new Set([...adminImages,...urls])];if(combined.length>5){alert("Maximum 5 images. Remove images or URLs first.");return false}adminImages=combined;$("apImages").value="";renderImageManager();return true}
+async function uploadCloudinaryFiles(files){if(!requireAdmin())throw Error("Admin sign-in required.");const urls=[];for(const f of files){if(!f.type.startsWith("image/")||f.size>10*1024*1024)throw Error("Choose image files up to 10 MB each.");const fd=new FormData();fd.append("file",f);fd.append("upload_preset",CLOUDINARY_UNSIGNED_PRESET);const res=await fetch(`https://api.cloudinary.com/v1_1/${encodeURIComponent(CLOUDINARY_CLOUD_NAME)}/image/upload`,{method:"POST",body:fd});const data=await res.json();if(!res.ok||!safeUrl(data.secure_url,true))throw Error(data.error?.message||"Image upload failed");urls.push(data.secure_url)}return urls}
+$("apImageFiles").addEventListener("change",async e=>{const input=e.target,files=[...input.files];if(!files.length)return;if(uploadingImages||savingProduct){input.value="";return}if(files.length>5-adminImages.length){input.value="";return alert("Maximum 5 images.");}uploadingImages=true;$("saveProductBtn").disabled=true;$("apImageStatus").textContent="Uploading…";try{adminImages.push(...await uploadCloudinaryFiles(files));adminImages=adminImages.slice(0,5);renderImageManager();$("apImageStatus").textContent="Upload complete."}catch(err){$("apImageStatus").textContent=err.message}finally{uploadingImages=false;input.value="";$("saveProductBtn").disabled=false}});
+function addVariant(v={}){const row=document.createElement("div");row.className="variant-row";row.innerHTML=`<div class="field"><label>Size</label><input class="vsize" value="${esc(v.size||"")}" placeholder="e.g. M"></div><div class="field"><label>Colour</label><input class="vcolor" value="${esc(v.color||"")}" placeholder="e.g. Black"></div><div class="field"><label>Price override (₹)</label><input class="vprice" type="number" min="0" step=".01" value="${esc(v.price??"")}"></div><div class="field"><label>Stock</label><select class="vstock"><option value="available">Available</option><option value="limited" ${v.stock==="limited"?"selected":""}>Limited</option><option value="out" ${v.stock==="out"?"selected":""}>Out of stock</option></select></div><button type="button" class="danger small" onclick="this.closest('.variant-row').remove()">Remove</button><div class="field" style="grid-column:1/-1"><label>Variant image URL (optional)</label><input class="vimage" type="url" value="${esc(v.image||"")}"></div>`;$("variantRows").append(row)}
+function getVariants(sizes,colors){const variants=[],used=new Set();for(const r of $("variantRows").querySelectorAll(".variant-row")){const size=r.querySelector(".vsize").value.trim(),color=r.querySelector(".vcolor").value.trim(),rawPrice=r.querySelector(".vprice").value,stock=r.querySelector(".vstock").value,rawImage=r.querySelector(".vimage").value.trim();if(!size&&!color&&rawPrice===""&&!rawImage&&stock==="available")continue;if((sizes.length&&!sizes.includes(size))||(colors.length&&!colors.includes(color))||(!sizes.length&&size)||(!colors.length&&color)||(!size&&!color))throw Error("Each variant must match an available size and colour.");const key=JSON.stringify([size,color]);if(used.has(key))throw Error("Duplicate variant combination.");if(rawPrice!==""&&!validMoney(rawPrice))throw Error("Invalid variant price.");const img=safeUrl(rawImage);if(rawImage&&!img)throw Error("Invalid variant image URL.");used.add(key);variants.push({size,color,price:numOrNull(rawPrice),stock,image:img})}return variants}
+function showOfferFields(){$("offerFields").hidden=!$("apOfferEnabled").checked;renderProfit()}
+$("apOfferEnabled").addEventListener("change",showOfferFields);
+function getOffer(){if(!$("apOfferEnabled").checked)return {enabled:false};const p=$("apOfferPrice").value,startAt=fromISTInput($("apStart").value),endAt=fromISTInput($("apEnd").value);if(!validMoney(p)||!Number.isFinite(startAt)||!Number.isFinite(endAt)||endAt<=startAt)throw Error("Enter a valid offer price, start and end date/time (IST).");if(Number(p)>Number($("apPrice").value))throw Error("Offer price cannot exceed normal selling price.");return{enabled:true,price:round(p),startAt,endAt,expiry:$("apExpiry").value}}
+function fillPrivate(d={}){$("apSupplier").value=d.supplier||"";$("apSource").value=d.sourceUrl||"";$("apCost").value=d.purchasePrice??"";$("apOtherCost").value=d.otherCost??"";renderProfit()}
+function getPrivateData(){const supplier=$("apSupplier").value.trim(),raw=$("apSource").value.trim(),sourceUrl=safeUrl(raw),purchasePrice=numOrNull($("apCost").value),otherCost=numOrNull($("apOtherCost").value);if(raw&&!sourceUrl)throw Error("Invalid supplier URL.");return{supplier,sourceUrl,purchasePrice,otherCost}}
+function renderProfit(){const cost=numOrNull($("apCost").value),price=numOrNull($("apPrice").value),extra=numOrNull($("apOtherCost").value)||0;if(cost===null||price===null){$("profitPreview").textContent="Estimated profit per unit: —";return}const offer=$("apOfferEnabled").checked?numOrNull($("apOfferPrice").value):null;$("profitPreview").textContent="Normal price profit: "+money(price-cost-extra)+(offer!=null?" · Offer price profit: "+money(offer-cost-extra):"")+". Excludes unentered expenses."}
+["apCost","apPrice","apOtherCost","apOfferPrice"].forEach(id=>$(id).addEventListener("input",renderProfit));
+function resetProductForm(){if(uploadingImages||savingProduct)return;editingProductId=null;duplicateSource=null;$("productForm").reset();$("apVisible").checked=true;$("apStock").value="available";$("apExpiry").value="keep";$("apOfferEnabled").checked=false;$("variantRows").innerHTML="";adminImages=[];renderImageManager();renderAdminSizeOptions([]);fillPrivate();showOfferFields();$("editorTitle").textContent="Add product";$("saveProductBtn").textContent="Save product";$("apImageStatus").textContent=""}
+function newProduct(){if(uploadingImages||savingProduct)return toast("Please wait for the current operation.");resetProductForm();adminTab("editor")}
+function populateForm(p,duplicate=false){if(uploadingImages||savingProduct)return toast("Please wait for the current operation.");resetProductForm();editingProductId=duplicate?null:p._docId;duplicateSource=duplicate?p._docId:null;const select=$("apCategory");if(p.category&&![...select.options].some(o=>o.value===p.category)){const opt=document.createElement("option");opt.value=opt.textContent=p.category;select.append(opt)}$("apName").value=p.name||"";if(duplicate)$("apName").value=(p.name||"Product")+" - Copy";select.value=p.category||"";$("apPrice").value=p.price??"";$("apOld").value=p.old||"";$("apTag").value=p.tag||"";$("apNote").value=p.note||"";$("apOrder").value=p.sortOrder>0?p.sortOrder:"";$("apStock").value=p.stockStatus||"available";$("apVisible").checked=duplicate?false:p.visible!==false;$("apDescription").value=p.description||"";$("apVideo").value=p.videoUrl||"";$("apColors").value=productColors(p).join(", ");renderAdminSizeOptions(productSizes(p));adminImages=productImages(p).slice(0,5);renderImageManager();if(Array.isArray(p.variants))p.variants.forEach(addVariant);const o=p.offer||{};$("apOfferEnabled").checked=!duplicate&&!!o.enabled;$("apOfferPrice").value=o.price??"";$("apStart").value=toISTInput(o.startAt);$("apEnd").value=toISTInput(o.endAt);$("apExpiry").value=["keep","normal","hide"].includes(o.expiry)?o.expiry:"keep";fillPrivate(privateReady?privateRecords[p._docId]||{}:{});showOfferFields();$("editorTitle").textContent=duplicate?"Duplicate product":"Edit product";$("saveProductBtn").textContent=duplicate?"Save duplicate":"Update product";adminTab("editor")}
+function editProduct(id){if(!requireAdmin())return;const p=getProduct(id);if(p)populateForm(p)}
+function duplicateProduct(id){if(!requireAdmin())return;const p=getProduct(id);if(p){populateForm(p,true);toast("Duplicate starts hidden with countdown disabled.")}}
+$("productForm").addEventListener("submit",async e=>{e.preventDefault();if(!requireAdmin()||uploadingImages||savingProduct)return;const btn=$("saveProductBtn");savingProduct=true;btn.disabled=true;btn.textContent="Saving…";let saved=false;try{const name=$("apName").value.trim(),category=$("apCategory").value.trim(),rawPrice=$("apPrice").value,old=numOrNull($("apOld").value)||0;if(!name||!category||!validMoney(rawPrice))throw Error("Enter product name, category and price.");if(!addImageUrls())return;const sizes=selectedAdminSizes(),colors=splitList($("apColors").value),variants=getVariants(sizes,colors),offer=getOffer(),rawVideo=$("apVideo").value.trim(),videoUrl=safeUrl(rawVideo,true);if(rawVideo&&!videoUrl)throw Error("Video link must use HTTPS.");const docId=editingProductId||db.collection("products").doc().id;const existing=editingProductId?products.find(x=>x._docId===editingProductId):null;const id=existing?.id||docId;const data={id,name,category,price:round(rawPrice),old,tag:$("apTag").value.trim(),note:$("apNote").value.trim(),sortOrder:Math.max(0,Math.floor(Number($("apOrder").value)||0)),description:$("apDescription").value.trim(),sizes,colors,variants,offer,visible:$("apVisible").checked,stockStatus:$("apStock").value,images:adminImages.slice(0,5),image:adminImages[0]||"",videoUrl,updatedAt:firebase.firestore.FieldValue.serverTimestamp()}; // Keep legacy sourceUrl and unknown fields unchanged. New private values never enter the public collection.
+ if(!editingProductId)data.sourceUrl="";
+ const ref=db.collection("products").doc(docId);if(privateReady){const priv=getPrivateData(),batch=db.batch();batch.set(ref,data,{merge:true});batch.set(db.collection("adminPrivate").doc(docId),{...priv,updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});await batch.commit();privateRecords[docId]=priv}else await ref.set(data,{merge:true});saved=true;await loadCloudProducts();toast("Product saved.");}catch(err){alert("Save failed: "+err.message)}finally{savingProduct=false;btn.disabled=false;btn.textContent=editingProductId?"Update product":"Save product";if(saved){resetProductForm();adminTab("products")}}});
+async function quickEdit(id){if(!requireAdmin())return;const p=getProduct(id);if(!p)return;const value=prompt("Normal selling price (₹)",String(p.price));if(value===null)return;if(!validMoney(value))return alert("Enter a valid price.");const n=round(value);if(p.offer?.enabled&&Number(p.offer.price)>n)return alert("New normal price is below the configured offer price. Edit the offer first.");try{await db.collection("products").doc(p._docId).set({price:n,updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});await loadCloudProducts();toast("Price updated.")}catch(err){alert(err.message)}}
+async function toggleVisibility(id){if(!requireAdmin())return;const p=getProduct(id);if(!p)return;try{const next=!visible(p);const patch={visible:next,updatedAt:firebase.firestore.FieldValue.serverTimestamp()};if(next&&offerStatus(p)==="expired"&&p.offer.expiry==="hide"){if(!confirm("This product is also hidden by an expired offer. Disable that offer and show product?"))return;patch.offer={...p.offer,enabled:false}}await db.collection("products").doc(p._docId).set(patch,{merge:true});await loadCloudProducts();toast(next?"Product made visible":"Product hidden from storefront")}catch(err){alert(err.message)}}
+async function deleteProduct(id){if(!requireAdmin())return;const p=getProduct(id);if(!p||!confirm("Permanently delete "+p.name+"? Hide it instead if you may need it later."))return;try{const ref=db.collection("products").doc(p._docId);if(privateReady){const batch=db.batch();batch.delete(ref);batch.delete(db.collection("adminPrivate").doc(p._docId));await batch.commit();delete privateRecords[p._docId]}else{if(!confirm("Private supplier records cannot be checked now. Delete the public product only?"))return;await ref.delete()}await loadCloudProducts();toast("Product deleted.")}catch(err){alert(err.message)}}
+function renderSuppliers(){if(!isAdmin())return;const el=$("supplierList");if(!privateReady){el.innerHTML='<div class="notice">Private supplier data is unavailable. Publish the admin-only Firestore rule, then sign out and sign in again.</div>';return}const rows=products.map(p=>{const d=privateRecords[p._docId]||{},c=d.purchasePrice,profit=c==null?null:round(priceFor(p)-Number(c)-Number(d.otherCost||0)),link=safeUrl(d.sourceUrl);return `<tr><td><strong>${esc(p.name)}</strong></td><td>${esc(d.supplier||"—")}${link?`<br><a href="${esc(link)}" target="_blank" rel="noopener noreferrer">Supplier link</a>`:""}</td><td>${c==null?"—":money(c)}</td><td>${money(priceFor(p))}</td><td>${profit==null?"—":money(profit)}</td><td><button class="secondary small" onclick="editProduct(${arg(p.id)})">Edit</button></td></tr>`}).join("");el.innerHTML='<p class="muted">Estimated per-unit profit at current base selling price. Not realized sales or accounting totals.</p>'+ (rows?`<div class="table-wrap"><table class="admin-table"><thead><tr><th>Product</th><th>Supplier</th><th>Purchase cost</th><th>Current price</th><th>Est. profit</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`:"<p>No products.</p>")}
+function fillSettingsAdmin(){$("shopWhatsAppInput").value=SHOP.whatsapp;$("shopLogoPreview").innerHTML=`<img src="${esc(activeLogoUrl())}" alt="Current logo" style="width:100px;height:100px;object-fit:cover;background:#123e30;border-radius:50%">`;$("shopUseCustomLogo").checked=SHOP.useCustomLogo===true;$("shopLogoFile").value="";$("shopBannerEnabled").checked=SHOP.bannerEnabled;$("shopBannerPreview").innerHTML=SHOP.bannerImage?`<img src="${esc(SHOP.bannerImage)}" alt="Current banner" style="width:min(100%,440px);border-radius:10px">`:'<span class="muted">No primary banner.</span>';$("shopBannerFile").value="";$("shopBannerRemove").checked=false;$("shopBannerLink").value=SHOP.bannerLink||"";$("bannerRows").innerHTML="";SHOP.banners.forEach(addBanner);$("bannerInterval").value=SHOP.bannerInterval;$("deliveryEnabled").checked=!!SHOP.delivery.enabled;$("deliveryFee").value=SHOP.delivery.enabled?SHOP.delivery.fee:"";$("freeDelivery").value=SHOP.delivery.freeAbove??"";showDeliveryFields()}
+function addBanner(b={}){const row=document.createElement("div");row.className="banner-row";row.innerHTML=`<div class="buttonrow"><label class="check"><input class="benabled" type="checkbox" ${b.enabled===false?"":"checked"}> Enable slide</label><button type="button" class="secondary small" onclick="moveBannerRow(this,-1)">↑ Move up</button><button type="button" class="secondary small" onclick="moveBannerRow(this,1)">↓ Move down</button><button type="button" class="danger small" onclick="this.closest('.banner-row').remove()">Remove</button></div>${safeUrl(b.image)?image(b.image,"Banner preview"):""}<div class="field"><label>Banner image URL</label><input type="url" class="bimage" value="${esc(b.image||"")}"></div><div class="field"><label>Or upload banner image</label><input type="file" class="bfile" accept="image/*"></div><div class="field"><label>Click link (optional)</label><input type="url" class="blink" value="${esc(b.link||"")}"></div><div class="admin-form-grid"><div class="field"><label>Start (IST, optional)</label><input type="datetime-local" class="bstart" value="${esc(toISTInput(b.startAt))}"></div><div class="field"><label>End (IST, optional)</label><input type="datetime-local" class="bend" value="${esc(toISTInput(b.endAt))}"></div></div>`;$("bannerRows").append(row)}
+function moveBannerRow(btn,dir){const row=btn.closest(".banner-row"),sib=dir<0?row.previousElementSibling:row.nextElementSibling;if(!sib)return;if(dir<0)row.parentElement.insertBefore(row,sib);else row.parentElement.insertBefore(sib,row)}
+function showDeliveryFields(){$("deliveryFields").hidden=!$("deliveryEnabled").checked}
+$("deliveryEnabled").addEventListener("change",showDeliveryFields);
+$("settingsForm").addEventListener("submit",async e=>{e.preventDefault();if(!requireAdmin()||savingSettings)return;const btn=$("saveSettingsBtn");savingSettings=true;btn.disabled=true;btn.textContent="Saving…";try{const whatsapp=$("shopWhatsAppInput").value.replace(/\D/g,""),rawLink=$("shopBannerLink").value.trim(),bannerLink=safeUrl(rawLink),bannerEnabled=$("shopBannerEnabled").checked,bannerInterval=Math.max(3,Math.min(30,Number($("bannerInterval").value)||5));if(whatsapp.length<7||whatsapp.length>15)throw Error("Enter a valid WhatsApp number including country code.");if(rawLink&&!bannerLink)throw Error("Enter a valid primary banner link.");const dEnabled=$("deliveryEnabled").checked,fee=$("deliveryFee").value,free=$("freeDelivery").value;if(dEnabled&&(!validMoney(fee)||(free!==""&&!validMoney(free))))throw Error("Enter valid delivery charges.");const delivery={enabled:dEnabled,fee:numOrNull(fee)||0,freeAbove:numOrNull(free)};const draft=[...$("bannerRows").querySelectorAll(".banner-row")].map(row=>{const raw=row.querySelector(".bimage").value.trim(),image=safeUrl(raw),file=row.querySelector(".bfile").files[0],linkRaw=row.querySelector(".blink").value.trim(),link=safeUrl(linkRaw),startAt=fromISTInput(row.querySelector(".bstart").value),endAt=fromISTInput(row.querySelector(".bend").value);if((raw&&!image)||(!image&&!file)||linkRaw&&!link)throw Error("Each extra banner needs a valid image URL or upload and valid click link.");if(Number.isFinite(startAt)&&Number.isFinite(endAt)&&endAt<=startAt)throw Error("Banner end must be later than start.");return{image,file,link,startAt:Number.isFinite(startAt)?startAt:null,endAt:Number.isFinite(endAt)?endAt:null,enabled:row.querySelector(".benabled").checked}});if(draft.length>10)throw Error("Use up to 10 additional banners.");let logoUrl=SHOP.logoUrl,bannerImage=$("shopBannerRemove").checked?"":SHOP.bannerImage;const lf=$("shopLogoFile").files[0],bf=$("shopBannerFile").files[0];if(lf)logoUrl=(await uploadCloudinaryFiles([lf]))[0];const useCustomLogo=!!logoUrl&&(!!lf||$("shopUseCustomLogo").checked);if(bf)bannerImage=(await uploadCloudinaryFiles([bf]))[0];const banners=[];for(const b of draft){if(b.file)b.image=(await uploadCloudinaryFiles([b.file]))[0];const{file,...rest}=b;banners.push(rest)}const data={whatsapp,logoUrl,useCustomLogo,bannerEnabled,bannerImage,bannerLink,banners,bannerInterval,delivery,updatedAt:firebase.firestore.FieldValue.serverTimestamp()};await db.collection("shopSettings").doc("main").set(data,{merge:true});Object.assign(SHOP,data);renderShopLogo();renderBanner(true);fillSettingsAdmin();updateCart();toast("Website settings saved.");}catch(err){alert("Save failed: "+err.message)}finally{savingSettings=false;btn.disabled=false;btn.textContent="Save website settings"}});
+function downloadBlob(blob,name){const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+async function exportBackup(){if(!requireAdmin())return;const btn=$("backupBtn");btn.disabled=true;$("backupStatus").textContent="Reading store data…";try{const [p,s]=await Promise.all([db.collection("products").get({source:"server"}),db.collection("shopSettings").get({source:"server"})]);let priv=null;try{const r=await db.collection("adminPrivate").get({source:"server"});priv=r.docs.map(d=>({id:d.id,data:d.data()}))}catch{}const obj={format:"sainasmart-json-backup-v1",exportedAt:new Date().toISOString(),products:p.docs.map(d=>({id:d.id,data:d.data()})),shopSettings:s.docs.map(d=>({id:d.id,data:d.data()})),adminPrivate:priv};downloadBlob(new Blob([JSON.stringify(obj,null,2)],{type:"application/json"}),"sainas-mart-data-"+new Date().toISOString().slice(0,10)+".json");$("backupStatus").textContent="Backup downloaded. "+(priv===null?"Private collection not accessible; excluded.":"Private collection included.")}catch(err){$("backupStatus").textContent="Backup failed: "+err.message}finally{btn.disabled=false}}
+function canvasLoad(url){return new Promise((resolve,reject)=>{const s=safeUrl(url);if(!s)return reject(Error("No image URL"));const im=new Image();im.crossOrigin="anonymous";let timer=setTimeout(()=>reject(Error("Image load timed out")),7000);im.onload=()=>{clearTimeout(timer);resolve(im)};im.onerror=()=>{clearTimeout(timer);reject(Error("Image does not permit poster export"))};im.src=s})}
+function drawContain(ctx,im,x,y,w,h){const scale=Math.min(w/im.width,h/im.height),iw=im.width*scale,ih=im.height*scale;ctx.drawImage(im,x+(w-iw)/2,y+(h-ih)/2,iw,ih)}
+function wrapCanvasText(ctx,value,x,y,maxWidth,lineHeight,maxLines=2){let words=String(value||"").split(/\s+/),line="",lines=[];for(const w of words){const test=line?line+" "+w:w;if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=w}else line=test}if(line)lines.push(line);for(let i=0;i<Math.min(lines.length,maxLines);i++){let s=lines[i];const last=i===maxLines-1&&lines.length>maxLines;while(ctx.measureText(s+(last?"…":"")).width>maxWidth&&s.length)s=s.slice(0,-1);ctx.fillText(s+(last?"…":""),x,y+i*lineHeight)}}
+async function generatePoster(id){if(!requireAdmin())return;const p=getProduct(id);if(!p)return;posterId=id;showModal("posterModal");const c=$("posterCanvas"),ctx=c.getContext("2d");c.width=c.height=1080;$("posterDownload").disabled=$("posterShare").disabled=true;$("posterStatus").textContent="Generating poster…";ctx.fillStyle="#f5f3e9";ctx.fillRect(0,0,1080,1080);ctx.fillStyle="#143e30";ctx.fillRect(0,0,1080,142);ctx.fillRect(0,911,1080,169);ctx.fillStyle="#fff";ctx.font="bold 48px system-ui";ctx.fillText("SAINAS MART",66,91);ctx.fillStyle="#e3b960";ctx.font="bold 26px system-ui";ctx.textAlign="right";ctx.fillText("SHOP ONLINE",1014,88);ctx.textAlign="left";ctx.fillStyle="#fff";ctx.fillRect(52,174,976,465);let im=null,failed=false;try{im=await canvasLoad(productImages(p)[0]);if(posterId!==id)return;drawContain(ctx,im,66,188,948,437)}catch{failed=true;ctx.fillStyle="#62736b";ctx.font="32px system-ui";ctx.textAlign="center";ctx.fillText("Product image unavailable for export",540,410);ctx.textAlign="left"}if(posterId!==id)return;if(activeLogoUrl()){try{const logo=await canvasLoad(new URL(activeLogoUrl(),location.href).href);if(posterId!==id)return;ctx.fillStyle="#fff";ctx.fillRect(50,33,76,76);drawContain(ctx,logo,54,37,68,68);ctx.fillStyle="#143e30";ctx.fillRect(135,25,575,105);ctx.fillStyle="#fff";ctx.font="bold 43px system-ui";ctx.fillText("SAINAS MART",146,90)}catch{}}
+ ctx.fillStyle="#143e30";ctx.font="bold 44px system-ui";wrapCanvasText(ctx,p.name,58,712,960,50,2);const d=displayedPrice(p);ctx.fillStyle="#176447";ctx.font="bold 75px system-ui";ctx.fillText((d.range?"From ":"")+money(d.price),58,865);const old=Number(p.old)||0;if(old>d.price){ctx.font="bold 37px system-ui";ctx.fillStyle="#816b36";ctx.textAlign="right";ctx.fillText(Math.round((1-d.price/old)*100)+"% OFF",1020,865);ctx.textAlign="left"}ctx.fillStyle="#fff";ctx.font="bold 39px system-ui";ctx.fillText("Order on WhatsApp: +"+SHOP.whatsapp,58,978);ctx.font="26px system-ui";wrapCanvasText(ctx,location.host||"Sainas Mart",58,1025,970,28,1);$("posterStatus").textContent=failed?"Product image could not be exported (image host may block canvas access). Use a Cloudinary image or download the text-only poster.":"Ready to download or share. Check price before publishing.";$("posterDownload").disabled=$("posterShare").disabled=false}
+function posterBlob(){return new Promise((resolve,reject)=>{try{$("posterCanvas").toBlob(b=>b?resolve(b):reject(Error("Poster export failed")),"image/png")}catch(e){reject(e)}})}
+async function downloadPoster(){try{downloadBlob(await posterBlob(),"sainas-mart-product-"+String(posterId).replace(/[^a-zA-Z0-9_-]/g,"")+".png")}catch(err){alert(err.message)}}
+async function sharePoster(){try{const blob=await posterBlob(),file=new File([blob],"sainas-mart-poster.png",{type:"image/png"});if(navigator.canShare?.({files:[file]})){await navigator.share({files:[file],title:"Sainas Mart",text:makeProductLink(posterId)})}else{downloadBlob(blob,file.name);toast("Poster downloaded. Attach it in your social app.")}}catch(e){if(e.name!=="AbortError")alert(e.message)}}
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvent=e;$("installBtn").hidden=false});addEventListener("appinstalled",()=>{installEvent=null;$("installBtn").hidden=true;toast("Sainas Mart installed.")});
+async function installApp(){if(installEvent){await installEvent.prompt();installEvent=null;$("installBtn").hidden=true}else alert("Android / Chrome / Edge: open the browser menu and choose Install app or Add to Home screen. iPhone / Safari: Share → Add to Home Screen. If already installed, open your app icon.")}
+if("serviceWorker"in navigator&&location.protocol==="https:"){addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(e=>console.warn("PWA registration:",e.message)))}
+$("searchInput").addEventListener("input",()=>{viewMode="all";activeCategory="All";renderCategories();renderProducts()});$("sortSelect").addEventListener("change",renderProducts);
+$("year").textContent=new Date().getFullYear();
+if(new URLSearchParams(location.search).get("manage")==="1")document.querySelector(".admin-fab").classList.add("visible");
+renderShopLogo();renderCategories();renderProducts();updateCart();renderNetwork();renderImageManager();renderAdminSizeOptions();showOfferFields();showDeliveryFields();
+if(auth)auth.onAuthStateChanged(user=>{if(user?.uid===ADMIN_UID){if($("adminModal").classList.contains("show"))showAdminWorkspace()}else{adminInitialized=false;privateSession++;privateReady=false;privateRecords={};showAdminLogin();if($("posterModal").classList.contains("show"))closeModal("posterModal")}});
+Promise.all([loadCloudProducts(),loadShopSettings()]).then(()=>{const id=new URLSearchParams(location.search).get("product");if(id){const p=getProduct(id);if(p&&visible(p))openProduct(id);else toast("Product unavailable.")}if(isAdmin()&&adminInitialized)fillSettingsAdmin();lastPriceSignature=JSON.stringify(products.map(p=>[p.id,offerStatus(p)]))});setInterval(dynamicTick,1000);
 </script>
 </body>
 </html>
