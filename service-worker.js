@@ -1,8 +1,8 @@
-/* Sainas Mart V2: only the static shell is available offline.
+/* Sainas Mart V3: only the static shell is available offline.
    Firebase, authentication, WhatsApp, Cloudinary and order data are never cached here. */
 const BASE = self.registration.scope;
 const PREFIX = "sainas-mart-shell-" + encodeURIComponent(BASE) + "-";
-const CACHE = PREFIX + "v2.4-20261220-compact-services";
+const CACHE = PREFIX + "v3.5-20261221-category-admin";
 const STATIC = ["index.html","sainas-emblem.webp","manifest.json","icon-192.png","icon-512.png","icon-maskable.png","apple-touch-icon.png"].map(p=>new URL(p,BASE).href);
 self.addEventListener("install",event=>{
   event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(STATIC)).then(()=>self.skipWaiting()));
